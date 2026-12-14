@@ -49,6 +49,8 @@
 .card-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 17px; border-top: 1px solid #edf0f1; }
 .status-label { color: #5d6e76; font-size: .64rem; display: inline-flex; align-items: center; gap: 6px; }
 .status-label::before { content: ""; width: 5px; height: 5px; background: #8d9ca3; border-radius: 50%; }
+.status-label.is-ready { color: var(--color-teal); }
+.status-label.is-ready::before { background: var(--color-teal); }
 .card-link { display: inline-flex; gap: 8px; align-items: center; color: var(--color-teal); font-weight: 600; font-size: .74rem; text-decoration: none; padding: 6px 0 6px 8px; }
 .card-link::after { position: absolute; content: ""; inset: 0; border-radius: var(--radius-md); }
 .card-link:focus-visible { outline: none; }

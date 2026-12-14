@@ -21,5 +21,5 @@ export function renderOverview() {
         <aside class="principle-card" aria-label="Il principio guida"><span class="eyebrow">IL PRINCIPIO GUIDA</span><blockquote>Potenziare l’essere umano.<br>Preservare la sua autonomia.</blockquote><p>L’elaborazione è algoritmica.<br>L’interpretazione e la responsabilità sono umane.</p></aside>
       </div>
     </section>
-    <p class="scope-note">${icon('info', 16)}<span>Stai esplorando la struttura del progetto. Le simulazioni non sono ancora disponibili; i contenuti interattivi e i relativi dati dimostrativi saranno introdotti nelle prossime fasi.</span></p>`;
+    <p class="scope-note">${icon('info', 16)}<span>Human Agency Lab è interattivo; gli altri quattro laboratori presentano temi e obiettivi in attesa delle prossime implementazioni. Tutte le esperienze hanno finalità didattica.</span></p>`;
 }

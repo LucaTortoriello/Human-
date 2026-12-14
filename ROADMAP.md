@@ -14,13 +14,15 @@
 
 ## Fase 2 — Laboratori (su prompt dedicati)
 
-- [ ] Human Agency Lab: livelli di delega, controllo umano e frizione cognitiva.
+- [x] Human Agency Lab: percorso SVG, tre modalità, input mouse/touch/tastiera, misure e confronto, autovalutazione e prova finale facoltative, stop/reset, fonti e copione breve.
+- [x] Ciclo mount/unmount del router e rimozione di frame/listener al cambio pagina.
+- [x] Test del modello e verifica browser del primo laboratorio (vedere `docs/VERIFICA.md`).
 - [ ] Data Lab: dataset dimostrativi, bias e dati sintetici.
 - [ ] Intelligence Lab: output predefiniti, interpretazione e verifica umana.
 - [ ] Digital Identity Lab: profilo fittizio, scelte di condivisione e Digital Twin concettuale.
 - [ ] Ethics & Governance Lab: scenario, fonti aggiornate, autovalutazione e responsabilità.
 
-Per ciascun laboratorio: definire domanda e modello didattico, verificare fonti, implementare interazioni accessibili, identificare simulazioni e limiti, fornire reset e percorso breve. Le idee sopra indicano direzioni, non simulazioni già disponibili.
+Per ciascun laboratorio: definire domanda e modello didattico, verificare fonti, implementare interazioni accessibili, identificare simulazioni e limiti, fornire reset e percorso breve. I quattro laboratori non selezionati restano direzioni progettuali; Human Agency Lab è disponibile. È ancora necessaria la revisione scientifica con la docente e la prova sul dispositivo della presentazione.
 
 ## Fase 3 — Preparazione della presentazione
 

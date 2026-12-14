@@ -6,7 +6,11 @@ La tecnologia deve potenziare l’essere umano. Il progetto traduce temi filosof
 
 ## Stato attuale
 
-Fase 1: dashboard, design system, navigazione e cinque pagine placeholder funzionanti. Ogni laboratorio contiene domanda guida, temi, obiettivi e limiti. **Nessuna simulazione è implementata**, nessun modello AI è eseguito e nessun dato personale è raccolto o salvato.
+Il primo laboratorio, **Human Agency Lab — Il paradosso dell’automazione**, è interattivo: percorso SVG controllabile con mouse, touch, tastiera e pulsanti direzionali, modalità manuale, automazione totale e assistenza deterministica parziale. Include misure geometriche reali della traccia, confronto delle prove completate, stop immediato, reset e prova finale manuale facoltativa. Gli altri quattro laboratori restano pagine introduttive con temi e obiettivi.
+
+Nessun modello AI è eseguito. I risultati restano esclusivamente nella memoria della scheda, anche cambiando laboratorio, e si cancellano al ricaricamento o con il reset totale. Non vengono raccolti dati identificativi. Le metriche del cursore non misurano autonomia, apprendimento, benessere o sense of agency.
+
+Il [documento del laboratorio](docs/HUMAN_AGENCY.md) descrive modello, formule, parametri, fonti del corso e un copione da circa 90 secondi.
 
 | Laboratorio | Temi |
 | --- | --- |
@@ -48,7 +52,7 @@ src/
     components.css         Componenti visivi
   labs/
     registry.js            Elenco e ordine dei cinque laboratori
-    human-agency/          Metadati e futuri moduli del laboratorio
+    human-agency/          Modello, geometria, metriche, vista, controller, sessione
     data/
     intelligence/
     digital-identity/
@@ -56,11 +60,22 @@ src/
 datasets/                  Sede dei futuri dataset dimostrativi
 assets/graphics/           Risorse SVG locali
 docs/                      Architettura, design e verifica della demo
+tests/                     Test del modello con Node, senza librerie esterne
 AGENTS.md                  Contesto permanente e regole di implementazione
 ROADMAP.md                 Stato di sviluppo e criteri di completamento
 ```
 
-Le route sono `#/` e `#/labs/<id>`. Il frammento resta nel browser: aggiornamento, link diretto e cronologia non richiedono riscritture del server. I percorsi delle risorse sono relativi per funzionare anche sotto una sottocartella GitHub Pages. I contenuti correnti sono stringhe statiche interne; non inserire input dell’utente nei template HTML senza escaping o API DOM sicure.
+Le route sono `#/` e `#/labs/<id>`. Il frammento resta nel browser: aggiornamento, link diretto e cronologia non richiedono riscritture del server. Il registry fornisce hook opzionali di render/mount; il router esegue il cleanup prima del cambio pagina. I percorsi delle risorse sono relativi per funzionare anche sotto una sottocartella GitHub Pages. I template contengono stringhe statiche interne; input e risultati sono aggiornati tramite API DOM sicure.
+
+## Verifica del modello
+
+Solo per gli sviluppatori, con Node.js recente (verificato con 26.8.2):
+
+```sh
+node --test tests/human-agency.test.mjs
+```
+
+Non occorrono librerie di test o installazioni npm. Per usare il sito basta il server locale indicato sopra; Node non è una dipendenza runtime.
 
 ## Pubblicazione su GitHub Pages
 

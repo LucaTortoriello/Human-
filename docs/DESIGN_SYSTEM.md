@@ -34,3 +34,11 @@ Font di sistema sans-serif per testo e titoli; monospace per identificativi e pi
 Link e pulsanti semantici, stato corrente via `aria-current`, pulsante menu con `aria-expanded`, nomi accessibili per i controlli iconici e icone decorative escluse dall’albero accessibile. Lo stato dei laboratori è sempre testuale. Skip link e focus visibile accompagnano la navigazione.
 
 Queste scelte sono una base di accessibilità, non una certificazione. Le future esperienze dovranno includere verifica con tastiera, screen reader, zoom e contrasto delle nuove visualizzazioni. Consultare `VERIFICA.md` per la checklist.
+
+## Human Agency Lab
+
+Gli stili locali in `src/labs/human-agency/styles.css` riutilizzano i token condivisi. Il selettore di modalità è un gruppo di pulsanti con stato `aria-pressed`; lo slider è etichettato come parametro impostato. Il percorso SVG mostra ideale, corridoio e riferimenti numerati. Comando originale tratteggiato e risultato continuo restano distinguibili senza affidarsi soltanto al colore.
+
+Posizione corrente e prossimo riferimento hanno un equivalente testuale; un dettaglio espandibile descrive la curva e le coordinate di tutti i riferimenti. Risultati in tabella semantica, scorribile nel proprio contenitore e accessibile da tastiera. Il feedback di stato è annunciato senza rendere tutte le metriche live, per limitare ripetizioni durante il movimento.
+
+La barra di avvio/stop resta visibile durante lo scorrimento dell’esercizio; Escape è sempre disponibile come interruzione. Il movimento automatico è una parte funzionale del compito, avviata esplicitamente dall’utente e interrompibile, non un’animazione decorativa. Le transizioni CSS restano soggette a `prefers-reduced-motion`.

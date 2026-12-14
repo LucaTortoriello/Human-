@@ -1,4 +1,20 @@
-# Verifica della fase 1
+# Verifica di navigazione e laboratori
+
+## Human Agency Lab — verifica del 14 dicembre 2026
+
+Oltre ai controlli iniziali descritti sotto, il primo laboratorio è stato verificato con:
+
+- **8 test automatici del modello**, tramite `node --test tests/human-agency.test.mjs`: completamento manuale, automazione progressiva, assistenza parziale e deterministica senza avanzamento autonomo, riferimenti non saltabili, prova finale, campionamento indipendente dalla frequenza degli input sullo stesso segmento, formule delle metriche e congelamento allo stop.
+- **Chrome headless tramite DevTools**, con eventi mouse e touch inviati dal browser e non chiamate dirette al modello: completamento A, C e prova finale con mouse; completamento manuale con touch su viewport mobile; B completata in tempo reale con campioni effettivamente generati dal codice.
+- Frecce, passo fine con Shift, pulsanti direzionali, Escape, stop in B e verifica che traccia e tempo restino fermi dopo lo stop.
+- Confronto aggiornato solo dopo completamento, autovalutazione facoltativa, conservazione dei risultati al reset della sola prova e cancellazione con reset totale.
+- Uscita dalla pagina durante B e attesa superiore alla durata nominale: nessun risultato generato in background; rientro con confronto coerente. Apertura delle informazioni interrompe la prova.
+- Panoramica aggiornata con un solo laboratorio interattivo, altri quattro placeholder preservati, route non valida recuperabile, H1 unico e voce attiva corretta.
+- Nessun overflow orizzontale a 320, 360, 390, 540, 768, 800, 1024 e 1440 px; la tabella ampia scorre nel proprio contenitore.
+- Caricamento diretto sotto `/human-plus/`: risorse relative funzionanti. Nessuna eccezione JavaScript, risposta HTTP di errore o richiesta esterna osservata.
+- Ispezione degli screenshot desktop, mobile e confronto compilato. PDF originale invariato e ancora escluso da Git.
+
+I test del modello sono nel repository e non richiedono librerie esterne. Gli script di controllo del browser e gli screenshot sono temporanei, fuori dal repository. La simulazione touch nel browser non sostituisce la prova su un dispositivo fisico. Restano da verificare Safari/Firefox, screen reader, zoom manuale 200%, disconnessione fisica di Internet e tempi sul dispositivo di presentazione. Il campionamento, le formule e le fonti sono documentati in `HUMAN_AGENCY.md`.
 
 ## Esito dei controlli eseguiti il 14 dicembre 2026
 
@@ -31,6 +47,6 @@ Avviare il server dal README e aprire il browser senza estensioni che alterino i
 9. Disconnettere Internet, lasciando attivo il server locale, e ricaricare: tutte le viste devono funzionare. In rete devono comparire solo richieste verso il server locale.
 10. Servire il progetto da una sottocartella e verificare risorse, moduli e route dirette, riproducendo l’hosting GitHub Pages.
 
-## Limiti della verifica
+## Limiti della verifica iniziale
 
-La fase 1 non contiene simulazioni da validare. Non sostituisce una revisione scientifica con i materiali del corso, un audit di accessibilità o la prova del dispositivo usato in aula. I contenuti normativi attuali sono soltanto indicazioni dei temi futuri; fonti e dettagli andranno verificati prima di implementarli.
+La fase 1 originaria non conteneva simulazioni; il successivo Human Agency Lab è documentato nella sezione dedicata sopra. Queste verifiche non sostituiscono una revisione scientifica con la docente, un audit di accessibilità o la prova del dispositivo usato in aula. I contenuti normativi attuali sono soltanto indicazioni dei temi futuri; fonti e dettagli andranno verificati prima di implementarli.

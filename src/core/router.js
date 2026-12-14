@@ -9,14 +9,17 @@ export function resolveRoute(hash) {
     return { path: '/', title: 'Panoramica', html: renderOverview() };
   }
   const lab = labs.find(item => path === `/labs/${item.id}`);
-  if (lab) return { path, title: lab.title, html: renderLab(lab) };
+  if (lab) return { path, title: lab.title, html: renderLab(lab), mount: lab.mount };
   return { path, title: 'Pagina non trovata', html: renderNotFound() };
 }
 
 export function startRouter(onNavigate) {
   const main = document.querySelector('#main-content');
+  let unmount;
   function navigate({ initial = false } = {}) {
     const route = resolveRoute(window.location.hash);
+    unmount?.();
+    unmount = undefined;
     main.innerHTML = route.html;
     document.title = `${route.title} — HUMAN+`;
     document.querySelector('#current-page').textContent = route.title;
@@ -25,6 +28,7 @@ export function startRouter(onNavigate) {
       else link.removeAttribute('aria-current');
     });
     onNavigate?.();
+    unmount = route.mount?.(main);
     if (!initial) {
       main.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: 'instant' });

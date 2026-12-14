@@ -4,7 +4,7 @@
 
 `index.html` contiene shell, landmark e dialogo. `src/app.js` inizializza navigazione e interazioni condivise; il router risolve il frammento URL senza chiamate di rete e rende la vista nel contenuto principale.
 
-Il registry importa cinque moduli autonomi di metadati. Panoramica, menu e template dei laboratori consumano lo stesso elenco: numero, ordine e percorsi hanno un’unica fonte. Le pagine placeholder sono viste separate tramite route, con un template comune per mantenere coerenza.
+Il registry importa cinque moduli di metadati. Panoramica, menu e template dei laboratori consumano lo stesso elenco: numero, ordine e percorsi hanno un’unica fonte. I laboratori implementati espongono hook opzionali `render` e `mount`; le altre pagine usano il template placeholder comune. Human Agency Lab è il primo laboratorio interattivo.
 
 ```text
 index.html → app.js → componenti condivisi
@@ -15,7 +15,7 @@ index.html → app.js → componenti condivisi
                             cinque moduli laboratorio
 ```
 
-Non ci sono stato persistente, richieste API, raccolta dati o simulazioni. I template usano HTML di contenuti statici affidabili. Un futuro input utente richiederà assegnazione tramite `textContent` o costruzione DOM sicura, non interpolazione nei template.
+Non ci sono stato persistente, richieste API o raccolta di dati identificativi. Human Agency Lab conserva in memoria misure del cursore e un’eventuale autovalutazione fino al reset o ricaricamento. I template usano HTML di contenuti statici affidabili; risultati e valori dei controlli sono aggiornati mediante `textContent` e API DOM, senza interpolare input nei template.
 
 ## Route e ciclo di navigazione
 
@@ -23,13 +23,15 @@ Non ci sono stato persistente, richieste API, raccolta dati o simulazioni. I tem
 - `#/labs/human-agency`, `#/labs/data`, `#/labs/intelligence`, `#/labs/digital-identity`, `#/labs/ethics-governance`: laboratori.
 - Route non riconosciuta: pagina di recupero con ritorno alla panoramica.
 
-Al cambio di route si aggiornano contenuto, titolo documento, breadcrumb e `aria-current`. Il menu mobile si chiude e il focus va al contenuto principale. Il primo caricamento mantiene il focus del browser. La cronologia nativa gestisce avanti/indietro; ricaricare un link con hash restituisce la stessa vista.
+Al cambio di route si esegue il cleanup della vista precedente, poi si aggiornano contenuto, titolo documento, breadcrumb e `aria-current` e si chiama il mount opzionale della nuova vista. Il menu mobile si chiude e il focus va al contenuto principale. Il primo caricamento mantiene il focus del browser. La cronologia nativa gestisce avanti/indietro; ricaricare un link con hash restituisce la stessa vista.
 
 Il menu mobile è una disclosure non modale; Escape lo chiude e ripristina il focus sul pulsante. Le informazioni progetto usano un dialogo nativo, con confinamento del focus ed Escape gestiti dal browser. Lo skip link sposta il focus senza cambiare la route.
 
 ## Estensione futura
 
-Ogni laboratorio potrà introdurre moduli locali per modello, rendering, interazioni e reset. Se una vista aggiunge timer, listener globali o animazioni, introdurre un ciclo di mount/unmount nel router e rimuoverli prima di cambiare route. Non avviare timer o listener durante il solo import dei metadati.
+Ogni laboratorio può introdurre moduli locali per modello, rendering, interazioni e reset. Il ciclo di mount/unmount è già presente: il mount restituisce una funzione di cleanup che il router esegue prima della sostituzione del DOM. Non avviare timer o listener durante il solo import dei metadati.
+
+Human Agency separa geometria, modello, metriche, vista, controller, sessione e CSS nella propria cartella. Il controller usa `AbortController` per i listener e cancella `requestAnimationFrame` durante lo stop e il cleanup. Il modello impedisce gli input fuori dallo stato `running`; i risultati parziali non vengono salvati. Vedere `HUMAN_AGENCY.md` per lo stato della prova, le formule e le condizioni di completamento.
 
 Le future visualizzazioni SVG/Canvas devono offrire equivalenti testuali. I dati dimostrativi appartengono a `datasets/`, con schede di provenienza. Documentare formule, ipotesi e limiti prima di presentare risultati. Non occorre aggiungere infrastruttura o dipendenze per predisporre funzionalità ancora non richieste.
 
