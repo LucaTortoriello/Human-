@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142a36">
+    <meta name="description" content="HUMAN+: cinque laboratori didattici per esplorare il rapporto tra essere umano, intelligenza artificiale e responsabilità.">
+    <title>HUMAN+ — Beyond Automation</title>
+    <link rel="icon" href="./assets/graphics/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./src/styles/tokens.css">
+    <link rel="stylesheet" href="./src/styles/base.css">
+    <link rel="stylesheet" href="./src/styles/layout.css">
+    <link rel="stylesheet" href="./src/styles/components.css">
+    <script type="module" src="./src/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Vai al contenuto</a>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Navigazione principale"></aside>
+      <div class="workspace">
+        <header class="topbar" id="topbar"></header>
+        <main id="main-content" tabindex="-1">
+          <noscript><p class="notice">Attiva JavaScript per esplorare i laboratori. HUMAN+ funziona interamente nel browser, senza servizi esterni.</p></noscript>
+          <p class="startup-message">Caricamento di HUMAN+… Se questa schermata persiste, avvia il progetto con un server locale come descritto nel README.</p>
+        </main>
+        <footer class="footer"><span>HUMAN+ <span aria-hidden="true">/</span> Beyond Automation</span><span>Prototipo didattico · Nessun dato personale raccolto</span></footer>
+      </div>
+    </div>
+    <dialog id="project-dialog" aria-labelledby="project-title">
+      <div class="dialog-header"><span class="eyebrow">Il progetto</span><button class="icon-button" id="close-project" aria-label="Chiudi informazioni">×</button></div>
+      <h2 id="project-title">La tecnologia al servizio della persona.</h2>
+      <p>HUMAN+ — Beyond Automation: Human &amp; AI Interactive Lab è un prototipo per il corso «Il Fattore Umano nelle Trasformazioni Digitali», tenuto dalla Prof.ssa Marta Bertolaso presso l’Università Campus Bio-Medico di Roma.</p>
+      <p>Il percorso traduce i temi del corso in cinque spazi di esplorazione. Questa prima versione contiene l’interfaccia navigabile: le esperienze interattive saranno sviluppate nelle fasi successive.</p>
+      <div class="notice">Le future simulazioni avranno finalità didattica. Il prototipo non offre capacità cliniche validate né certificazioni di conformità normativa.</div>
+    </dialog>
+  </body>
+</html>

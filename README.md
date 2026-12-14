@@ -1,0 +1,82 @@
+# HUMAN+ — Beyond Automation
+
+**Human & AI Interactive Lab** è un prototipo didattico per la presentazione finale del corso *Il Fattore Umano nelle Trasformazioni Digitali*, tenuto dalla Prof.ssa Marta Bertolaso presso l’Università Campus Bio-Medico di Roma.
+
+La tecnologia deve potenziare l’essere umano. Il progetto traduce temi filosofici, antropologici, epistemologici, ingegneristici ed etici in un percorso di cinque laboratori, pensato per una demo di massimo **10 minuti**.
+
+## Stato attuale
+
+Fase 1: dashboard, design system, navigazione e cinque pagine placeholder funzionanti. Ogni laboratorio contiene domanda guida, temi, obiettivi e limiti. **Nessuna simulazione è implementata**, nessun modello AI è eseguito e nessun dato personale è raccolto o salvato.
+
+| Laboratorio | Temi |
+| --- | --- |
+| Human Agency Lab | Automazione, autonomia, embodiment, sense of agency, frizione cognitiva |
+| Data Lab | Ontologia del dato, bias, dati sintetici, model collapse |
+| Intelligence Lab | Limiti dell’AI, black box, ragionamento umano, controllo delegato |
+| Digital Identity Lab | Privacy, profilazione, monetizzazione, Digital Twin |
+| Ethics & Governance Lab | AI Act, ALTAI, Ethics by Design, responsabilità umana |
+
+## Avvio locale, anche senza Internet
+
+Prerequisiti: Python 3 e un browser moderno con supporto ai moduli ES6 e a `<dialog>`.
+
+Dalla cartella del repository:
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Aprire **http://127.0.0.1:8000**. Arrestare il server con `Ctrl+C`.
+
+Non aprire `index.html` con `file://`: i moduli ES6 richiedono un server HTTP. Il funzionamento offline significa che, mentre il server locale è attivo, l’app non richiede Internet. Non è prevista l’installazione come PWA né una cache per l’hosting remoto.
+
+Non occorrono `npm install`, build, chiavi API o configurazioni esterne. Font, icone e risorse sono locali; LocalStorage non viene usato in questa fase.
+
+## Architettura
+
+```text
+index.html                 Shell HTML e dialogo del progetto
+src/
+  app.js                   Bootstrap e interazioni dell’interfaccia
+  core/router.js           Router hash, titolo, focus, stato navigazione
+  components/              Navigazione, icone SVG, card, schema concettuale
+  pages/                   Panoramica, template laboratorio, pagina non trovata
+  styles/
+    tokens.css             Variabili del design system
+    base.css               Reset, tipografia, accessibilità
+    layout.css             Struttura responsive
+    components.css         Componenti visivi
+  labs/
+    registry.js            Elenco e ordine dei cinque laboratori
+    human-agency/          Metadati e futuri moduli del laboratorio
+    data/
+    intelligence/
+    digital-identity/
+    ethics-governance/
+datasets/                  Sede dei futuri dataset dimostrativi
+assets/graphics/           Risorse SVG locali
+docs/                      Architettura, design e verifica della demo
+AGENTS.md                  Contesto permanente e regole di implementazione
+ROADMAP.md                 Stato di sviluppo e criteri di completamento
+```
+
+Le route sono `#/` e `#/labs/<id>`. Il frammento resta nel browser: aggiornamento, link diretto e cronologia non richiedono riscritture del server. I percorsi delle risorse sono relativi per funzionare anche sotto una sottocartella GitHub Pages. I contenuti correnti sono stringhe statiche interne; non inserire input dell’utente nei template HTML senza escaping o API DOM sicure.
+
+## Pubblicazione su GitHub Pages
+
+1. Verificare con `git status --short` e `git diff --cached` che i file destinati alla pubblicazione non contengano appunti o informazioni personali.
+2. Pubblicare il codice nel repository GitHub desiderato.
+3. In **Settings → Pages**, selezionare la pubblicazione dal branch contenente il progetto e la cartella **/ (root)**.
+4. Visitare l’URL del sito e verificare anche una route diretta come `#/labs/data`.
+
+`.nojekyll` permette di servire il sito statico senza elaborazione Jekyll. Il PDF universitario trovato nella cartella iniziale è conservato localmente ed escluso da `.gitignore`, insieme alle cartelle di appunti e file privati. `.gitignore` non rimuove file già tracciati: controllare sempre lo staging prima di pubblicare. Nessuna pubblicazione è stata eseguita in questa fase.
+
+## Qualità e principi
+
+- Interfaccia italiana, terminologia scientifica consolidata in inglese.
+- Navigazione semantica, focus visibile, skip link, menu mobile e rispetto di `prefers-reduced-motion`.
+- Elaborazione algoritmica distinta dall’interpretazione e dalla responsabilità umane.
+- Dati futuri sempre sintetici o con provenienza esplicita; risultati simulati identificati e privi di pretese empiriche.
+- Nessuna antropomorfizzazione, capacità clinica validata o conformità normativa certificata attribuita al prototipo.
+
+Le verifiche manuali sono descritte in [docs/VERIFICA.md](docs/VERIFICA.md). Per le scelte tecniche e visive consultare [docs/ARCHITETTURA.md](docs/ARCHITETTURA.md) e [docs/DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md).
