@@ -6,18 +6,21 @@ La tecnologia deve potenziare l’essere umano. Il progetto traduce temi filosof
 
 ## Stato attuale
 
-Sono disponibili quattro laboratori interattivi:
+Sono disponibili tutti e cinque i laboratori interattivi:
 
 - **Human Agency Lab — Il paradosso dell’automazione**: percorso SVG controllabile con mouse, touch, tastiera e pulsanti direzionali, modalità manuale, automazione totale e assistenza deterministica parziale. Include misure geometriche della traccia, confronto delle prove completate, stop/reset e prova finale manuale facoltativa.
 - **Data Lab — Il dato non è la realtà**: sette rappresentazioni di una persona fittizia e relazione triadica; k-NN implementato in JavaScript su dataset riproducibili, con test fisso e sensibilità sui rari; modello generativo categorico con riaddestramento ricorsivo, due scenari paralleli e metriche calcolate. Include preset, grafici SVG, tabelle equivalenti e reset.
 - **Intelligence Lab — Elaborare, comprendere, decidere**: scenari deterministici con contesto rivelabile e ipotesi da verificare; stesso modello ponderato in Black/White Box, pesi normalizzati e controfattuali calcolati; messaggi predefiniti e template con origine rivelata, fonti locali fittizie, teoria e timeline comprimibili.
 - **Digital Identity Lab — La persona oltre il profilo**: eventi sintetici e profilazione deterministica con rettifiche/eliminazione, tre modalità di accesso collegate al motore pubblicitario, Digital Twin concettuale con media mobile e flusso interrompibile, quattro trasformazioni di dati sanitari fittizi e scenari di governance.
+- **Ethics & Governance Lab — Engineering Responsibility**: sei scenari con classificazione deterministica, checklist ispirata ad ALTAI senza punteggio etico, HITL/HOTL/HIC con stop e ripristino, ciclo di vita, decisione motivata, audit e report JSON locale. I divieti non sono compensabili dalle altre misure.
 
-Ethics & Governance Lab resta una pagina introduttiva. Non vengono eseguiti LLM o servizi remoti: il k-NN, i modelli statistici e le regole dimostrative operano interamente nel browser, senza librerie esterne.
+La **Mappa del corso** sulla homepage collega 18 capitoli e 71 sottocapitoli ad approfondimenti comprimibili nei laboratori. La demo principale resta separata dalla consultazione teorica. Non vengono eseguiti LLM o servizi remoti: modelli e regole operano interamente nel browser, senza librerie esterne.
 
 I risultati Human Agency restano nella memoria della scheda anche cambiando laboratorio, fino al reset o al ricaricamento; le metriche del cursore non misurano autonomia, apprendimento, benessere o sense of agency. Data, Intelligence e Digital Identity Lab usano dati fittizi e si ripristinano ai preset quando si cambia route e si rientra. Non vengono raccolti dati identificativi né usato LocalStorage. Digital Identity non accede a posizione, contatti o sensori reali e parte senza una modalità di accesso selezionata, con profilazione spenta.
 
 I documenti [HUMAN_AGENCY.md](docs/HUMAN_AGENCY.md), [DATA_LAB.md](docs/DATA_LAB.md), [INTELLIGENCE_LAB.md](docs/INTELLIGENCE_LAB.md) e [DIGITAL_IDENTITY_LAB.md](docs/DIGITAL_IDENTITY_LAB.md) descrivono modelli, formule, parametri, fonti e copioni di circa 90 secondi. Le route dirette includono `#/labs/data`, `#/labs/intelligence` e `#/labs/digital-identity`. I riferimenti normativi di Digital Identity hanno una verifica delimitata, dichiarata nel documento: nessuna trasformazione o schermata certifica anonimizzazione o conformità.
+
+[ETHICS_GOVERNANCE_LAB.md](docs/ETHICS_GOVERNANCE_LAB.md) completa la documentazione del quinto laboratorio. Ethics mantiene tutto in memoria e si ripristina al cambio route: nessun audit viene inviato o conservato automaticamente. La revisione del 15 dicembre 2026 è documentata in [COURSE_COVERAGE.md](docs/COURSE_COVERAGE.md), con 98 righe prima/dopo, e [SCIENTIFIC_REVIEW.md](docs/SCIENTIFIC_REVIEW.md), con correzioni, fonti ufficiali e limiti. Restano 10 righe parziali e 9 mancanti, soprattutto casi secondari; nessuna percentuale inventata di copertura.
 
 | Laboratorio | Temi |
 | --- | --- |
@@ -63,16 +66,20 @@ src/
     data/                  Ontologia, dataset, k-NN, modello categorico, metriche, UI
     intelligence/          Scenari, regole, punteggi, controfattuali, testi e UI
     digital-identity/       Eventi, profilazione, preferenze, Twin e trasformazioni
-    ethics-governance/
+    ethics-governance/     Scenari, diritto, classificatore, checklist, oversight e audit
+  course/catalog.js        18 capitoli e 71 sintesi originali collegate alle viste
 datasets/                  Schede di provenienza dei dataset sintetici generati
 assets/graphics/           Risorse SVG locali
 docs/                      Architettura, design e verifica della demo
 tests/                     Test del modello con Node, senza librerie esterne
+scripts/                   Rigenerazione della matrice di copertura (solo sviluppo)
 AGENTS.md                  Contesto permanente e regole di implementazione
 ROADMAP.md                 Stato di sviluppo e criteri di completamento
 ```
 
 Le route sono `#/` e `#/labs/<id>`. Il frammento resta nel browser: aggiornamento, link diretto e cronologia non richiedono riscritture del server. Il registry fornisce hook opzionali di render/mount; il router esegue il cleanup prima del cambio pagina. I percorsi delle risorse sono relativi per funzionare anche sotto una sottocartella GitHub Pages. I template contengono stringhe statiche interne; input e risultati sono aggiornati tramite API DOM sicure.
+
+Link alle sezioni: `#/labs/human-agency?topic=15.3` apre l’approfondimento su Husserl; `#/?chapter=15` apre il capitolo nella mappa. Il router valida gli identificativi e apre le disclosure con focus sulla sezione. Cambiare route per consultare un’altra sezione esegue il normale cleanup e ricrea lo stato dei laboratori locali.
 
 ## Verifica del modello
 
@@ -83,6 +90,8 @@ node --test tests/*.test.mjs
 ```
 
 Non occorrono librerie di test o installazioni npm. Per usare il sito basta il server locale indicato sopra; Node non è una dipendenza runtime.
+
+Revisione corrente: **84 test superati**, inclusi tutti i 73 precedenti. Per aggiornare la matrice dopo una revisione editoriale di `src/course/catalog.js` e `docs/course-audit.json`: `node scripts/build-course-coverage.mjs`. Le classificazioni di copertura richiedono verifica umana della UI, non solo il superamento dei test.
 
 ## Pubblicazione su GitHub Pages
 

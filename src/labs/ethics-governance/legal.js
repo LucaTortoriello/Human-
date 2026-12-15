@@ -19,4 +19,5 @@ export const legalCards=[
  ['Co-regolazione e codici','56','Codici di buone pratiche per GPAI e codici di condotta volontari (art. 95) hanno funzioni diverse. Adesione volontaria e autovalutazione non sostituiscono gli obblighi applicabili.'],
  ['Digital Omnibus e calendario','113','AI Act in vigore dal 1 agosto 2024; applicazione generale dal 2 agosto 2026. Dopo l’Omnibus: sezioni 1–3 del capo III, salvo art. 6(5), dal 2 dicembre 2027 per art. 6(2)/allegato III e dal 2 agosto 2028 per art. 6(1)/allegato I. Distinguere queste date dai transitori.'],
  ['Applicabilità e transitori','111','Divieti originari e capo I dal 2 febbraio 2025; nuovi divieti 2026 dal 2 dicembre 2026 (art. 113). GPAI: capo V dal 2 agosto 2025, modelli già sul mercato prima di tale data entro 2 agosto 2027. Per sistemi preesistenti valgono condizioni specifiche; art. 50(2), per sistemi anteriori al 2 agosto 2026, entro 2 dicembre 2026.']
+ ,['Regime sanzionatorio','99','Sono previsti massimali differenziati e regole specifiche, anche per PMI. Il riferimento al 7% del fatturato riguarda determinate violazioni, non una sanzione unica o automatica per ogni sistema.']
 ];

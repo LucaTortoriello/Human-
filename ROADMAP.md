@@ -24,16 +24,23 @@
 - [x] Digital Identity Lab: tracce riproducibili, profilazione con rettifiche e cancellazioni, modalità economiche/preferenze, Twin con flusso e mancanti, trasformazioni effettive e governance EHDS.
 - [x] 16 test Digital Identity e regressione dei 36 precedenti; controlli browser di preferenze, reset, viste, cronologia e layout responsive.
 - [ ] Revisione normativa completa: testi integrali EUR-Lex non consultabili direttamente; riscontri su Commissione/EDPB ed estratti dichiarati in `docs/DIGITAL_IDENTITY_LAB.md`.
-- [ ] Ethics & Governance Lab: scenario, fonti aggiornate, autovalutazione e responsabilità.
+- [x] Ethics & Governance Lab: sei scenari, classificatore circoscritto, fonti con verifica delimitata, checklist senza punteggio etico, oversight con stop/ripristino, ciclo di vita, decisione motivata e report.
+- [x] Documentazione del quinto laboratorio e copione di 90 secondi.
+- [x] Lettura integrale dei 18 capitoli / 71 sottocapitoli e matrice di 98 concetti con stato prima/dopo e riferimenti alla UI.
+- [x] Mappa del corso, 71 approfondimenti comprimibili e route dirette alle sezioni.
+- [x] Revisione scientifica e normativa documentata, con fonti ufficiali e limiti espliciti.
+- [x] 84 test automatici e controllo browser di 71 link, cinque laboratori, layout responsive, tastiera, cronologia e cleanup.
+- [ ] Approfondire i 10 trattamenti parziali e i 9 mancanti della matrice, soprattutto casi secondari; non trasformare esempi non verificati in evidenze.
 
-Per ciascun laboratorio: definire domanda e modello didattico, verificare fonti, implementare interazioni accessibili, identificare simulazioni e limiti, fornire reset e percorso breve. Human Agency, Data, Intelligence e Digital Identity Lab sono disponibili; Ethics & Governance resta una direzione progettuale. È ancora necessaria la revisione scientifica con la docente e la prova sul dispositivo della presentazione.
+Tutti e cinque i laboratori sono disponibili. La revisione del 15 dicembre 2026 è tracciata in `docs/COURSE_COVERAGE.md` e `docs/SCIENTIFIC_REVIEW.md`; la copertura non equivale a validazione scientifica. Restano necessari revisione con la docente, verifica legale esaustiva e prova sul dispositivo della presentazione.
 
 ## Fase 3 — Preparazione della presentazione
 
 - [ ] Validazione scientifica e controllo delle etichette di simulazione.
 - [ ] Definizione e prova di un copione entro 10 minuti.
-- [ ] Verifica dei laboratori implementati su mobile, desktop, tastiera e senza Internet.
+- [x] Verifica automatizzata locale su mobile, desktop, tastiera, cronologia e assenza di richieste esterne.
+- [ ] Prova con screen reader, zoom manuale al 200% e disconnessione fisica di Internet sul dispositivo finale.
 - [ ] Revisione dei file pubblicabili e pubblicazione GitHub Pages.
 - [ ] Prova sul dispositivo di presentazione e disponibilità del server locale come alternativa.
 
-Budget proposto per la demo finale: 1 minuto di introduzione, 1 minuto e 30 secondi per ciascuno dei cinque laboratori, 1 minuto di riflessione finale; totale 9 minuti e 30 secondi. Da adattare dopo l’implementazione delle esperienze.
+Budget proposto per la demo finale: 1 minuto di introduzione, 1 minuto e 30 secondi per ciascuno dei cinque laboratori, 1 minuto di riflessione finale; totale 9 minuti e 30 secondi. Mappa e approfondimenti restano per le domande, fuori da questo copione. Durata ancora da provare in aula. Nessun redesign generale o pubblicazione autonoma eseguito.

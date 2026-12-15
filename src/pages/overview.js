@@ -2,6 +2,7 @@ import { labs } from '../labs/registry.js';
 import { labCard } from '../components/lab-card.js';
 import { conceptDiagram } from '../components/concept-diagram.js';
 import { icon } from '../components/icons.js';
+import { courseMap } from '../components/course-map.js';
 
 export function renderOverview() {
   return `<div class="page-heading"><div><h1>Il fattore umano, al centro.</h1><p>Un percorso per esplorare, comprendere e scegliere consapevolmente.</p></div></div>
@@ -21,5 +22,5 @@ export function renderOverview() {
         <aside class="principle-card" aria-label="Il principio guida"><span class="eyebrow">IL PRINCIPIO GUIDA</span><blockquote>Potenziare l’essere umano.<br>Preservare la sua autonomia.</blockquote><p>L’elaborazione è algoritmica.<br>L’interpretazione e la responsabilità sono umane.</p></aside>
       </div>
     </section>
-    <p class="scope-note">${icon('info', 16)}<span>Tutti e cinque i laboratori sono interattivi. Scenari e risultati hanno finalità didattica: la responsabilità delle scelte resta umana.</span></p>`;
+    <p class="scope-note">${icon('info', 16)}<span>Tutti e cinque i laboratori sono interattivi. Scenari e risultati hanno finalità didattica: la responsabilità delle scelte resta umana.</span></p>${courseMap(labs)}`;
 }

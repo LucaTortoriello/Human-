@@ -1,5 +1,31 @@
 # Verifica di navigazione e laboratori
 
+## Revisione complessiva ed Ethics & Governance — 15 dicembre 2026
+
+Suite `node --test tests/*.test.mjs`: **84 test superati, 0 falliti, 0 saltati**. Ripartizione: Human Agency 8, Data 14, Intelligence 14, Digital Identity 16, Ethics & Governance 21, copertura e regressioni della revisione 11. Sono preservati e rieseguiti tutti i 73 test precedenti.
+
+Ethics: sei classificazioni e limiti, informazioni insufficienti, trasparenza sovrapposta, divieti non compensabili, schede coerenti, stati/evidenze mancanti, dossier separati, tre modalità di controllo, stop/ripristino, nessun avanzamento dopo stop, fasi, audit da azioni reali, decisione/motivazione, invalidazione, export di copie e reset. La revisione aggiunge controllo di evidenze non riutilizzabili per una nuova finalità, distinzione fra criticità potenziale/individuata e permanenza delle criticità con piani non validati.
+
+Catalogo: 18 capitoli, 71 sottocapitoli nell’ordine previsto, identificativi unici, corrispondenza con l’audit di 98 righe, file sorgente esistenti, collegamenti a sezioni reali e gestione sicura di query non valide. La matrice è rigenerabile con `node scripts/build-course-coverage.mjs`.
+
+Controlli reali con Chrome headless locale e protocollo DevTools, sito servito sotto `/human-plus/` per verificare anche la sottocartella GitHub Pages:
+
+- Tutti i **71 link** della Mappa del corso raggiungono laboratorio e scheda corretti; disclosure e antenati aperti, focus sul summary, voce attiva unica.
+- Ritorno al capitolo, caricamento diretto, reload, cronologia avanti/indietro e tastiera sulle disclosure; frecce nei tab Ethics con focus e pannello coerenti.
+- Homepage e tutti i cinque laboratori a **320, 390, 768, 1024 e 1440 px**, con tutte le nuove schede aperte: nessun overflow orizzontale. Ulteriore controllo con viewport CSS 720 px e device scale factor 2; non equivale a una prova manuale di zoom nativo al 200%.
+- HITL fermo in attesa, rifiuto/conferma effettivi; HOTL automatico; HIC con condizioni e limite; stop congelato oltre l’intervallo del timer, blocco anche cambiando modalità, ripristino esplicito.
+- Cambio route mentre il processo è attivo: nessun aggiornamento del vecchio DOM dopo l’attesa; rientro con sessione nuova.
+- Selezione fase, decisione motivata, riepilogo, blocco “procedere” e avvio per pratica vietata, reset completo. Export attivato con download negato dal browser di test, senza scrivere nella cartella Downloads.
+- **149 risposte locali osservate, 0 errori JavaScript, 0 risposte HTTP di errore, 0 richieste esterne** nel percorso automatizzato. Nessun servizio remoto richiesto all’avvio o nelle interazioni.
+- Screenshot desktop/reflow e mobile ispezionati; corretto il contrasto del pulsante reset sulla fascia blu notte. PDF locale ignorato da Git e nessun PDF tracciato.
+- Controllo browser mirato successivo: condizioni di prodotto fuori dal settore medico, dossier incompleto e percorso alto rischio dell’allegato III già accertato; esiti coerenti. Verificato anche il colore bianco effettivo del reset su fondo blu, senza errori o richieste esterne.
+
+Il primo passaggio del controllo browser ha richiesto la correzione della simulazione del tasto Enter nel driver CDP; non un cambiamento del comportamento nativo delle disclosure. Il passaggio completo successivo è positivo.
+
+Gli strumenti e gli screenshot temporanei restano fuori dal repository. Non eseguiti: screen reader, audit WCAG completo, zoom nativo manuale, distacco fisico della rete, prova su proiettore e convalida della docente. L’assenza di richieste esterne verifica il percorso locale osservato, non ogni futura modifica. La revisione normativa è delimitata: vedere `SCIENTIFIC_REVIEW.md` e `ETHICS_GOVERNANCE_LAB.md`. Nessuna pubblicazione effettuata.
+
+Le sezioni successive conservano la cronologia delle verifiche precedenti, con i conteggi della rispettiva fase.
+
 ## Digital Identity Lab — verifica del 15 dicembre 2026
 
 - `node --test tests/*.test.mjs`: **52 test passati**, 16 Digital Identity e 36 di regressione. Eventi deterministici, pesi/contributi, eliminazione, rettifiche, stop raccolta/profilazione, preferenze/revoca, eleggibilità non retroattiva, annuncio contestuale, cancellazione, Twin/mancanti, trasformazioni/mappa, aggregati e reset.
@@ -85,4 +111,4 @@ Avviare il server dal README e aprire il browser senza estensioni che alterino i
 
 ## Limiti della verifica iniziale
 
-La fase 1 originaria non conteneva simulazioni; il successivo Human Agency Lab è documentato nella sezione dedicata sopra. Queste verifiche non sostituiscono una revisione scientifica con la docente, un audit di accessibilità o la prova del dispositivo usato in aula. I contenuti normativi attuali sono soltanto indicazioni dei temi futuri; fonti e dettagli andranno verificati prima di implementarli.
+La fase 1 originaria non conteneva simulazioni. Queste verifiche storiche non sostituiscono revisione con la docente, audit di accessibilità o prova in aula. Per i contenuti normativi ora implementati valgono fonti e limiti delle revisioni del 15 dicembre 2026 indicate all’inizio di questo documento.

@@ -2,14 +2,18 @@ import { labs } from '../labs/registry.js';
 import { renderOverview } from '../pages/overview.js';
 import { renderLab } from '../pages/lab.js';
 import { renderNotFound } from '../pages/not-found.js';
+import {courseSections,topicId} from '../course/catalog.js';
 
 export function resolveRoute(hash) {
-  const path = hash.replace(/^#/, '') || '/';
+  const fragment=hash.replace(/^#/, '') || '/';
+  const [path,query='']=fragment.split('?');
+  const params=new URLSearchParams(query);
   if (path === '/') {
-    return { path: '/', title: 'Panoramica', html: renderOverview() };
+    const chapter=params.get('chapter');
+    return { path: '/', title: 'Panoramica', html: renderOverview(),target:/^(?:[1-9]|1[0-8])$/.test(chapter??'')?`course-chapter-${chapter}`:null };
   }
   const lab = labs.find(item => path === `/labs/${item.id}`);
-  if (lab) return { path, title: lab.title, html: renderLab(lab), mount: lab.mount };
+  if (lab){const topic=courseSections.find(s=>s.id===params.get('topic')&&s.lab===lab.id);return { path, title: lab.title, html: renderLab(lab), mount: lab.mount,target:topic?topicId(topic.id):null };}
   return { path, title: 'Pagina non trovata', html: renderNotFound() };
 }
 
@@ -29,7 +33,12 @@ export function startRouter(onNavigate) {
     });
     onNavigate?.();
     unmount = route.mount?.(main);
-    if (!initial) {
+    const target=route.target?document.getElementById(route.target):null;
+    if(target){
+      for(let element=target;element&&element!==main;element=element.parentElement)if(element.tagName==='DETAILS')element.open=true;
+      target.querySelector('summary')?.focus({preventScroll:true});
+      target.scrollIntoView({block:'start',behavior:'instant'});
+    }else if (!initial) {
       main.focus({ preventScroll: true });
       window.scrollTo({ top: 0, behavior: 'instant' });
     }

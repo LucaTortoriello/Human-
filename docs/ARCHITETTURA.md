@@ -4,7 +4,7 @@
 
 `index.html` contiene shell, landmark e dialogo. `src/app.js` inizializza navigazione e interazioni condivise; il router risolve il frammento URL senza chiamate di rete e rende la vista nel contenuto principale.
 
-Il registry importa cinque moduli di metadati. Panoramica, menu e template dei laboratori consumano lo stesso elenco: numero, ordine e percorsi hanno un’unica fonte. I laboratori implementati espongono hook opzionali `render` e `mount`; le altre pagine usano il template placeholder comune. Human Agency, Data, Intelligence e Digital Identity Lab sono interattivi; Ethics & Governance resta placeholder.
+Il registry importa cinque moduli di metadati. Panoramica, menu e template dei laboratori consumano lo stesso elenco: numero, ordine e percorsi hanno un’unica fonte. Tutti e cinque i laboratori espongono `render` e `mount` e sono interattivi; il template placeholder rimane disponibile per eventuali moduli futuri.
 
 ```text
 index.html → app.js → componenti condivisi
@@ -25,15 +25,27 @@ Digital Identity usa `IdentitySession`, con registro, eleggibilità degli eventi
 
 ## Route e ciclo di navigazione
 
+Ethics & Governance usa `EthicsSession` e moduli separati per scenari, diritto, classificatore, requisiti, valutazione, oversight, audit e ciclo di vita. I modelli non dipendono dal DOM. Ogni cambio di scenario/condizioni archivia una copia e crea un dossier indipendente. Una nuova finalità rende indisponibili le vecchie evidenze; il report JSON è generato con Blob locale. Nessuna persistenza. Un solo timeout da 900 ms e AbortController; stop e cleanup cancellano ogni avanzamento pendente. Modifiche pertinenti invalidano la decisione attuale. Dettagli in `ETHICS_GOVERNANCE_LAB.md`.
+
 - `#/`: panoramica.
 - `#/labs/human-agency`, `#/labs/data`, `#/labs/intelligence`, `#/labs/digital-identity`, `#/labs/ethics-governance`: laboratori.
 - Route non riconosciuta: pagina di recupero con ritorno alla panoramica.
+- `#/labs/<id>?topic=15.3`: approfondimento identificato nel catalogo e coerente con il laboratorio; parametri non validi non diventano selettori.
+- `#/?chapter=15`: capitolo nella Mappa del corso (numeri validi 1–18).
 
 Al cambio di route si esegue il cleanup della vista precedente, poi si aggiornano contenuto, titolo documento, breadcrumb e `aria-current` e si chiama il mount opzionale della nuova vista. Il menu mobile si chiude e il focus va al contenuto principale. Il primo caricamento mantiene il focus del browser. La cronologia nativa gestisce avanti/indietro; ricaricare un link con hash restituisce la stessa vista.
 
 Il menu mobile è una disclosure non modale; Escape lo chiude e ripristina il focus sul pulsante. Le informazioni progetto usano un dialogo nativo, con confinamento del focus ed Escape gestiti dal browser. Lo skip link sposta il focus senza cambiare la route.
 
 ## Estensione futura
+
+### Catalogo e tracciabilità
+
+`src/course/catalog.js` è la fonte delle 18 intestazioni, 71 sottocapitoli, sintesi e destinazioni. `course-map.js` costruisce la sezione secondaria della homepage; `course-notes.js` aggiunge approfondimenti facoltativi dopo ogni esperienza, fuori dai pannelli interattivi. `src/styles/course.css` usa i token esistenti, disclosure native e griglia responsive. I contenuti vengono sottoposti a escaping, non derivano da input utente o dal caricamento del PDF.
+
+I parametri restano nel frammento hash, senza query al server. Per una destinazione valida il router apre scheda e antenati `<details>`, sposta il focus sul summary e la porta in vista, anche al primo caricamento. La voce attiva usa il solo percorso del laboratorio. Cambiare sezione tramite route esegue il normale unmount/mount; la cronologia conserva anche queste destinazioni.
+
+L’audit editoriale prima/dopo è separato in `docs/course-audit.json`. `scripts/build-course-coverage.mjs`, eseguito solo durante lo sviluppo con Node, produce `docs/COURSE_COVERAGE.md` e conteggi con denominatore esplicito; nessuna dipendenza runtime. I test verificano integrità, corrispondenza delle destinazioni e presenza delle prove citate. La classificazione scientifica resta un giudizio revisionabile, non un risultato automatico del test. PDF ed estrazione restano esclusi dal sito.
 
 Ogni laboratorio può introdurre moduli locali per modello, rendering, interazioni e reset. Il ciclo di mount/unmount è già presente: il mount restituisce una funzione di cleanup che il router esegue prima della sostituzione del DOM. Non avviare timer o listener durante il solo import dei metadati.
 

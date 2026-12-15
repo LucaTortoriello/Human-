@@ -10,4 +10,13 @@ const definitions=[
  ['wellbeing','Benessere sociale e ambientale','Quali capacità umane e risorse vengono coinvolte?','Scheda impatti organizzativi e ambientali','Efficienza scambiata per benessere','Valutare effetti su lavoro, relazioni e risorse','Responsabile impatti'],
  ['accountability','Accountability','Chi risponde della scelta e delle correzioni?','Matrice delle responsabilità e registro','Responsabilità distribuita senza titolare','Assegnare titolare e procedura di revisione','Responsabile di progetto']
 ];
-export function requirementsFor(id,features){const s=getScenario(id);return definitions.map(([key,title,question,evidence,issue,correction,owner],i)=>({id:key,title,question:`${question} Ambito: ${purposes[features.purpose]??'non documentato'}.`,evidence:`${evidence} · dossier ${s.id} · ${s.focus}. Documento sintetico dimostrativo.`,available:!['safety','fairness'].includes(key),issue:`${issue} per ${s.focus}.`,correction:`${correction} per ${s.focus}.`,owner:`${owner} · team fittizio ${s.id}`,scenarioId:id,number:i+1}));}
+export function requirementsFor(id,features){
+ const s=getScenario(id),changed=features.purpose!==s.purpose;
+ const focus=changed?(purposes[features.purpose]??'finalità non documentata'):s.focus;
+ return definitions.map(([key,title,question,evidence,issue,correction,owner],i)=>({
+  id:key,title,question:`${question} Ambito: ${purposes[features.purpose]??'non documentato'}.`,
+  evidence:`${evidence} · dossier ${s.id} · ${focus}. Documento sintetico dimostrativo.${changed?' Finalità modificata: richiedere nuove evidenze.':''}`,
+  available:!changed&&!['safety','fairness'].includes(key),issue:`${issue} per ${focus}.`,
+  correction:`${correction} per ${focus}.`,owner:`${owner} · team fittizio ${s.id}`,scenarioId:id,number:i+1
+ }));
+}

@@ -1,5 +1,6 @@
 import { labs } from '../labs/registry.js';
 import { icon } from '../components/icons.js';
+import { courseNotes } from '../components/course-notes.js';
 
 export function renderLab(lab) {
   const index = labs.indexOf(lab);
@@ -10,7 +11,7 @@ export function renderLab(lab) {
       <a class="button button-secondary" href="${previous ? `#/labs/${previous.id}` : '#/'}">${icon('back', 16)}${previous ? 'Laboratorio precedente' : 'Panoramica'}</a>
       <a class="button button-primary" href="${next ? `#/labs/${next.id}` : '#/'}">${next ? 'Laboratorio successivo' : 'Torna alla panoramica'}${icon('arrow', 16)}</a>
     </nav>`;
-  if (lab.render) return `${back}${lab.render()}${navigation}`;
+  if (lab.render) return `${back}${lab.render()}${courseNotes(lab.id)}${navigation}`;
   return `${back}
     <section class="lab-hero" aria-labelledby="lab-title">
       <div class="lab-hero-top"><span class="lab-icon">${icon(lab.icon, 24)}</span><div><p class="eyebrow">LABORATORIO ${lab.number} / 05</p><span class="status-label">Simulazione da sviluppare</span></div></div>
