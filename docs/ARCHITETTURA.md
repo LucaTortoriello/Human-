@@ -4,7 +4,7 @@
 
 `index.html` contiene shell, landmark e dialogo. `src/app.js` inizializza navigazione e interazioni condivise; il router risolve il frammento URL senza chiamate di rete e rende la vista nel contenuto principale.
 
-Il registry importa cinque moduli di metadati. Panoramica, menu e template dei laboratori consumano lo stesso elenco: numero, ordine e percorsi hanno un’unica fonte. I laboratori implementati espongono hook opzionali `render` e `mount`; le altre pagine usano il template placeholder comune. Human Agency, Data e Intelligence Lab sono interattivi; gli altri due restano placeholder.
+Il registry importa cinque moduli di metadati. Panoramica, menu e template dei laboratori consumano lo stesso elenco: numero, ordine e percorsi hanno un’unica fonte. I laboratori implementati espongono hook opzionali `render` e `mount`; le altre pagine usano il template placeholder comune. Human Agency, Data, Intelligence e Digital Identity Lab sono interattivi; Ethics & Governance resta placeholder.
 
 ```text
 index.html → app.js → componenti condivisi
@@ -20,6 +20,8 @@ Non ci sono stato persistente, richieste API o raccolta di dati identificativi. 
 Il Data Lab mantiene uno stato locale al mount: tab, rappresentazione, composizione del training, generazioni e quota di riferimento. Cambiare route lo elimina e rientrare ripristina i preset. Generazione del dataset, k-NN, modello categorico e metriche sono moduli puri senza DOM; viste, grafici SVG e controller sono separati. I tab interni non alterano la route hash. Il cleanup rimuove i listener con `AbortController`; non ci sono timer o generazioni in background. Vedere `DATA_LAB.md` per moduli, formule e verifiche.
 
 Intelligence Lab riutilizza gli stessi hook senza modificare il router: scenari e contesti separati, regole, modello ponderato/controfattuali e testi sono indipendenti dal DOM. `IntelligenceSession` conserva solo stato locale e reset; vista e controller aggiornano i contenuti tramite API DOM sicure. Black/White Box differiscono nella visibilità, non nell’algoritmo. Tab interni, nessun timer o persistenza, cleanup con `AbortController` e preset ricreati al rientro. Vedere `INTELLIGENCE_LAB.md` per formule, origini testuali e fonti storiche.
+
+Digital Identity usa `IdentitySession`, con registro, eleggibilità degli eventi, preferenze, rettifiche e Twin indipendente. Il flusso pubblicitario è separato da raccolta e aggiornamento temporale: disattivare non cancella; revocare non rende anonimo; cancellare rimuove effettivamente i dati sintetici. Generatore sequenziale, profiler, media mobile e trasformazioni sono indipendenti dal DOM. La mappa dei pseudonimi è un oggetto separato, mostrato per didattica nello stesso browser: nessuna segregazione di sicurezza rivendicata. Stato solo al mount, cleanup con AbortController, nessuna API di dispositivo o rete, nessun timer; reset al cambio route. Vedere `DIGITAL_IDENTITY_LAB.md`.
 
 ## Route e ciclo di navigazione
 

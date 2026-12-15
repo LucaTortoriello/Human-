@@ -21,10 +21,12 @@
 - [x] 14 test Data Lab e regressione degli 8 test Human Agency; verifica browser di controlli, grafici, route e layout responsive.
 - [x] Intelligence Lab: scenario ambientale e due facoltativi, contesto e ipotesi, Black/White Box con pesi e controfattuali, testi con origine rivelata, verifica delle fonti e timeline.
 - [x] 14 test Intelligence e regressione dei 22 precedenti; controlli browser di input/output, navigazione, reset e layout.
-- [ ] Digital Identity Lab: profilo fittizio, scelte di condivisione e Digital Twin concettuale.
+- [x] Digital Identity Lab: tracce riproducibili, profilazione con rettifiche e cancellazioni, modalità economiche/preferenze, Twin con flusso e mancanti, trasformazioni effettive e governance EHDS.
+- [x] 16 test Digital Identity e regressione dei 36 precedenti; controlli browser di preferenze, reset, viste, cronologia e layout responsive.
+- [ ] Revisione normativa completa: testi integrali EUR-Lex non consultabili direttamente; riscontri su Commissione/EDPB ed estratti dichiarati in `docs/DIGITAL_IDENTITY_LAB.md`.
 - [ ] Ethics & Governance Lab: scenario, fonti aggiornate, autovalutazione e responsabilità.
 
-Per ciascun laboratorio: definire domanda e modello didattico, verificare fonti, implementare interazioni accessibili, identificare simulazioni e limiti, fornire reset e percorso breve. Human Agency, Data e Intelligence Lab sono disponibili; Digital Identity ed Ethics & Governance restano direzioni progettuali. È ancora necessaria la revisione scientifica con la docente e la prova sul dispositivo della presentazione.
+Per ciascun laboratorio: definire domanda e modello didattico, verificare fonti, implementare interazioni accessibili, identificare simulazioni e limiti, fornire reset e percorso breve. Human Agency, Data, Intelligence e Digital Identity Lab sono disponibili; Ethics & Governance resta una direzione progettuale. È ancora necessaria la revisione scientifica con la docente e la prova sul dispositivo della presentazione.
 
 ## Fase 3 — Preparazione della presentazione
 

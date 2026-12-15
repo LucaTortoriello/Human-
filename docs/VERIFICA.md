@@ -1,5 +1,17 @@
 # Verifica di navigazione e laboratori
 
+## Digital Identity Lab — verifica del 15 dicembre 2026
+
+- `node --test tests/*.test.mjs`: **52 test passati**, 16 Digital Identity e 36 di regressione. Eventi deterministici, pesi/contributi, eliminazione, rettifiche, stop raccolta/profilazione, preferenze/revoca, eleggibilità non retroattiva, annuncio contestuale, cancellazione, Twin/mancanti, trasformazioni/mappa, aggregati e reset.
+- Chrome headless con profilo isolato e server locale sotto `/human-plus/`: nessuna preferenza o profilazione preselezionata; eventi effettivi, preset, rettifiche reversibili, eliminazione con focus visibile e stop della raccolta.
+- Passaggio ad abbonamento: nuovi eventi nel registro senza aggiornamento del profilo; nessun annuncio personalizzato. Modalità contestuale indipendente dallo storico; revoca senza cancellazione; riattivazione senza eleggibilità retroattiva. Cancellazione azzera tracce, profilo, preferenza e ferma raccolta.
+- Twin preset G4, campo mancante esplicito, stop e avanzamento G5/G6: stime congelate e stato non aggiornato. Ripresa a G7 senza recuperare giorni persi. Quattro trasformazioni con numero corretto di righe; nessun nome diretto nei record pseudonimizzati e sei corrispondenze nella mappa separata; aggregati a due gruppi. Scenari EHDS selezionabili.
+- Freccia destra e End gestiscono focus e selezione dei tab; H1 unico. Nessun overflow di pagina su ciascun pannello a 320, 360, 390, 540, 768, 800, 1024 e 1440 px, anche con governance espansa. Screenshot desktop/mobile ispezionati.
+- Reset completo, cronologia, ricaricamento e rientro ai preset senza listener duplicati. Controlli di regressione: score Intelligence 59, riequilibrio Data operativo, avvio/stop Agency funzionante. Panoramica con cinque card, quattro interattive; Ethics & Governance placeholder.
+- Nessuna eccezione JavaScript, errore HTTP o richiesta esterna osservata. Risorse e route diretta funzionanti in sottocartella. Nessuna modifica al codice dei tre laboratori precedenti; PDF locale invariato ed escluso da Git.
+
+Non eseguite prove su Safari/Firefox, screen reader, touch fisico, zoom manuale 200%, disconnessione fisica di Internet o audit di anonimizzazione/conformità. La verifica normativa è parziale: Commissione/EDPB ed estratti EUR-Lex consultati, accesso ai testi integrali EUR-Lex bloccato; verifica articolo per articolo non eseguita. Dettagli e fonti in `DIGITAL_IDENTITY_LAB.md`. Script browser e screenshot restano fuori dal repository.
+
 ## Intelligence Lab — verifica del 15 dicembre 2026
 
 - Eseguito `node --test tests/*.test.mjs`: **36 test passati**, 14 Intelligence, 14 Data, 8 Human Agency. Regole, separazione del contesto, riproducibilità, normalizzazione/fallback, soglie e limiti, stesso modello Black/White, controfattuali minimi/non ottenibili, origini dei testi, fonti fittizie e reset. Nessuna modifica al codice dei due laboratori precedenti.

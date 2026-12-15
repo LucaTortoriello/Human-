@@ -54,3 +54,9 @@ Scatter plot con forme diverse per gruppi reali, anelli per predizione e croci p
 Stili locali in `src/labs/intelligence/styles.css`, tre tab coerenti con Data Lab, card separate per input/output e contesto. Note con `aria-expanded`, scelte con `aria-pressed` e feedback testuale senza punteggi dell’utente. Diagramma SVG con descrizione accessibile ed equivalente nelle card.
 
 Punteggio tecnico in una superficie blu notte; White Box con formula, pesi, contributi SVG e tabella equivalente. In Black Box tutti i controlli interni e le spiegazioni del modello sono nascosti tramite il contenitore `hidden`. Messaggi come documenti di testo, senza avatar o interfaccia di chat dal vivo. Teoria, timeline e verifica delle fonti sono comprimibili. Reset espliciti e nessuna animazione decorativa.
+
+## Digital Identity Lab
+
+Stili locali in `src/labs/digital-identity/styles.css`, tre tab coerenti con Data e Intelligence. Tre superfici distinguono dichiarato, osservato e inferito; grafico e tabella mostrano punteggi e rettifiche. Modalità economiche con pari evidenza e nessuna preselezione, prezzo sempre dichiarato inventato. Preferenze, stop raccolta e cancellazione hanno effetti distinti e descritti.
+
+Il Twin mostra osservazioni e media mobile con linee distinguibili e tabella equivalente, stato obsoleto testuale e diagramma descritto. Le quattro viste del dataset hanno intestazioni reali aggiornate, con mappa separata espandibile. Governance e teoria restano comprimibili; nessun avatar AI o animazione decorativa. Focus ripristinato dopo rimozione o ricostruzione dei controlli; tabelle ampie con scorrimento proprio.

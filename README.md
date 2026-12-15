@@ -6,17 +6,18 @@ La tecnologia deve potenziare l’essere umano. Il progetto traduce temi filosof
 
 ## Stato attuale
 
-Sono disponibili tre laboratori interattivi:
+Sono disponibili quattro laboratori interattivi:
 
 - **Human Agency Lab — Il paradosso dell’automazione**: percorso SVG controllabile con mouse, touch, tastiera e pulsanti direzionali, modalità manuale, automazione totale e assistenza deterministica parziale. Include misure geometriche della traccia, confronto delle prove completate, stop/reset e prova finale manuale facoltativa.
 - **Data Lab — Il dato non è la realtà**: sette rappresentazioni di una persona fittizia e relazione triadica; k-NN implementato in JavaScript su dataset riproducibili, con test fisso e sensibilità sui rari; modello generativo categorico con riaddestramento ricorsivo, due scenari paralleli e metriche calcolate. Include preset, grafici SVG, tabelle equivalenti e reset.
 - **Intelligence Lab — Elaborare, comprendere, decidere**: scenari deterministici con contesto rivelabile e ipotesi da verificare; stesso modello ponderato in Black/White Box, pesi normalizzati e controfattuali calcolati; messaggi predefiniti e template con origine rivelata, fonti locali fittizie, teoria e timeline comprimibili.
+- **Digital Identity Lab — La persona oltre il profilo**: eventi sintetici e profilazione deterministica con rettifiche/eliminazione, tre modalità di accesso collegate al motore pubblicitario, Digital Twin concettuale con media mobile e flusso interrompibile, quattro trasformazioni di dati sanitari fittizi e scenari di governance.
 
-Digital Identity Lab ed Ethics & Governance Lab restano pagine introduttive. Non vengono eseguiti LLM o servizi remoti: il k-NN, il modello statistico e le regole dimostrative operano interamente nel browser, senza librerie esterne.
+Ethics & Governance Lab resta una pagina introduttiva. Non vengono eseguiti LLM o servizi remoti: il k-NN, i modelli statistici e le regole dimostrative operano interamente nel browser, senza librerie esterne.
 
-I risultati Human Agency restano nella memoria della scheda anche cambiando laboratorio, fino al reset o al ricaricamento; le metriche del cursore non misurano autonomia, apprendimento, benessere o sense of agency. Data Lab e Intelligence Lab usano dati fittizi e si ripristinano ai preset quando si cambia route e si rientra. Non vengono raccolti dati identificativi né usato LocalStorage.
+I risultati Human Agency restano nella memoria della scheda anche cambiando laboratorio, fino al reset o al ricaricamento; le metriche del cursore non misurano autonomia, apprendimento, benessere o sense of agency. Data, Intelligence e Digital Identity Lab usano dati fittizi e si ripristinano ai preset quando si cambia route e si rientra. Non vengono raccolti dati identificativi né usato LocalStorage. Digital Identity non accede a posizione, contatti o sensori reali e parte senza una modalità di accesso selezionata, con profilazione spenta.
 
-I documenti [HUMAN_AGENCY.md](docs/HUMAN_AGENCY.md), [DATA_LAB.md](docs/DATA_LAB.md) e [INTELLIGENCE_LAB.md](docs/INTELLIGENCE_LAB.md) descrivono modelli, formule, parametri, fonti e copioni di circa 90 secondi. Le route dirette includono `#/labs/data` e `#/labs/intelligence`.
+I documenti [HUMAN_AGENCY.md](docs/HUMAN_AGENCY.md), [DATA_LAB.md](docs/DATA_LAB.md), [INTELLIGENCE_LAB.md](docs/INTELLIGENCE_LAB.md) e [DIGITAL_IDENTITY_LAB.md](docs/DIGITAL_IDENTITY_LAB.md) descrivono modelli, formule, parametri, fonti e copioni di circa 90 secondi. Le route dirette includono `#/labs/data`, `#/labs/intelligence` e `#/labs/digital-identity`. I riferimenti normativi di Digital Identity hanno una verifica delimitata, dichiarata nel documento: nessuna trasformazione o schermata certifica anonimizzazione o conformità.
 
 | Laboratorio | Temi |
 | --- | --- |
@@ -61,7 +62,7 @@ src/
     human-agency/          Modello, geometria, metriche, vista, controller, sessione
     data/                  Ontologia, dataset, k-NN, modello categorico, metriche, UI
     intelligence/          Scenari, regole, punteggi, controfattuali, testi e UI
-    digital-identity/
+    digital-identity/       Eventi, profilazione, preferenze, Twin e trasformazioni
     ethics-governance/
 datasets/                  Schede di provenienza dei dataset sintetici generati
 assets/graphics/           Risorse SVG locali
