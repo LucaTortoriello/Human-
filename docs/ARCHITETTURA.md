@@ -53,6 +53,16 @@ Human Agency separa geometria, modello, metriche, vista, controller, sessione e 
 
 Le visualizzazioni SVG/Canvas devono offrire equivalenti testuali. Le schede di provenienza dei dati dimostrativi appartengono a `datasets/`; i generatori matematici possono restare nella cartella del laboratorio per essere testati senza DOM, senza duplicare dataset statici. Documentare formule, ipotesi e limiti prima di presentare risultati. Non occorre aggiungere infrastruttura o dipendenze per predisporre funzionalità ancora non richieste.
 
-## Hosting e offline
+## Modalità presentazione
+
+Il router riconosce `/presentation` nel frammento hash e valida la tappa tramite `presentationTarget`. I percorsi Explore e i 71 link di approfondimento restano invariati. Durante la presentazione la sidebar è non visibile e `inert`; all’uscita viene ripristinata. La shell mantiene main e skip link. Un solo H1 per tappa; il rendering dei laboratori accetta `{presentation:true}` e usa un titolo locale H2.
+
+`src/presentation/model.js` definisce tappe, URL, clock e scorciatoie senza DOM; `view.js` fornisce cornice/copertina/conclusione; `compact.js` dichiara gli ID dei componenti mostrati; `controller.js` coordina mount, momenti, timer e fullscreen; `styles.css` contiene l’adattamento editoriale. Il registry rimane l’unica fonte dei laboratori e dei loro hook.
+
+Il return del mount resta una funzione di cleanup, con proprietà facoltativa `presentation` per selezionare un esperimento o interromperlo. Le chiamate invocano funzioni del controller esistente, non eventi o clic artificiali. Agency può ricevere una sessione locale separata; Data accetta l’opzione visuale per il focus sulle categorie rare, senza modificare il modello. Componenti non selezionati restano nel DOM per il contratto dei controller ma sono esclusi dalla visualizzazione; equivalenti accessibili rimangono disponibili nella demo e contenuti completi in Explore.
+
+Ogni ingresso tappa o reset locale richiama cleanup e ricrea il preset; i momenti conservano lo stato ma fermano processi attivi. Il clock globale è soltanto in memoria: interval cancellato a ogni unmount, pausa al cambio vista, ripresa nelle sole tappe valide se prima in corso, pausa uscendo/nascondendo la pagina. Nessun accumulo di frame/listener o attività nelle viste rimosse. Fullscreen non viene abbandonato al normale cambio tappa; viene chiuso uscendo dalla modalità. Dettagli e limiti in `PRESENTATION_MODE.md`.
+
+## Hosting e offline — conferma
 
 Tutti i moduli, stili e SVG sono locali. I percorsi relativi supportano hosting nella radice o in una sottocartella. Non servono riscritture, build o backend. È necessario HTTP per i moduli ES6. Offline è supportato mediante server locale; l’hosting remoto non dispone di service worker.

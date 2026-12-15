@@ -45,25 +45,27 @@ export function scatter(container, points, predictions = null, selectedId = null
   container.replaceChildren(chart);
 }
 
-export function distributions(container, reference, pure, mixed) {
-  const chart = svg(840, 458, 'Frequenze delle otto categorie nel riferimento iniziale, nello scenario A e nello scenario B. Tutti i conteggi sono nella tabella sottostante.');
+export function distributions(container, reference, pure, mixed, {rareOnly=false}={}) {
+  const chart = svg(840, rareOnly?210:458, rareOnly?'Focus sulle due categorie rare, con scala percentuale esplicita. Le otto categorie complete restano nella tabella.':'Frequenze delle otto categorie nel riferimento iniziale, nello scenario A e nello scenario B. Tutti i conteggi sono nella tabella sottostante.');
   const values = [normalize(reference), normalize(pure), normalize(mixed)];
+  const indices=rareOnly?[6,7]:categories.map((_,i)=>i);
+  const maximum=rareOnly?Math.ceil(Math.max(.05,...values.flatMap(series=>indices.map(i=>series[i])))*20)/20:1;
   const defs = node('defs'), pattern = node('pattern', { id: 'data-bar-stripe', width: 5, height: 5, patternUnits: 'userSpaceOnUse', patternTransform: 'rotate(45)' });
   pattern.append(node('rect', { width: 5, height: 5, fill: '#e3eaf0' }), node('line', { x1: 0, x2: 0, y1: 0, y2: 5, stroke: '#526b80', 'stroke-width': 3 }));
   defs.append(pattern); chart.append(defs);
   const left = 95, width = 660;
   for (const tick of [0, .25, .5, .75, 1]) {
-    chart.append(node('line', { x1: left + width * tick, x2: left + width * tick, y1: 25, y2: 423, stroke: '#e3e9e6' }));
-    chart.append(node('text', { x: left + width * tick, y: 448, 'text-anchor': 'middle', class: 'data-axis' }, `${tick * 100}%`));
+    chart.append(node('line', { x1: left + width * tick, x2: left + width * tick, y1: 25, y2: rareOnly?170:423, stroke: '#e3e9e6' }));
+    chart.append(node('text', { x: left + width * tick, y: rareOnly?200:448, 'text-anchor': 'middle', class: 'data-axis',...(rareOnly?{style:'font-size:16px'}:{}) }, `${Number((tick * maximum * 100).toFixed(2))}%`));
   }
-  categories.forEach((category, i) => {
-    const top = 30 + i * 49;
+  indices.forEach((i,row) => {
+    const category=categories[i],top = 30 + row * (rareOnly?80:49),stride=rareOnly?18:12,labelOffset=rareOnly?12:8;
     chart.append(node('text', { x: 12, y: top + 18, class: 'data-category-label' }, category));
     if (i >= 6) chart.append(node('text', { x: 12, y: top + 33, class: 'data-axis' }, 'rara'));
     values.forEach((series, j) => {
-      chart.append(node('text', { x: 82, y: top + j * 12 + 8, 'text-anchor': 'end', class: 'data-axis' }, ['Rif.', 'A', 'B'][j]));
-      chart.append(node('rect', { x: left, y: top + j * 12, width: width * series[i], height: 8, fill: ['#dbe2e4', 'url(#data-bar-stripe)', '#146b61'][j] }));
-      chart.append(node('text', { x: left + width * series[i] + 6, y: top + j * 12 + 8, class: 'data-axis' }, `${(series[i] * 100).toFixed(1).replace('.', ',')}%`));
+      chart.append(node('text', { x: 82, y: top + j * stride + labelOffset, 'text-anchor': 'end', class: 'data-axis',...(rareOnly?{style:'font-size:16px'}:{}) }, ['Rif.', 'A', 'B'][j]));
+      chart.append(node('rect', { x: left, y: top + j * stride, width: width * series[i]/maximum, height: rareOnly?12:8, fill: ['#dbe2e4', 'url(#data-bar-stripe)', '#146b61'][j] }));
+      chart.append(node('text', { x: left + width * series[i]/maximum + 6, y: top + j * stride + labelOffset, class: 'data-axis',...(rareOnly?{style:'font-size:16px'}:{}) }, `${(series[i] * 100).toFixed(1).replace('.', ',')}%`));
     });
   });
   container.replaceChildren(chart);

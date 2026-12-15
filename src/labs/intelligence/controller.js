@@ -147,5 +147,7 @@ export function mountIntelligence(main) {
     announce('Laboratorio ripristinato: scenario ambientale, contesto da rivelare, Black Box e scelte testuali azzerate.');
   });
   createScenarioControls();renderScore();renderTexts();selectTab('reasoning');
-  return ()=>events.abort();
+  const cleanup=()=>events.abort();
+  cleanup.presentation={select:key=>selectTab(key),stop:()=>announce('Nessun processo automatico in esecuzione.')};
+  return cleanup;
 }

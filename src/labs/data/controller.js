@@ -9,7 +9,7 @@ const number = (value, decimals = 1) => value === null ? 'Non definita' : new In
 const percent = value => value === null ? 'Non definita' : `${number(100 * value)}%`;
 const label = value => value === 1 ? 'Positivo' : value === 0 ? 'Negativo' : 'Non classificato';
 
-export function mountDataLab(main) {
+export function mountDataLab(main,{presentation=false}={}) {
   const root = main.querySelector('#data-lab');
   const $ = selector => root.querySelector(selector);
   const text = (selector, value) => { $(selector).textContent = value; };
@@ -99,7 +99,7 @@ export function mountDataLab(main) {
       text(`#data-${name}-entropy`, `${number(values.entropy, 3)} bit`);
       text(`#data-${name}-distance`, number(values.distance, 3));
     }
-    distributions($('#data-distribution-plot'), collapse.referenceCounts, collapse.pure, collapse.mixed);
+    distributions($('#data-distribution-plot'), collapse.referenceCounts, collapse.pure, collapse.mixed,{rareOnly:presentation});
     fillTable('#data-distribution-rows', categories.map((name, i) => [name + (i >= 6 ? ' · rara' : ''), `${collapse.referenceCounts[i]} · ${percent(collapse.referenceCounts[i] / collapse.size)}`, `${collapse.pure[i]} · ${percent(collapse.pure[i] / collapse.size)}`, `${collapse.mixed[i]} · ${percent(collapse.mixed[i] / collapse.size)}`, `${retainedCounts[i]} / ${retained}`]));
     fillTable('#data-history-rows', collapse.history.map(s => [String(s.generation), `${s.pure.present} / ${s.mixed.present}`, `${percent(s.pure.rareFrequency)} / ${percent(s.mixed.rareFrequency)}`, `${number(s.pure.entropy, 3)} / ${number(s.mixed.entropy, 3)}`, `${number(s.pure.distance, 3)} / ${number(s.mixed.distance, 3)}`]));
     const absent = categories.filter((_, i) => collapse.pure[i] === 0);
@@ -152,5 +152,7 @@ export function mountDataLab(main) {
     announce('Percorso demo ripristinato: rappresentazione matricola, rari sottorappresentati e scenari alla generazione 0, quota 25%.');
   });
   renderOntology(); renderBias(); renderCollapse(); selectExperiment('ontology');
-  return () => events.abort(); // Nessun timer, animazione autonoma o stato persistente.
+  const cleanup=()=>events.abort();
+  cleanup.presentation={select:key=>selectExperiment(key),stop:()=>announce('Nessun processo automatico: i calcoli avanzano solo su richiesta.')};
+  return cleanup;
 }

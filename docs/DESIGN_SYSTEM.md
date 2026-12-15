@@ -22,6 +22,18 @@ Font di sistema sans-serif per testo e titoli; monospace per identificativi e pi
 
 ## Componenti e adattamento
 
+### Explore e Presentation Mode
+
+Explore mantiene la sidebar e tutte le esperienze. La gerarchia editoriale è affinata con superfici più sobrie, card senza ombre e titoli più leggibili, preservando palette e font di sistema. Un’etichetta esplicita identifica la modalità; homepage e menu consentono l’accesso alla presentazione.
+
+Presentation Mode usa la larghezza della finestra: cornice superiore con tempo e controlli, indice delle sette tappe, progressione di tappa distinta dal cronometro, titolo/domanda, momenti interattivi, limiti sempre espliciti e comandi inferiori. Copertina blu notte, titolo HUMAN+ e diagramma ordinato delle cinque dimensioni; conclusione con cinque impegni e accesso a laboratori/mappa. Le frasi di sintesi sono dichiarate originali.
+
+Fonte degli stili: `src/presentation/styles.css`; gutter fluido 20–80 px, titoli con `clamp()`, testi brevi e griglie affiancate per controlli e risultati. I momenti selezionano i componenti originali tramite ID dichiarati: non sono screenshot. A 1280×720, 1366×768 e 1920×1080 il percorso resta leggibile e scorribile. Non si impongono altezza fissa o overflow nascosto all’intera pagina; a mobile i gruppi si ricompongono. Lo stop è raggiungibile nella barra inferiore anche su viewport stretta.
+
+Il diagramma delle cinque dimensioni è una lista ordinata accessibile, senza dati o misure. I grafici mantengono descrizioni e tabelle equivalenti apribili. Nel ricampionamento, la presentazione focalizza R1/R2 con scala percentuale dichiarata e frequenze originali, mentre tutte le categorie restano nella tabella. Non vengono ritoccati dati per ottenere una scena più incisiva.
+
+Il clock non è un’animazione decorativa: avvio esplicito e tempo aggiornato senza annuncio vocale ogni secondo. Nessun autoavanzamento; niente transizioni di slide o effetti luminosi. Le disclosure native e gli annunci di stato mantengono accessibilità e rispetto di `prefers-reduced-motion`. La verifica su proiettore fisico e con screen reader resta da eseguire.
+
 - Sidebar fissa su desktop, menu espandibile fino a 800 px.
 - Griglia a tre colonne, due fino a 1180 px, una fino a 540 px.
 - Card con icona, numero, descrizione, stato esplicito e collegamento all’intera superficie.

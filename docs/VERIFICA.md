@@ -1,5 +1,27 @@
 # Verifica di navigazione e laboratori
 
+## Presentation Mode — verifica del 15 dicembre 2026
+
+`node --test tests/*.test.mjs`: **96 test superati**, 0 falliti, 0 saltati. Tutti gli **84 test precedenti** restano eseguiti. I 12 test in `presentation.test.mjs` coprono tappe, budget 570 s, route valide/non valide, limiti avanti/indietro, clock avviato esplicitamente, pausa/ripresa/reset, nessun avanzamento allo scadere, scorciatoie protette, ID dei componenti e compatibilità Explore.
+
+Prima degli interventi sono state aperte e ispezionate nel browser homepage e cinque laboratori a 1366×768. Dopo gli interventi, Chrome headless su server locale e sotto `/human-plus/`:
+
+- Sette tappe e relativi momenti verificati a **1280×720, 1366×768 e 1920×1080**, senza overflow orizzontale. Acquisiti 21 screenshot delle tappe e 9 dei momenti; ispezione visiva di copertina, cinque laboratori, conclusione e dettagli interattivi.
+- Timer inizialmente fermo, avvio, pausa congelata, ripresa e continuità fra tappe; reset globale a zero con nuovo avvio necessario. Il superamento del budget senza autoavanzamento è verificato nel modello.
+- k-NN sul preset e dopo riequilibrio, dieci generazioni confrontate con l’esecuzione del modulo, contesto rivelato, Black/White Box, origine dei messaggi, tracce/profilazione, Twin fermo e obsoleto, requisiti, supervisione, stop e decisione motivata: interazioni reali e valori ricalcolati.
+- Frecce su slider modificano il parametro senza cambiare tappa; frecce su pulsanti non navigano; fuori dai controlli navigano. Dialogo nativo chiuso con Escape senza cambiare tappa.
+- Fullscreen API realmente esercitata; uscita da fullscreen arresta Agency e conserva la tappa. Fallimenti dell’API sono gestiti con messaggio, senza rendere inutilizzabile la finestra.
+- Cambio tappa durante automazione: il vecchio cursore non avanza dopo l’attesa. Rientro/reset ricreano il preset. Una prova automatica Explore completata resta identica dopo visita e reset della presentazione: sessioni separate.
+- Ricaricamento diretto della tappa, percorso non valido, ritorno Explore e **tutti i 71 link teorici** verificati. La sidebar torna disponibile e perde `inert` all’uscita.
+- Controlli mirati: coordinate del cursore aggiornate dalle frecce senza cambiare tappa; route di errore mette il timer in pausa senza ripresa implicita; indietro della cronologia ricrea il preset; fullscreen conservato fra tappe; configurazione HIC e condizione obbligatoria ancora utilizzabili nella vista compatta.
+- Reflow di tutte le sette tappe a 320/390/768 px senza overflow; stop verificato all’interno della viewport anche a 320 px. Lo scorrimento resta disponibile.
+- Nel percorso funzionale principale: **159 risposte locali osservate, 0 errori JavaScript e 0 richieste esterne**. Anche i percorsi di layout e isolamento non hanno rilevato errori o servizi remoti. Strumenti e screenshot sono temporanei, fuori dal repository.
+- Ripetuto inoltre il percorso di regressione Explore: cinque laboratori e homepage a 320/390/768/1024/1440 px, 71 link, cronologia, tastiera e oversight, senza overflow, errori JavaScript o richieste esterne.
+
+Non eseguiti: prova sul proiettore, leggibilità dall’ultima fila, esecuzione orale cronometrata, screen reader, touch fisico, Safari/Firefox, zoom manuale 200% e distacco fisico della rete. Restano i limiti scientifici/normativi già documentati e le 10 voci parziali / 9 mancanti della matrice. Nessun PDF modificato o pubblicato; nessuna pubblicazione GitHub Pages.
+
+Per il copione, le istruzioni e le regole dello stato vedere `PRESENTATION_MODE.md`. Le sezioni seguenti documentano le verifiche delle fasi precedenti.
+
 ## Revisione complessiva ed Ethics & Governance — 15 dicembre 2026
 
 Suite `node --test tests/*.test.mjs`: **84 test superati, 0 falliti, 0 saltati**. Ripartizione: Human Agency 8, Data 14, Intelligence 14, Digital Identity 16, Ethics & Governance 21, copertura e regressioni della revisione 11. Sono preservati e rieseguiti tutti i 73 test precedenti.

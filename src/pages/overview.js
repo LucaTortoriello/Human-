@@ -9,7 +9,7 @@ export function renderOverview() {
     <section class="hero" aria-labelledby="hero-title">
       <div><p class="eyebrow">HUMAN+ / BEYOND AUTOMATION</p><h2 id="hero-title" class="hero-title">Oltre l’automazione.<br><span>Dentro la relazione<br>tra essere umano e AI.</span></h2>
       <p class="hero-description">Cinque laboratori per interrogare il ruolo della tecnologia e riscoprire ciò che rende umano il nostro modo di agire, conoscere e decidere.</p>
-      <div class="hero-actions"><a class="button button-primary" href="#/labs/human-agency">Esplora il primo laboratorio ${icon('arrow', 17)}</a><button class="button button-secondary" data-project-info>Il progetto</button></div></div>
+      <div class="hero-actions"><a class="button button-primary" href="#/presentation">Presentation Mode ${icon('arrow', 17)}</a><a class="button button-secondary" href="#/labs/human-agency">Explore Mode</a><button class="button button-secondary" data-project-info>Il progetto</button></div></div>
       ${conceptDiagram()}
     </section>
     <div class="path-strip" aria-label="Il percorso in sintesi">

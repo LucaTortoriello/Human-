@@ -36,11 +36,20 @@ Tutti e cinque i laboratori sono disponibili. La revisione del 15 dicembre 2026 
 
 ## Fase 3 — Preparazione della presentazione
 
+- [x] Explore Mode completa e Presentation Mode su route dedicata, con sette tappe identificabili nell’URL.
+- [x] Copertina e conclusione editoriali, cinque dimensioni e accesso alla mappa per le domande.
+- [x] Interazioni originali riusate tramite API dei controller, senza duplicare algoritmi o simulare clic.
+- [x] Timer esplicito, pausa/ripresa, avanzamento manuale, stop, reset tappa/globale e fullscreen con gestione degli errori.
+- [x] Preset riproducibili, risultati Agency separati da Explore, cleanup al cambio tappa e all’uscita.
+- [x] 96 test, inclusi gli 84 precedenti, e verifiche browser a 1280×720, 1366×768 e 1920×1080; screenshot e controllo mobile.
+- [x] Copione tecnico di 9:30 documentato in `docs/PRESENTATION_MODE.md`.
+
 - [ ] Validazione scientifica e controllo delle etichette di simulazione.
-- [ ] Definizione e prova di un copione entro 10 minuti.
+- [x] Definizione del copione entro 10 minuti.
+- [ ] Prova cronometrata del copione sul dispositivo e sul proiettore finali.
 - [x] Verifica automatizzata locale su mobile, desktop, tastiera, cronologia e assenza di richieste esterne.
 - [ ] Prova con screen reader, zoom manuale al 200% e disconnessione fisica di Internet sul dispositivo finale.
 - [ ] Revisione dei file pubblicabili e pubblicazione GitHub Pages.
 - [ ] Prova sul dispositivo di presentazione e disponibilità del server locale come alternativa.
 
-Budget proposto per la demo finale: 1 minuto di introduzione, 1 minuto e 30 secondi per ciascuno dei cinque laboratori, 1 minuto di riflessione finale; totale 9 minuti e 30 secondi. Mappa e approfondimenti restano per le domande, fuori da questo copione. Durata ancora da provare in aula. Nessun redesign generale o pubblicazione autonoma eseguito.
+Budget della modalità presentazione: 1 minuto di introduzione, 1 minuto e 30 secondi per ciascuno dei cinque laboratori, 1 minuto di riflessione finale; totale 9 minuti e 30 secondi. Mappa e approfondimenti restano per le domande. Il timer non impone il limite: la durata va provata in aula. Migliorata la gerarchia visiva mantenendo palette e contenuti. Nessuna pubblicazione autonoma eseguita.

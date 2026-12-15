@@ -32,6 +32,8 @@ I documenti [HUMAN_AGENCY.md](docs/HUMAN_AGENCY.md), [DATA_LAB.md](docs/DATA_LAB
 
 ## Avvio locale, anche senza Internet
 
+Sono disponibili due modalità: **Explore Mode** per la consultazione completa e **Presentation Mode** per una demo guidata in sette tappe, con interazioni reali, timer manuale, stop, reset e fullscreen. Dalla homepage usare il pulsante dedicato oppure aprire `#/presentation`. Copione di **9:30**, controlli, preset e politica dello stato in [PRESENTATION_MODE.md](docs/PRESENTATION_MODE.md).
+
 Prerequisiti: Python 3 e un browser moderno con supporto ai moduli ES6 e a `<dialog>`.
 
 Dalla cartella del repository:
@@ -68,6 +70,7 @@ src/
     digital-identity/       Eventi, profilazione, preferenze, Twin e trasformazioni
     ethics-governance/     Scenari, diritto, classificatore, checklist, oversight e audit
   course/catalog.js        18 capitoli e 71 sintesi originali collegate alle viste
+  presentation/            Tappe, clock, selezione compatta, vista, controller e stili
 datasets/                  Schede di provenienza dei dataset sintetici generati
 assets/graphics/           Risorse SVG locali
 docs/                      Architettura, design e verifica della demo
@@ -91,7 +94,9 @@ node --test tests/*.test.mjs
 
 Non occorrono librerie di test o installazioni npm. Per usare il sito basta il server locale indicato sopra; Node non è una dipendenza runtime.
 
-Revisione corrente: **84 test superati**, inclusi tutti i 73 precedenti. Per aggiornare la matrice dopo una revisione editoriale di `src/course/catalog.js` e `docs/course-audit.json`: `node scripts/build-course-coverage.mjs`. Le classificazioni di copertura richiedono verifica umana della UI, non solo il superamento dei test.
+Stato corrente: **96 test superati**, inclusi tutti gli 84 precedenti e 12 della presentazione. Per aggiornare la matrice dopo una revisione editoriale di `src/course/catalog.js` e `docs/course-audit.json`: `node scripts/build-course-coverage.mjs`. Le classificazioni di copertura richiedono verifica umana della UI, non solo il superamento dei test.
+
+In presentazione ogni accesso a una tappa ricrea il preset; i momenti della stessa tappa conservano lo stato e arrestano i processi attivi. Agency usa risultati locali separati da Explore. Il timer parte esplicitamente, resta distinto dalle simulazioni, si mette in pausa uscendo e non impone avanzamenti. Nessun dato viene salvato automaticamente. La mappa dei 18 capitoli e tutti i 71 link restano disponibili in Explore, anche dalla conclusione.
 
 ## Pubblicazione su GitHub Pages
 

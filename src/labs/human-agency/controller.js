@@ -1,13 +1,13 @@
 import { AgencyTrial, modes } from './model.js';
 import { checkpoints, distance, pathData } from './geometry.js';
-import { session } from './session.js';
+import { session as exploreSession } from './session.js';
 
 const decimal = new Intl.NumberFormat('it-IT', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const number = n => n === null ? '—' : decimal.format(n);
 const directions = { left: [-1, 0], right: [1, 0], up: [0, -1], down: [0, 1] };
 const keys = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
 
-export function mountAgency(main) {
+export function mountAgency(main,{session=exploreSession}={}) {
   const root = main.querySelector('#agency-lab');
   const $ = selector => root.querySelector(selector);
   const surface = $('#agency-surface');
@@ -213,7 +213,9 @@ export function mountAgency(main) {
 
   paintControls(); paintGeometry(); paintMetrics(); paintResults();
   announce(`${modes[trial.mode].label}. Scegli una modalità e avvia la prova.`);
-  return () => {
+  const cleanup = () => {
     disposed = true; trial.interrupt(performance.now()); cancelFrame(); releasePointer(); events.abort();
   };
+  cleanup.presentation={stop,suspend:stop};
+  return cleanup;
 }

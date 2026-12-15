@@ -14,7 +14,7 @@ export function mountEthics(root){
  function optionSelect(id,values){const e=node('select');e.id=id;for(const [v,t] of Object.entries(values)){const o=node('option',t);o.value=v;e.append(o);}return e;}
  function check(labelText,action,id){const label=node('label',undefined,'eg-check'),input=node('input');input.type='checkbox';input.dataset.egRequirement=id;input.dataset.egAction=action;label.append(input,document.createTextNode(labelText));return label;}
  function renderRequirements(){const container=$('#eg-requirements');container.replaceChildren();for(const r of session.requirements){
-  const details=node('details',undefined,'eg-detail eg-requirement');details.open=r.id==='agency';details.append(node('summary',`${String(r.number).padStart(2,'0')} · ${r.title}`));details.append(node('p',r.question));
+  const details=node('details',undefined,'eg-detail eg-requirement');details.id=`eg-requirement-${r.id}`;details.open=r.id==='agency';details.append(node('summary',`${String(r.number).padStart(2,'0')} · ${r.title}`));details.append(node('p',r.question));
   const list=node('dl');dl(list,[['Evidenza dimostrativa',`${r.available?'Disponibile nel dossier fittizio':'Mancante nel dossier fittizio'} · ${r.evidence}`],['Criticità da verificare',r.issue],['Intervento possibile',r.correction],['Responsabile umano',r.owner]]);details.append(list);
   const review=check('Ho esaminato la scheda dimostrativa disponibile','reviewed',r.id);review.firstElementChild.disabled=!r.available;details.append(review,check('Predisponi il piano correttivo indicato (simulato, non attuato)','correction',r.id));
   const reasonLabel=node('label','Motivazione se non applicabile');const reason=optionSelect(`eg-na-${r.id}`,{'':'Scegli una motivazione',...naReasons});reason.dataset.egRequirement=r.id;reason.dataset.egAction='reason';reasonLabel.append(reason);details.append(reasonLabel);
@@ -71,5 +71,8 @@ export function mountEthics(root){
  $('#eg-final-form').addEventListener('submit',event=>{event.preventDefault();run(()=>session.finalize($('#eg-decision').value,$('#eg-reason').value),'Decisione umana e motivazione registrate nel report.');},{signal:abort.signal});
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&session.current.oversight.status==='running'){clear();session.control('stop');paint();say('Processo arrestato perché la pagina non è visibile.');}},{signal:abort.signal});
  paint();say('Preset HR pronto: classificazione, evidenze, decisione.');
- return ()=>{disposed=true;clear();abort.abort();if(session.current.oversight.status==='running')session.control('stop');};
+ const stopProcess=()=>{clear();if(session.current.oversight.status==='running')run(()=>session.control('stop'),'Processo arrestato. Ripristino esplicito richiesto.');};
+ const cleanup=()=>{disposed=true;clear();abort.abort();if(session.current.oversight.status==='running')session.control('stop');};
+ cleanup.presentation={select:key=>tab(key,false),stop:stopProcess,suspend:stopProcess};
+ return cleanup;
 }

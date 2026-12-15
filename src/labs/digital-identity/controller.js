@@ -86,5 +86,7 @@ export function mountIdentity(main){
  listen($('#id-twin-reset'),'click',()=>{state.twin.reset();renderTwin();announce('Twin ripristinato al giorno 0 con flusso attivo.');});
  listen($('#id-twin-variable'),'change',event=>{state.variable=event.target.value;renderTwin();announce('Variabile del grafico aggiornata.');});
  listen($('#id-reset-all'),'click',()=>{state.reset();renderAll();root.querySelectorAll('details').forEach(d=>{d.open=false;});selectTab('profile');announce('Laboratorio ripristinato: nessuna scelta di accesso, profilazione spenta, registro vuoto e Twin al giorno 0.');});
- renderAll();selectTab('profile');return ()=>events.abort();
+ renderAll();selectTab('profile');const cleanup=()=>events.abort();
+ cleanup.presentation={select:key=>selectTab(key),stop:()=>{state.collecting=false;state.twin.flow=false;state.toggleProfiling(false);renderAll();announce('Raccolta, profilazione e flusso Twin interrotti. Lo storico resta disponibile.');}};
+ return cleanup;
 }
