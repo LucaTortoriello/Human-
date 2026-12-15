@@ -35,8 +35,9 @@ Realizzare HUMAN+ — Beyond Automation: Human & AI Interactive Lab, prototipo u
 
 - Leggere lo stato corrente e preservare il lavoro esistente. Non modificare o pubblicare il PDF di appunti locali.
 - Implementare le simulazioni solo quando richieste da prompt dedicati. La fase iniziale prepara esclusivamente lo scheletro.
-- Stato attuale: Human Agency Lab è implementato su richiesta dedicata; gli altri quattro laboratori restano placeholder. Formula, metriche e fonti sono in `docs/HUMAN_AGENCY.md`. Conservare questa distinzione nell’interfaccia e nella documentazione.
+- Stato attuale: Human Agency Lab e Data Lab sono implementati su richieste dedicate; gli altri tre laboratori restano placeholder. Formule, metriche e fonti sono in `docs/HUMAN_AGENCY.md` e `docs/DATA_LAB.md`. Conservare questa distinzione nell’interfaccia e nella documentazione.
 - Il registry può esporre `render` e `mount`; il mount restituisce il cleanup. Al cambio route interrompere ogni prova, annullare i frame, rilasciare la pointer capture e rimuovere i listener. I risultati Human Agency restano solo in memoria fino al reset o al ricaricamento.
+- Data Lab: mantenere il test set fisso, negativi e comuni di training invariati e sottoinsiemi rari annidati; non modificare i preset per ottenere metriche fittizie. Il modello categorico perde categorie solo tramite campionamento, non con penalità prescritte. Dichiarare i seed dimostrativi selezionati e non assumere entropia monotona. Il Data Lab non persiste tra route e usa cleanup con AbortController.
 - Per ogni laboratorio futuro separare modello, dati, rendering e interazioni; fornire reset riproducibile, limiti espliciti e scenario breve da demo.
 - Aggiornare `ROADMAP.md`, README e documentazione quando cambiano architettura, comportamento o istruzioni.
 - Eseguire controlli proporzionati: navigazione, route dirette, avanti/indietro, mobile, tastiera, console e richieste di rete. Dichiarare le verifiche non eseguibili.

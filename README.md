@@ -6,11 +6,16 @@ La tecnologia deve potenziare l’essere umano. Il progetto traduce temi filosof
 
 ## Stato attuale
 
-Il primo laboratorio, **Human Agency Lab — Il paradosso dell’automazione**, è interattivo: percorso SVG controllabile con mouse, touch, tastiera e pulsanti direzionali, modalità manuale, automazione totale e assistenza deterministica parziale. Include misure geometriche reali della traccia, confronto delle prove completate, stop immediato, reset e prova finale manuale facoltativa. Gli altri quattro laboratori restano pagine introduttive con temi e obiettivi.
+Sono disponibili due laboratori interattivi:
 
-Nessun modello AI è eseguito. I risultati restano esclusivamente nella memoria della scheda, anche cambiando laboratorio, e si cancellano al ricaricamento o con il reset totale. Non vengono raccolti dati identificativi. Le metriche del cursore non misurano autonomia, apprendimento, benessere o sense of agency.
+- **Human Agency Lab — Il paradosso dell’automazione**: percorso SVG controllabile con mouse, touch, tastiera e pulsanti direzionali, modalità manuale, automazione totale e assistenza deterministica parziale. Include misure geometriche della traccia, confronto delle prove completate, stop/reset e prova finale manuale facoltativa.
+- **Data Lab — Il dato non è la realtà**: sette rappresentazioni di una persona fittizia e relazione triadica; k-NN implementato in JavaScript su dataset riproducibili, con test fisso e sensibilità sui rari; modello generativo categorico con riaddestramento ricorsivo, due scenari paralleli e metriche calcolate. Include preset, grafici SVG, tabelle equivalenti e reset.
 
-Il [documento del laboratorio](docs/HUMAN_AGENCY.md) descrive modello, formule, parametri, fonti del corso e un copione da circa 90 secondi.
+Intelligence Lab, Digital Identity Lab ed Ethics & Governance Lab restano pagine introduttive. Non vengono eseguiti LLM o servizi remoti: il k-NN e il modello statistico elementare operano interamente nel browser, senza librerie esterne.
+
+I risultati Human Agency restano nella memoria della scheda anche cambiando laboratorio, fino al reset o al ricaricamento; le metriche del cursore non misurano autonomia, apprendimento, benessere o sense of agency. Il Data Lab usa dati interamente sintetici e si ripristina ai preset quando si cambia route e si rientra. Non vengono raccolti dati identificativi né usato LocalStorage.
+
+I documenti [HUMAN_AGENCY.md](docs/HUMAN_AGENCY.md) e [DATA_LAB.md](docs/DATA_LAB.md) descrivono modelli, formule, parametri, fonti del corso e copioni di circa 90 secondi. Il Data Lab è raggiungibile direttamente da `#/labs/data`.
 
 | Laboratorio | Temi |
 | --- | --- |
@@ -53,11 +58,11 @@ src/
   labs/
     registry.js            Elenco e ordine dei cinque laboratori
     human-agency/          Modello, geometria, metriche, vista, controller, sessione
-    data/
+    data/                  Ontologia, dataset, k-NN, modello categorico, metriche, UI
     intelligence/
     digital-identity/
     ethics-governance/
-datasets/                  Sede dei futuri dataset dimostrativi
+datasets/                  Schede di provenienza dei dataset sintetici generati
 assets/graphics/           Risorse SVG locali
 docs/                      Architettura, design e verifica della demo
 tests/                     Test del modello con Node, senza librerie esterne
@@ -72,7 +77,7 @@ Le route sono `#/` e `#/labs/<id>`. Il frammento resta nel browser: aggiornament
 Solo per gli sviluppatori, con Node.js recente (verificato con 26.8.2):
 
 ```sh
-node --test tests/human-agency.test.mjs
+node --test tests/human-agency.test.mjs tests/data-lab.test.mjs
 ```
 
 Non occorrono librerie di test o installazioni npm. Per usare il sito basta il server locale indicato sopra; Node non è una dipendenza runtime.

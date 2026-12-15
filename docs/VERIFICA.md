@@ -1,5 +1,17 @@
 # Verifica di navigazione e laboratori
 
+## Data Lab — verifica del 14 dicembre 2026
+
+- Eseguito `node --test tests/data-lab.test.mjs tests/human-agency.test.mjs`: **22 test passati**, 14 del nuovo laboratorio e 8 di regressione Human Agency. Riproducibilità, train/test separati, comuni invariati, k-NN/pareggi, matrice e metriche, comportamento effettivo del preset, probabilità, entropia, TV, quote 0/100, perdita delle categorie, denominatori nulli e reset. Formule e risultati numerici in `DATA_LAB.md`.
+- Chrome headless con profilo temporaneo isolato e server HTTP locale sotto `/human-plus/`: sette rappresentazioni, tre elementi della relazione triadica, tab navigabili con freccia destra e aggiornamento di stato/focus.
+- Preset B realmente calcolato: 95% accuratezza e 0% sensibilità rara con 2 rari su 242. Riequilibrio a 320 punti e 100% sensibilità rara. Confrontati tutti gli ID e le coordinate del test e dei primi 240 record di training prima e dopo la modifica: invariati. Verificati slider a zero, reset, lista dei cinque vicini e tabelle complete.
+- C: generazioni singole e blocchi di dieci, risultato riproducibile dopo reset, sette categorie in A e otto in B al preset di dieci generazioni; quota zero produce distribuzioni identiche, quota 100 mantiene B uguale al riferimento. Modificare la quota riavvia entrambi gli scenari; il reset del percorso ripristina tutti i preset.
+- Nessun overflow di pagina per ciascuno dei tre pannelli a 320, 360, 390, 540, 768, 800, 1024 e 1440 px. Tabelle con scorrimento proprio. Ispezionati screenshot desktop e mobile dei grafici e delle sezioni.
+- Verificati ricaricamento della route diretta, avanti/indietro e rientro ai preset senza listener duplicati. Human Agency ancora navigabile, avvio/stop automatico funzionante; gli altri tre laboratori restano placeholder. Panoramica con cinque card, due interattive.
+- Nessuna eccezione JavaScript, risposta HTTP di errore o richiesta esterna osservata. PDF universitario invariato e ancora escluso dalla pubblicazione.
+
+Lo script di verifica browser e gli screenshot sono temporanei, fuori dal repository; i test matematici sono nel repository. In questa fase non sono state eseguite prove del Data Lab su Safari/Firefox, screen reader, touch su dispositivo fisico, zoom manuale 200% o disconnessione fisica di Internet. La verifica di rete conferma l’assenza di richieste esterne; resta necessaria la prova sul dispositivo della presentazione. La verifica del codice non sostituisce revisione scientifica o validazione clinica.
+
 ## Human Agency Lab — verifica del 14 dicembre 2026
 
 Oltre ai controlli iniziali descritti sotto, il primo laboratorio è stato verificato con:

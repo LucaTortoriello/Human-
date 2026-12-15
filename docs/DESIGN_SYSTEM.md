@@ -42,3 +42,9 @@ Gli stili locali in `src/labs/human-agency/styles.css` riutilizzano i token cond
 Posizione corrente e prossimo riferimento hanno un equivalente testuale; un dettaglio espandibile descrive la curva e le coordinate di tutti i riferimenti. Risultati in tabella semantica, scorribile nel proprio contenitore e accessibile da tastiera. Il feedback di stato è annunciato senza rendere tutte le metriche live, per limitare ripetizioni durante il movimento.
 
 La barra di avvio/stop resta visibile durante lo scorrimento dell’esercizio; Escape è sempre disponibile come interruzione. Il movimento automatico è una parte funzionale del compito, avviata esplicitamente dall’utente e interrompibile, non un’animazione decorativa. Le transizioni CSS restano soggette a `prefers-reduced-motion`.
+
+## Data Lab
+
+Gli stili di `src/labs/data/styles.css` sono limitati ai componenti Data Lab e riutilizzano i token condivisi. Tre tab con `aria-selected` organizzano gli esperimenti, con focus gestito da frecce e Home/End. Le rappresentazioni e gli elementi della relazione triadica sono pulsanti semantici con `aria-pressed`.
+
+Scatter plot con forme diverse per gruppi reali, anelli per predizione e croci per errori; vicini ispezionabili tramite selettore e lista. Il confronto delle distribuzioni usa riferimento chiaro, A tratteggiato e B pieno, con sigle e frequenze scritte. Ogni grafico ha titolo accessibile e tabella equivalente. Le tabelle ampie scorrono nel proprio contenitore, accessibile da tastiera; i risultati sono distinti dai parametri e dalle interpretazioni. Non sono presenti animazioni decorative o generazioni automatiche.

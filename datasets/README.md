@@ -1,6 +1,6 @@
 # Dataset dimostrativi
 
-Questa cartella è predisposta per i laboratori futuri. Attualmente non contiene dataset e nessun risultato è calcolato.
+Questa cartella contiene le schede di provenienza e i limiti dei dataset dimostrativi. Il [Data Lab](data-lab/README.md) genera localmente dataset sintetici riproducibili e calcola realmente predizioni e generazioni: i generatori risiedono in `src/labs/data/` per evitare duplicazioni di dati statici. Non sono presenti dati personali reali.
 
 Ogni dataset dovrà includere una scheda con scopo, provenienza, natura sintetica o reale, significato dei campi, unità, limiti, licenza e modalità di generazione quando applicabile. Non aggiungere dati personali reali o materiali universitari non destinati alla pubblicazione.
 

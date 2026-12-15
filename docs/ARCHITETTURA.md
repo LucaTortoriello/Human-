@@ -4,7 +4,7 @@
 
 `index.html` contiene shell, landmark e dialogo. `src/app.js` inizializza navigazione e interazioni condivise; il router risolve il frammento URL senza chiamate di rete e rende la vista nel contenuto principale.
 
-Il registry importa cinque moduli di metadati. Panoramica, menu e template dei laboratori consumano lo stesso elenco: numero, ordine e percorsi hanno un’unica fonte. I laboratori implementati espongono hook opzionali `render` e `mount`; le altre pagine usano il template placeholder comune. Human Agency Lab è il primo laboratorio interattivo.
+Il registry importa cinque moduli di metadati. Panoramica, menu e template dei laboratori consumano lo stesso elenco: numero, ordine e percorsi hanno un’unica fonte. I laboratori implementati espongono hook opzionali `render` e `mount`; le altre pagine usano il template placeholder comune. Human Agency Lab e Data Lab sono interattivi; gli altri tre restano placeholder.
 
 ```text
 index.html → app.js → componenti condivisi
@@ -16,6 +16,8 @@ index.html → app.js → componenti condivisi
 ```
 
 Non ci sono stato persistente, richieste API o raccolta di dati identificativi. Human Agency Lab conserva in memoria misure del cursore e un’eventuale autovalutazione fino al reset o ricaricamento. I template usano HTML di contenuti statici affidabili; risultati e valori dei controlli sono aggiornati mediante `textContent` e API DOM, senza interpolare input nei template.
+
+Il Data Lab mantiene uno stato locale al mount: tab, rappresentazione, composizione del training, generazioni e quota di riferimento. Cambiare route lo elimina e rientrare ripristina i preset. Generazione del dataset, k-NN, modello categorico e metriche sono moduli puri senza DOM; viste, grafici SVG e controller sono separati. I tab interni non alterano la route hash. Il cleanup rimuove i listener con `AbortController`; non ci sono timer o generazioni in background. Vedere `DATA_LAB.md` per moduli, formule e verifiche.
 
 ## Route e ciclo di navigazione
 
@@ -33,7 +35,7 @@ Ogni laboratorio può introdurre moduli locali per modello, rendering, interazio
 
 Human Agency separa geometria, modello, metriche, vista, controller, sessione e CSS nella propria cartella. Il controller usa `AbortController` per i listener e cancella `requestAnimationFrame` durante lo stop e il cleanup. Il modello impedisce gli input fuori dallo stato `running`; i risultati parziali non vengono salvati. Vedere `HUMAN_AGENCY.md` per lo stato della prova, le formule e le condizioni di completamento.
 
-Le future visualizzazioni SVG/Canvas devono offrire equivalenti testuali. I dati dimostrativi appartengono a `datasets/`, con schede di provenienza. Documentare formule, ipotesi e limiti prima di presentare risultati. Non occorre aggiungere infrastruttura o dipendenze per predisporre funzionalità ancora non richieste.
+Le visualizzazioni SVG/Canvas devono offrire equivalenti testuali. Le schede di provenienza dei dati dimostrativi appartengono a `datasets/`; i generatori matematici possono restare nella cartella del laboratorio per essere testati senza DOM, senza duplicare dataset statici. Documentare formule, ipotesi e limiti prima di presentare risultati. Non occorre aggiungere infrastruttura o dipendenze per predisporre funzionalità ancora non richieste.
 
 ## Hosting e offline
 
