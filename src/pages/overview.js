@@ -21,5 +21,5 @@ export function renderOverview() {
         <aside class="principle-card" aria-label="Il principio guida"><span class="eyebrow">IL PRINCIPIO GUIDA</span><blockquote>Potenziare l’essere umano.<br>Preservare la sua autonomia.</blockquote><p>L’elaborazione è algoritmica.<br>L’interpretazione e la responsabilità sono umane.</p></aside>
       </div>
     </section>
-    <p class="scope-note">${icon('info', 16)}<span>Human Agency, Data, Intelligence e Digital Identity Lab sono interattivi. Ethics &amp; Governance Lab presenta temi e obiettivi in attesa dell’implementazione. Tutte le esperienze hanno finalità didattica.</span></p>`;
+    <p class="scope-note">${icon('info', 16)}<span>Tutti e cinque i laboratori sono interattivi. Scenari e risultati hanno finalità didattica: la responsabilità delle scelte resta umana.</span></p>`;
 }

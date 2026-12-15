@@ -1,0 +1,9 @@
+export const modes={hitl:'Human in the Loop',hotl:'Human on the Loop',hic:'Human in Command'};
+export const proposals=['Aprire la scheda dimostrativa A','Inserire la scheda B nella coda di revisione','Archiviare la copia dimostrativa C'];
+export function createOversight(){return {mode:'hitl',status:'idle',limit:3,conditions:false,cursor:0,pending:null,events:[]};}
+export function configure(o,patch){if(o.status==='running')throw new Error('Arresta il processo prima di modificare i limiti');const n={...o,...patch};if(!Object.hasOwn(modes,n.mode)||!Number.isInteger(n.limit)||n.limit<1||n.limit>3)throw new Error('Configurazione non valida');return n;}
+export function start(o,blocked=false){if(blocked)throw new Error('Avvio bloccato per pratica vietata o dossier insufficiente');if(o.status!=='idle')throw new Error('Occorre un ripristino esplicito');if(o.mode==='hic'&&!o.conditions)throw new Error('Definisci le condizioni operative');return {...o,status:'running'};}
+export function tick(o){if(o.status!=='running'||o.pending!==null)return o;if(o.cursor>=o.limit)return {...o,status:'completed'};const proposal=proposals[o.cursor];if(o.mode==='hitl')return {...o,pending:proposal,events:[...o.events,{kind:'proposta',proposal}]};const cursor=o.cursor+1;return {...o,cursor,status:cursor===o.limit?'completed':'running',events:[...o.events,{kind:'azione automatica simulata',proposal}]};}
+export function resolveProposal(o,accept){if(o.status!=='running'||o.mode!=='hitl'||o.pending===null)throw new Error('Nessuna proposta da decidere');const cursor=o.cursor+1;return {...o,cursor,pending:null,status:cursor===o.limit?'completed':'running',events:[...o.events,{kind:accept?'conferma umana':'rifiuto umano',proposal:o.pending}]};}
+export function stop(o){return {...o,status:'stopped',pending:null};}
+export function restore(o){if(o.status==='running')throw new Error('Arresta prima del ripristino');return {...o,status:'idle',cursor:0,pending:null};}
