@@ -48,3 +48,9 @@ La barra di avvio/stop resta visibile durante lo scorrimento dell’esercizio; E
 Gli stili di `src/labs/data/styles.css` sono limitati ai componenti Data Lab e riutilizzano i token condivisi. Tre tab con `aria-selected` organizzano gli esperimenti, con focus gestito da frecce e Home/End. Le rappresentazioni e gli elementi della relazione triadica sono pulsanti semantici con `aria-pressed`.
 
 Scatter plot con forme diverse per gruppi reali, anelli per predizione e croci per errori; vicini ispezionabili tramite selettore e lista. Il confronto delle distribuzioni usa riferimento chiaro, A tratteggiato e B pieno, con sigle e frequenze scritte. Ogni grafico ha titolo accessibile e tabella equivalente. Le tabelle ampie scorrono nel proprio contenitore, accessibile da tastiera; i risultati sono distinti dai parametri e dalle interpretazioni. Non sono presenti animazioni decorative o generazioni automatiche.
+
+## Intelligence Lab
+
+Stili locali in `src/labs/intelligence/styles.css`, tre tab coerenti con Data Lab, card separate per input/output e contesto. Note con `aria-expanded`, scelte con `aria-pressed` e feedback testuale senza punteggi dell’utente. Diagramma SVG con descrizione accessibile ed equivalente nelle card.
+
+Punteggio tecnico in una superficie blu notte; White Box con formula, pesi, contributi SVG e tabella equivalente. In Black Box tutti i controlli interni e le spiegazioni del modello sono nascosti tramite il contenitore `hidden`. Messaggi come documenti di testo, senza avatar o interfaccia di chat dal vivo. Teoria, timeline e verifica delle fonti sono comprimibili. Reset espliciti e nessuna animazione decorativa.

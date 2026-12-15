@@ -19,11 +19,12 @@
 - [x] Test del modello e verifica browser del primo laboratorio (vedere `docs/VERIFICA.md`).
 - [x] Data Lab: sette rappresentazioni, relazione triadica, k-NN con test invariato, preset di representation bias, modello categorico ricorsivo, confronto parallelo, entropia/TV e reset.
 - [x] 14 test Data Lab e regressione degli 8 test Human Agency; verifica browser di controlli, grafici, route e layout responsive.
-- [ ] Intelligence Lab: output predefiniti, interpretazione e verifica umana.
+- [x] Intelligence Lab: scenario ambientale e due facoltativi, contesto e ipotesi, Black/White Box con pesi e controfattuali, testi con origine rivelata, verifica delle fonti e timeline.
+- [x] 14 test Intelligence e regressione dei 22 precedenti; controlli browser di input/output, navigazione, reset e layout.
 - [ ] Digital Identity Lab: profilo fittizio, scelte di condivisione e Digital Twin concettuale.
 - [ ] Ethics & Governance Lab: scenario, fonti aggiornate, autovalutazione e responsabilità.
 
-Per ciascun laboratorio: definire domanda e modello didattico, verificare fonti, implementare interazioni accessibili, identificare simulazioni e limiti, fornire reset e percorso breve. Human Agency Lab e Data Lab sono disponibili; gli altri tre restano direzioni progettuali. È ancora necessaria la revisione scientifica con la docente e la prova sul dispositivo della presentazione.
+Per ciascun laboratorio: definire domanda e modello didattico, verificare fonti, implementare interazioni accessibili, identificare simulazioni e limiti, fornire reset e percorso breve. Human Agency, Data e Intelligence Lab sono disponibili; Digital Identity ed Ethics & Governance restano direzioni progettuali. È ancora necessaria la revisione scientifica con la docente e la prova sul dispositivo della presentazione.
 
 ## Fase 3 — Preparazione della presentazione
 

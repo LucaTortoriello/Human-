@@ -1,5 +1,17 @@
 # Verifica di navigazione e laboratori
 
+## Intelligence Lab — verifica del 15 dicembre 2026
+
+- Eseguito `node --test tests/*.test.mjs`: **36 test passati**, 14 Intelligence, 14 Data, 8 Human Agency. Regole, separazione del contesto, riproducibilità, normalizzazione/fallback, soglie e limiti, stesso modello Black/White, controfattuali minimi/non ottenibili, origini dei testi, fonti fittizie e reset. Nessuna modifica al codice dei due laboratori precedenti.
+- Chrome headless, profilo isolato e server locale sotto `/human-plus/`: regola 38>30, note rivelate senza cambio dell’output, quattro decisioni, tre ipotesi, scenari rete/accademico e ritorno al preset ambientale.
+- Black/White con punteggio e raccomandazione invariati; tre contributi nella tabella; A=82 porta il preset alla soglia 60. Soglia zero segnala controfattuale non ottenibile; pesi tutti zero ripristinano esplicitamente 50/30/20.
+- C1 rivela stringhe predefinite; C2 mostra il template effettivo e la provenienza A/B; documenti fittizi consultabili e riscontro del contenuto non supportato. Reset completo nasconde le rivelazioni e ripristina parametri, scenario e contesto.
+- Tastiera: freccia destra e End selezionano i tab e ne spostano il focus. Un solo pannello visibile e H1 unico. Nessun overflow di pagina su ciascun pannello a 320, 360, 390, 540, 768, 800, 1024 e 1440 px; tabelle con scorrimento proprio. Ispezionati screenshot desktop e mobile.
+- Link contestuale al Data Lab funzionante, riequilibrio k-NN e dieci generazioni ancora operativi; avvio/stop automatico Human Agency funzionante. Rientro, cronologia e ricaricamento ricreano il preset senza duplicazione delle azioni. Panoramica con cinque card, tre interattive; due laboratori ancora placeholder.
+- Nessuna eccezione JavaScript, errore HTTP o richiesta esterna osservata. Risorse relative e route diretta funzionanti in sottocartella. PDF locale invariato ed escluso da Git.
+
+I test matematici sono nel repository; script browser e screenshot sono temporanei. Non sono state eseguite prove su Safari/Firefox, screen reader, touch fisico, zoom manuale 200% o disconnessione fisica di Internet. La verifica di rete conferma l’assenza di dipendenze esterne; resta la prova sul dispositivo di presentazione. Formule, fonti, limiti e copione in `INTELLIGENCE_LAB.md`.
+
 ## Data Lab — verifica del 14 dicembre 2026
 
 - Eseguito `node --test tests/data-lab.test.mjs tests/human-agency.test.mjs`: **22 test passati**, 14 del nuovo laboratorio e 8 di regressione Human Agency. Riproducibilità, train/test separati, comuni invariati, k-NN/pareggi, matrice e metriche, comportamento effettivo del preset, probabilità, entropia, TV, quote 0/100, perdita delle categorie, denominatori nulli e reset. Formule e risultati numerici in `DATA_LAB.md`.
