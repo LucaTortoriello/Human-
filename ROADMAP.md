@@ -12,3 +12,13 @@
 - [ ] Pubblicazione Pages solo dopo richiesta esplicita.
 
 Risultati delle verifiche effettive in docs/VERIFICA.md.
+
+## Collaudo finale
+
+- [x] 23 test e collaudo dei cinque laboratori.
+- [x] Homepage e laboratori alle quattro risoluzioni richieste.
+- [x] Sei PNG reali 1920×1080 in docs/presentation-assets/.
+- [x] Link locali verificati sul server Python :8000.
+- [ ] Attivazione Pages e verifica pubblica: in attesa della conferma dopo blocco automatico.
+
+Dettagli operativi in docs/FINAL_RELEASE.md.

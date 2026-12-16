@@ -32,11 +32,12 @@ node --test tests/*.test.mjs
 
 Node recente è necessario soltanto per i test. Modelli, viste e controller sono separati; il registry definisce ordine e metadati dei cinque laboratori. Ogni mount restituisce il cleanup. I risultati Agency restano nella memoria della scheda fino al reset o al ricaricamento; gli altri laboratori ripartono al rientro.
 
+- [Release finale e screenshot](docs/FINAL_RELEASE.md)
 - [Preparazione orale](docs/ORAL_PREPARATION.md)
 - [Architettura](docs/ARCHITETTURA.md)
 - [Verifiche e limiti residui](docs/VERIFICA.md)
 - [Perimetro e requisiti](docs/SIMPLIFICATION.md)
 
-La versione completa è conservata nel branch remoto `full-version` al commit `0fde0f7b1aa6e7f48ab0604e86f030ee698a424e`. Su main sono rimossi mappa del corso, approfondimenti, Presentation Mode e relativi esperimenti secondari. Non è stata pubblicata questa versione su GitHub Pages.
+La versione completa è conservata nel branch remoto `full-version` al commit `0fde0f7b1aa6e7f48ab0604e86f030ee698a424e`. Su main sono rimossi mappa del corso, approfondimenti, Presentation Mode e relativi esperimenti secondari. Stato della pubblicazione, link PowerPoint e piano offline in [FINAL_RELEASE.md](docs/FINAL_RELEASE.md).
 
 La specifica ufficiale dell’esame non è presente nei file di progetto esaminati. Gli appunti locali non sono una specifica e non vengono distribuiti: la conformità ai requisiti obbligatori dell’esame resta da verificare con il testo ufficiale.
