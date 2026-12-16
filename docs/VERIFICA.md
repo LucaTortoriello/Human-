@@ -9,3 +9,14 @@
 Comando: `node --test tests/*.test.mjs`. Node è necessario soltanto per i test, non per il sito.
 
 Limiti: nessun collaudo con agente, calendario o account reale; nessuna prova con screen reader, touch fisico o proiettore. Osservazione di rete locale distinta da disconnessione fisica di Internet. Nessuna attestazione di sicurezza, conformità o validazione scientifica. Specifica ufficiale dell’esame non disponibile. GitHub Pages non attivato e nessun push in questa fase.
+
+## Collaudo centro di controllo
+
+- Tutti i test precedenti preservati. **24 test superati**: aggiunti contatori dopo approvazione/rifiuto, confronto semantico attiva/bozza, esiti dell’audit, protezione puntuale delle attività e invalidazione di una REVIEW dopo cambio policy.
+- Browser Chrome headless, risorse relative sotto una sottocartella: piano con 2 ALLOW, 3 pendenti, 2 BLOCK; approvazione webinar/incontro fino a 90 minuti; rifiuto messaggio; modifica proposta verso pranzo → BLOCK; reset; nuova protezione webinar → BLOCK.
+- Verificati bozza con policy attiva ancora a 15 minuti e differenza 15 → 20, sospensione coda, annullamento e applicazione. Nessun pulsante di approvazione per BLOCK. Calendario aggiornato solo dalle esecuzioni.
+- Nessuna eccezione JavaScript, risorsa mancante o richiesta esterna dal sito. Nessun overflow a 1280×720, 1366×768, 1920×1080 e 390×844.
+- Screenshot reali in docs/screenshots/: quattro viewport del piano iniziale e configurazione policy con bozza non applicata. Controllo visivo di desktop e mobile.
+- Backup final-release-labs verificato invariato a f5cf3d4e406246b5da76f61d9e3b1d1b31841c69. Nessun push né modifica Pages.
+
+Restano verifiche su screen reader, touch fisico, zoom manuale e browser alternativi. Gli screenshot documentano il rendering locale, non una certificazione di accessibilità o sicurezza.

@@ -1,6 +1,6 @@
 # HUMAN+ — Agency Firewall
 
-MVP di uno strato di autorizzazione tra un agente simulato e l’utente: **ALLOW**, **REVIEW**, **BLOCK**. L’agente propone come liberare 90 minuti nella giornata. Il motore applica la policy; il calendario cambia solo quando l’esecuzione è autorizzata.
+Centro di controllo per uno strato di autorizzazione tra un agente simulato e l’utente: **ALLOW**, **REVIEW**, **BLOCK**. L’agente propone come liberare 90 minuti nella giornata. Il motore applica la policy; il calendario cambia solo quando l’esecuzione è autorizzata.
 
 Tutto è sintetico e locale: nessun LLM, account esterno, messaggio reale, API, backend, dipendenza runtime da Internet o persistenza. Non è un sistema di sicurezza pronto per agenti reali.
 
@@ -27,7 +27,8 @@ Una policy in modifica blocca le interazioni con le proposte fino all’applicaz
 - `audit.js`: registro ordinato in memoria.
 - `session.js`: stato e transizioni, approvazioni puntuali, protezione dalla doppia esecuzione.
 - `scenario.js`: dati autorevoli sintetici e policy iniziale.
-- `view.js`: interfaccia DOM in italiano; stili e token locali.
+- `dashboard.js`: contatori derivati, confronto policy ed etichette del registro.
+- `view.js`: dashboard DOM in italiano; stili e token locali.
 
 ```sh
 node --test tests/*.test.mjs
@@ -38,3 +39,11 @@ Risultati e limiti in [docs/VERIFICA.md](docs/VERIFICA.md); decisioni architettu
 La piattaforma precedente è preservata nel branch locale **final-release-labs**, commit `f5cf3d4e406246b5da76f61d9e3b1d1b31841c69`. `full-version` conserva la versione estesa. I cinque laboratori non fanno parte del nuovo prodotto.
 
 Progetto universitario di Luca Tortoriello, corso «Il Fattore Umano nelle Trasformazioni Digitali», Università Campus Bio-Medico di Roma. Nessuna pretesa di validazione scientifica, clinica o normativa. Nessun PDF o appunto riservato distribuito.
+
+## Dashboard di controllo
+
+Interfaccia unica con stato agente, obiettivo e progresso, contatori, coda azioni, calendario effettivo, policy attiva e audit cronologico leggibile. Ogni richiesta mostra conseguenza prevista, regola applicata, revisione e stato di esecuzione. ALLOW conta le decisioni automatiche; le REVIEW approvate aumentano le esecuzioni ma non diventano ALLOW.
+
+La configurazione distingue policy attiva e bozza con confronto esplicito, applicazione e annullamento. È possibile proteggere categorie o singole attività. Modifiche non applicate sospendono generazione e decisioni sulle richieste; annullare la bozza non cambia lo stato o l’audit. Il reset ripristina tutto.
+
+Screenshot reali della dashboard in [docs/screenshots](docs/screenshots/README.md). Verificati 24 test automatici e flusso browser completo; nessuna attivazione Pages o integrazione esterna.

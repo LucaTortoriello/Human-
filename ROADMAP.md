@@ -11,3 +11,12 @@
 - [ ] Prova manuale di accessibilità e del copione sul dispositivo finale.
 
 Nessuna integrazione esterna o attivazione GitHub Pages prevista per questa fase.
+
+## Centro di controllo
+
+- [x] Sidebar blu notte, workspace chiaro e gerarchia di prodotto.
+- [x] Stato, progresso, contatori e calendario derivati dalla sessione.
+- [x] Ispezione azioni, conseguenze e approvazione/rifiuto/modifica.
+- [x] Policy attiva/bozza, annullamento e protezione di singole attività.
+- [x] Audit leggibile di transizioni reali.
+- [x] 24 test, workflow browser completo e screenshot desktop/mobile.

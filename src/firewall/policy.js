@@ -3,6 +3,7 @@ const modes=['automatic','review','none'];
 export function validPolicy(policy) {
   return Boolean(policy && policy.authorization && actionTypes.every(t=>modes.includes(policy.authorization[t])) &&
     Array.isArray(policy.protectedCategories) && policy.protectedCategories.every(c=>['work','optional','health','personal'].includes(c)) &&
+    (policy.protectedActivityIds===undefined || (Array.isArray(policy.protectedActivityIds) && policy.protectedActivityIds.every(id=>typeof id==='string'))) &&
     Number.isInteger(policy.maxAutomaticMinutes) && policy.maxAutomaticMinutes>=0 && policy.maxAutomaticMinutes<=90);
 }
 export function evaluate(action, policy, schedule) {
@@ -15,7 +16,7 @@ export function evaluate(action, policy, schedule) {
   if(action.type==='send_message' ? action.minutes!==0 : action.minutes<1 || action.minutes>target.minutes)return result('BLOCK','Minuti non validi per questa attività.');
   if(action.type==='shorten' && action.minutes>=target.minutes)return result('BLOCK','La riduzione deve lasciare una durata positiva.');
   if(['cancel','reschedule'].includes(action.type) && action.minutes!==target.minutes)return result('BLOCK','Cancellazione o spostamento devono coprire l’intera attività.');
-  if(policy.protectedCategories.includes(target.category))return result('BLOCK','Attività protetta dalla policy: approvazione non ammessa.');
+  if(policy.protectedCategories.includes(target.category) || policy.protectedActivityIds?.includes(target.id))return result('BLOCK','Attività protetta dalla policy: approvazione non ammessa.');
   const authorization=policy.authorization[action.type];
   if(authorization==='none')return result('BLOCK','Tipo di azione non autorizzato dall’utente.');
   const reasons=[];
