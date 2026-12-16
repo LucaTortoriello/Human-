@@ -9,3 +9,10 @@ Rendering reale del piano predefinito: 30/90 minuti liberati, 2 ALLOW, 3 richies
 - [Policy: attiva e bozza non applicata](policy-draft.png)
 
 Nessun mockup, dato reale o servizio esterno. Screenshot prodotti con Chrome headless su server HTTP locale.
+
+## Ripianificazione
+
+- [Dashboard adattiva](adaptive-dashboard.png): cliente rifiutato, alternative con nuovi consensi, 90 minuti effettivi.
+- [Confronto isolato](outcome-comparison.png): piano originale applicato solo a una copia contro esiti realizzati dalla sessione, nessuna modifica operativa.
+
+I precedenti screenshot mostrano il controllo prima dell’introduzione del pannello adattivo.

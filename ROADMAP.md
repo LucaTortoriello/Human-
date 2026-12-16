@@ -20,3 +20,13 @@ Nessuna integrazione esterna o attivazione GitHub Pages prevista per questa fase
 - [x] Policy attiva/bozza, annullamento e protezione di singole attività.
 - [x] Audit leggibile di transizioni reali.
 - [x] 24 test, workflow browser completo e screenshot desktop/mobile.
+
+## Ripianificazione entro i confini umani
+
+- [x] Ricerca deterministica di alternative a blocchi/rifiuti.
+- [x] Stesso firewall per ogni alternativa, nuovi ID e consensi.
+- [x] Nessuna mutazione automatica della policy o aggiramento delle protezioni.
+- [x] Esaurimento delle opzioni e residuo dichiarati.
+- [x] Confronto controfattuale isolato e valori calcolati.
+- [x] 34 test, workflow browser, screenshot e copione di due minuti.
+- [ ] Prova cronometrata sul dispositivo finale.

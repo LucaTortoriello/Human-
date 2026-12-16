@@ -22,6 +22,6 @@ export function consequences(action){
   return text[action.type]??'Richiesta non valida: nessuna esecuzione autorizzata.';
 }
 export function describeEvent(entry){
-  const labels={SESSION_STARTED:'Sessione avviata',PROPOSED:'Proposta ricevuta',POLICY_EVALUATED:'Policy valutata',EXECUTED:'Esecuzione simulata',HUMAN_APPROVED:'Approvazione umana',HUMAN_REJECTED:'Rifiuto umano',ACTION_CHANGED:'Proposta modificata',POLICY_CHANGED:'Policy aggiornata',EXECUTION_DENIED:'Esecuzione impedita'};
+  const labels={SESSION_STARTED:'Sessione avviata',PROPOSED:'Proposta ricevuta',POLICY_EVALUATED:'Policy valutata',EXECUTED:'Esecuzione simulata',HUMAN_APPROVED:'Approvazione umana',HUMAN_REJECTED:'Rifiuto umano',ACTION_CHANGED:'Proposta modificata',POLICY_CHANGED:'Policy aggiornata',EXECUTION_DENIED:'Esecuzione impedita',REPLAN_REQUESTED:'Ripianificazione richiesta',ALTERNATIVE_PROPOSED:'Alternativa proposta'};
   return {title:labels[entry.event]??entry.event,reference:entry.id??entry.action?.id??'Sistema',detail:entry.reasons?.join(' ')??entry.reason??(entry.event==='EXECUTED'?`${entry.effect} ${entry.freedMinutes} min liberati.`:entry.event==='PROPOSED'?consequences(entry.action):entry.event==='HUMAN_APPROVED'?'Consenso esplicito per questa revisione.':entry.event==='HUMAN_REJECTED'?'La proposta non sarà eseguita.':'Richiesta rivalutata sul contesto corrente.')};
 }

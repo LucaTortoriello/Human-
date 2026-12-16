@@ -47,3 +47,11 @@ Interfaccia unica con stato agente, obiettivo e progresso, contatori, coda azion
 La configurazione distingue policy attiva e bozza con confronto esplicito, applicazione e annullamento. È possibile proteggere categorie o singole attività. Modifiche non applicate sospendono generazione e decisioni sulle richieste; annullare la bozza non cambia lo stato o l’audit. Il reset ripristina tutto.
 
 Screenshot reali della dashboard in [docs/screenshots](docs/screenshots/README.md). Verificati 24 test automatici e flusso browser completo; nessuna attivazione Pages o integrazione esterna.
+
+## Ripianificazione adattiva
+
+Blocchi e rifiuti attivano una ricerca deterministica di alternative, visibile nella dashboard. “Proponi alternative” le inoltra allo stesso firewall: nessuna modifica della policy, nessun accesso alle attività protette, nessun consenso ereditato. Le opzioni esaurite producono un report con i minuti mancanti, non un allentamento dei vincoli.
+
+È possibile rifiutare lo spostamento del cliente e raggiungere comunque 90 minuti mediante nuove alternative e approvazioni. Un confronto isolato mette il piano originale senza confini accanto agli esiti autorizzati attuali, con valori calcolati e nessun impatto sul calendario operativo.
+
+[Architettura adattiva, limiti e copione di due minuti](docs/ADAPTIVE_REPLANNING.md). Test automatici: **34 superati**, inclusi tutti i 24 precedenti. Nessuna attivazione GitHub Pages.

@@ -11,3 +11,6 @@ MVP locale di autorizzazione tra agente simulato e utente, non più piattaforma 
 - Dati dinamici tramite DOM sicuro; innerHTML solo per template editoriali statici. Nessun dato sensibile o LocalStorage.
 - Non modificare o distribuire PDF e appunti locali. Specifica d’esame non disponibile: non inventare requisiti.
 - Eseguire i test del nuovo prodotto e verifiche proporzionate. Aggiornare README, ROADMAP e docs. Dichiarare limiti e verifiche non eseguibili.
+
+- Ripianificazione: catalogo finito in replanner.js, mai cambiare la policy dell’utente. Escludere attività protette/rifiutate, richieste pendenti e destinazioni già interessate da alternative; ogni nuova proposta attraversa assess ed executor con nuovi consensi. Segnalare i limiti del catalogo senza dedurre impossibilità universale.
+- Confronto: controfattuale originale isolato in comparison.js, nessuna mutazione della sessione o consenso inventato. Valori dai calendari/audit effettivi; nessun punteggio di autonomia o rischio. Cancellare la vista del confronto quando cambia lo stato operativo.

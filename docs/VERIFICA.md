@@ -20,3 +20,13 @@ Limiti: nessun collaudo con agente, calendario o account reale; nessuna prova co
 - Backup final-release-labs verificato invariato a f5cf3d4e406246b5da76f61d9e3b1d1b31841c69. Nessun push né modifica Pages.
 
 Restano verifiche su screen reader, touch fisico, zoom manuale e browser alternativi. Gli screenshot documentano il rendering locale, non una certificazione di accessibilità o sicurezza.
+
+## Ripianificazione adattiva
+
+- **34 test superati**, con tutti i 24 precedenti conservati. Dieci nuovi test verificano ricerca pura, nuova valutazione delle alternative, REVIEW pendente, nuovi consensi, esclusione destinazioni rifiutate/pendenti/protette, policy invariata, esaurimento senza cicli, impossibilità circoscritta, invalidazione dopo cambio confini e isolamento del confronto.
+- Browser Chrome su server locale: confronto iniziale 150/30 minuti senza modifiche all’audit; rifiuto cliente, nuove alternative e approvazioni fino a 90; cliente ancora oggi; pranzo/famiglia protetti; rifiuti ripetuti fino a esaurimento con 45 minuti mancanti; reset.
+- Tabella finale governata: 90 minuti, 3 operazioni automatiche, 2 approvate, 2/2 protette preservate, zero minuti mancanti. Valori letti dall’interfaccia durante il collaudo.
+- Nessuna eccezione JavaScript, risorsa mancante o richiesta esterna. Nessun overflow, anche a confronto aperto, a 1280×720, 1366×768, 1920×1080 e 390×844.
+- Screenshot reali: docs/screenshots/adaptive-dashboard.png e outcome-comparison.png. Backup final-release-labs invariato. Nessuna attivazione Pages.
+
+Durata di due minuti non misurata con utenti; necessario collaudo sul dispositivo della demo. Il catalogo finito non prova impossibilità generale, né la simulazione valida una misura scientifica di autonomia o sicurezza.

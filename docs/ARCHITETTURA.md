@@ -38,3 +38,9 @@ Dati dinamici inseriti tramite textContent e API DOM; innerHTML solo per templat
 `protectedActivityIds` è un campo opzionale della policy, compatibile con le policy esistenti: protegge una singola destinazione con la medesima precedenza BLOCK delle categorie. Non modifica l’algoritmo delle altre regole. La bozza resta separata: nessuna mutazione di Session prima di Applica. Il confronto tratta gli elenchi come insiemi, evitando modifiche fittizie per il solo ordine. Annulla ricopia la policy attiva senza registrare transizioni inesistenti. La bozza sospende i controlli sulla coda tramite inert e la generazione tramite disabled; il motore e l’esecutore restano il punto di enforcement.
 
 La vista usa API DOM sicure per dati, nomi, audit e differenze. L’audit presenta eventi reali in ordine crescente, con sequenza, riferimento, decisione ed esito. Nessuna ora simulata, nessun invio o persistenza. Sidebar con ancore interne alla stessa dashboard; layout responsive, controlli con label, focus visibile, messaggi live, progress nativo e testo equivalente. Nessun framework, font remoto o API.
+
+## Adattamento del piano
+
+`replanner.js` calcola in modo puro un catalogo finito di proposte sostitutive su blocchi/rifiuti, risorse correnti e policy attiva. `session.replan()` assegna nuove richieste, registra la provenienza e riutilizza assess/execute: non esiste un percorso alternativo all’enforcement. Gli snapshot espongono il report della ricerca senza mutare lo stato. `comparison.js` mantiene il controfattuale senza confini isolato e legge gli esiti autorizzati da una copia della sessione, classificando le esecuzioni dall’audit reale.
+
+Regole, limiti, semantica dei contatori e copione in ADAPTIVE_REPLANNING.md. Policy engine, chiave di contesto ed executor invariati in questa estensione.

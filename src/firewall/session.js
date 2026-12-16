@@ -1,3 +1,4 @@
+import {planAlternatives} from './replanner.js';
 import {createSchedule,defaultPolicy} from './scenario.js';
 import {proposeActions} from './agent.js';
 import {evaluate,contextKey,validPolicy} from './policy.js';
@@ -16,7 +17,17 @@ export function createSession() {
     audit.record('EXECUTED',{id:item.action.id,revision:item.revision,decision:result.evaluation.decision,freedMinutes:result.freedMinutes,effect:result.effect});
   }
   return {
-    snapshot:()=>structuredClone({policy,schedule,actions,freedMinutes,audit:audit.read()}),
+    snapshot:()=>structuredClone({policy,schedule,actions,freedMinutes,audit:audit.read(),replanning:planAlternatives({policy,schedule,actions,freedMinutes})}),
+    replan(){
+      const plan=planAlternatives({policy,schedule,actions,freedMinutes});
+      audit.record('REPLAN_REQUESTED',{reason:plan.reason,remainingMinutes:plan.remaining});
+      for(const proposal of plan.candidates){
+        const item={action:proposal.action,revision:1,origin:'alternative',respondsTo:proposal.respondsTo};
+        actions.push(item);audit.record('ALTERNATIVE_PROPOSED',{action:item.action,respondsTo:item.respondsTo,reason:'Nuova proposta entro i confini umani; nessun consenso precedente riutilizzato.'});
+        assess(item);if(item.status==='ready')execute(item);
+      }
+      return plan.candidates.length;
+    },
     propose(){if(actions.length)return;actions=proposeActions().map(action=>({action,revision:1}));for(const item of actions){audit.record('PROPOSED',{action:item.action});assess(item);if(item.status==='ready')execute(item);}},
     approve(id){const item=find(id);if(item.status!=='pending')return;assess(item);if(item.status!=='pending')return;audit.record('HUMAN_APPROVED',{id,revision:item.revision});execute(item,contextKey(item.action,policy,schedule));},
     reject(id){const item=find(id);if(!['pending','ready'].includes(item.status))return;item.status='rejected';audit.record('HUMAN_REJECTED',{id,revision:item.revision});},
