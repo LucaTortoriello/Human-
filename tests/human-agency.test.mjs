@@ -49,14 +49,14 @@ test('assistenza deterministica parziale, zona libera e nessun movimento senza i
 });
 
 test('raggiungere direttamente l’arrivo non salta i riferimenti ordinati', () => {
-  for (const mode of ['manual', 'assisted', 'transfer']) {
+  for (const mode of ['manual', 'assisted']) {
     const trial = new AgencyTrial(mode, 100); trial.start(0); trial.moveTo(endPoint, 100);
     assert.equal(trial.status, 'running'); assert.equal(trial.result(), null);
   }
 });
 
-test('assistenza e prova finale completano soltanto con un percorso umano', () => {
-  for (const mode of ['assisted', 'transfer']) {
+test('assistenza completa soltanto con un percorso umano', () => {
+  for (const mode of ['assisted']) {
     const trial = new AgencyTrial(mode, 100); trial.start(0);
     ideal.slice(1).forEach((p, i) => trial.moveTo(p, i + 1));
     assert.equal(trial.status, 'completed');

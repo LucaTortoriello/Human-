@@ -51,7 +51,7 @@ export function mountAgency(main,{session=exploreSession}={}) {
       exits: String(m.exits), inside: `${number(m.insidePercent)}%`,
       correction: trial.mode === 'automatic' ? 'N.a.' : `${number(m.meanCorrection)} u`,
     } : {};
-    for (const key of ['elapsed', 'deviation', 'exits', 'inside', 'correction']) $(`#metric-${key}`).textContent = values[key] ?? '—';
+    for (const key of ['elapsed', 'deviation']) $(`#metric-${key}`).textContent = values[key] ?? '—';
     $('#agency-sample-note').textContent = m.samples ? `${m.samples} campioni spaziali ${trial.mode === 'automatic' ? 'generati dal codice' : 'dalla traccia del comando umano'} · ${trial.status === 'completed' ? 'Prova completata' : trial.status === 'interrupted' ? 'Prova interrotta: misure parziali, escluse dal confronto' : 'Misure parziali'}${trial.mode === 'assisted' ? ` · Deviazione del comando originale: ${number(m.meanRawDeviation)} u` : ''}.` : 'Nessun campione registrato. Le misure appariranno dopo l’avvio.';
   }
 
@@ -65,12 +65,9 @@ export function mountAgency(main,{session=exploreSession}={}) {
     $('#agency-strength-value').value = `${session.strength}%`;
     $('#agency-mode-note').textContent = modes[trial.mode].note;
     root.querySelectorAll('[data-mode]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === trial.mode)));
-    $('#agency-transfer').setAttribute('aria-pressed', String(trial.mode === 'transfer'));
     root.querySelectorAll('[data-direction]').forEach(button => { button.disabled = !running || trial.mode === 'automatic'; });
     surface.dataset.running = String(running);
     surface.dataset.automatic = String(trial.mode === 'automatic');
-    $('#agency-assessment').hidden = trial.status !== 'completed';
-    $('#agency-authorship').value = String(session.results.get(trial.mode)?.authorship ?? '');
   }
 
   function paintResults() {
@@ -82,15 +79,15 @@ export function mountAgency(main,{session=exploreSession}={}) {
       const heading = document.createElement('th');
       heading.scope = 'row'; heading.textContent = config.label;
       const note = document.createElement('small');
-      note.textContent = mode === 'transfer' ? 'Facoltativa · controllo diretto' : 'Controllo umano diretto';
+      note.textContent = 'Controllo umano diretto';
       // Testi espliciti in italiano; nessuna percentuale di autonomia dedotta.
       if (mode === 'automatic') note.textContent = 'Nessuna esecuzione motoria umana';
       if (mode === 'assisted') note.textContent = result ? `Intensità impostata: ${result.strength}%` : 'Controllo umano con correzione';
       heading.append(note); row.append(heading);
       if (!result) {
-        const cell = document.createElement('td'); cell.colSpan = 6; cell.className = 'not-run'; cell.textContent = 'Non eseguita'; row.append(cell);
+        const cell = document.createElement('td'); cell.colSpan = 2; cell.className = 'not-run'; cell.textContent = 'Non eseguita'; row.append(cell);
       } else {
-        const values = [`${number(result.elapsed / 1000)} s`, `${number(result.meanDeviation)} u`, String(result.exits), `${number(result.insidePercent)}%`, result.meanCorrection === null ? 'Non applicabile' : `${number(result.meanCorrection)} u`, result.authorship ? `${result.authorship} / 5` : 'Non indicata'];
+        const values = [`${number(result.elapsed / 1000)} s`, `${number(result.meanDeviation)} u`];
         values.forEach((value, i) => {
           const cell = document.createElement('td'); cell.textContent = value;
           if (i === 1 && mode === 'assisted') {
@@ -158,7 +155,6 @@ export function mountAgency(main,{session=exploreSession}={}) {
   listen($('#agency-stop'), 'click', () => stop());
   listen($('#agency-reset'), 'click', () => reset());
   root.querySelectorAll('[data-mode]').forEach(button => listen(button, 'click', () => reset(button.dataset.mode)));
-  listen($('#agency-transfer'), 'click', () => { reset('transfer'); $('#agency-start').focus({ preventScroll: true }); });
   listen($('#agency-strength'), 'input', event => {
     session.strength = Number(event.target.value);
     trial.strength = session.strength;
@@ -169,11 +165,6 @@ export function mountAgency(main,{session=exploreSession}={}) {
     reset('manual'); paintResults();
     announce('Tutti i risultati sono stati cancellati. Modalità manuale pronta.');
   });
-  listen($('#agency-authorship'), 'change', event => {
-    const result = session.results.get(trial.mode);
-    if (trial.status === 'completed' && result) { result.authorship = event.target.value ? Number(event.target.value) : null; paintResults(); }
-  });
-
   function coordinates(event) {
     const matrix = surface.getScreenCTM();
     return matrix ? new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()) : null;
@@ -216,6 +207,6 @@ export function mountAgency(main,{session=exploreSession}={}) {
   const cleanup = () => {
     disposed = true; trial.interrupt(performance.now()); cancelFrame(); releasePointer(); events.abort();
   };
-  cleanup.presentation={stop,suspend:stop};
+  listen(document, 'fullscreenchange', () => {if (!document.fullscreenElement) stop();});
   return cleanup;
 }

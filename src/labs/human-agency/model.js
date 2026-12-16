@@ -5,7 +5,6 @@ export const modes = Object.freeze({
   manual: { label: 'A · Manuale', note: 'Muovi tu il cursore. Il sistema registra il percorso senza correggerlo.' },
   automatic: { label: 'B · Automazione totale', note: 'Il codice esegue il percorso in circa 5 secondi. Tu osservi e puoi interromperlo.' },
   assisted: { label: 'C · Assistenza adattiva', note: 'Muovi tu il cursore. Una correzione parziale cresce con la deviazione; non esegue il compito al tuo posto.' },
-  transfer: { label: 'Prova finale · Senza assistenza', note: 'Una nuova prova manuale facoltativa. Il confronto non dimostra apprendimento.' },
 });
 
 export class AgencyTrial {

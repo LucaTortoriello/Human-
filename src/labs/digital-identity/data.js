@@ -16,11 +16,3 @@ export function createEvent(activityId, sequence, eligible) {
     category:activity.category, timestamp:`T+${String(sequence*5).padStart(3,'0')} min`,
     interaction:activity.interaction, source:activity.source, eligible:Boolean(eligible) };
 }
-export const healthRecords = Object.freeze([
-  { id:'F-001', name:'Persona Alfa', ageBand:'20–29', zone:'D1', day:'G1', activity:30, rest:7, steps:4000 },
-  { id:'F-002', name:'Persona Beta', ageBand:'20–29', zone:'D2', day:'G2', activity:50, rest:8, steps:6000 },
-  { id:'F-003', name:'Persona Gamma', ageBand:'30–39', zone:'D1', day:'G1', activity:40, rest:6, steps:5000 },
-  { id:'F-004', name:'Persona Delta', ageBand:'30–39', zone:'D3', day:'G3', activity:20, rest:null, steps:3000 },
-  { id:'F-005', name:'Persona Epsilon', ageBand:'60–69', zone:'D2', day:'G2', activity:25, rest:7.5, steps:3500 },
-  { id:'F-006', name:'Persona Zeta', ageBand:'60–69', zone:'D4', day:'G4', activity:35, rest:6.5, steps:4500 },
-].map(Object.freeze));

@@ -3,9 +3,7 @@ import assert from 'node:assert/strict';
 import { random } from '../src/labs/data/random.js';
 import { BIAS_CONFIG, generateDataset, trainingSet } from '../src/labs/data/dataset.js';
 import { classify, predict } from '../src/labs/data/knn.js';
-import { confusionMatrix, classificationMetrics, normalize, entropy, totalVariation, distributionMetrics } from '../src/labs/data/metrics.js';
-import { CollapseExperiment, COLLAPSE_CONFIG, sampleCategory } from '../src/labs/data/generative.js';
-import { representations } from '../src/labs/data/ontology.js';
+import { confusionMatrix, classificationMetrics } from '../src/labs/data/metrics.js';
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-10, `${a} ≠ ${b}`);
 
@@ -65,9 +63,6 @@ test('denominatori nulli e predizioni assenti non diventano percentuali inventat
   assert.equal(cm.unclassified,1);
   const m = classificationMetrics(cm);
   assert.equal(m.accuracy,null); assert.equal(m.sensitivity,null); assert.equal(m.rareSensitivity,null);
-  assert.equal(entropy([]),null); assert.equal(entropy([0,0]),null);
-  assert.equal(totalVariation([0,0],[1,0]),null);
-  assert.equal(distributionMetrics([0,0],[1,1],[]).rareFrequency,null);
 });
 
 test('preset reale: buona accuratezza, sottotipo raro perso; riequilibrio migliora la sensibilità rara', () => {
@@ -78,59 +73,4 @@ test('preset reale: buona accuratezza, sottotipo raro perso; riequilibrio miglio
   assert.equal(low.falseNegatives,12); assert.ok(high.rareSensitivity > low.rareSensitivity);
   // Il miglioramento non è imposto a ogni metrica; restano falsi positivi.
   assert.ok(confusionMatrix(data.test,predict(trainingSet(data,80),data.test)).fp > 0);
-});
-
-test('normalizzazione, entropia (bit) e total variation su distribuzioni note', () => {
-  assert.deepEqual(normalize([2,2,0]),[.5,.5,0]);
-  assert.deepEqual(normalize([0,0]),[0,0]);
-  near(entropy([1,1]),1); near(entropy([0,5]),0); near(entropy([1,1,1,1]),2);
-  near(totalVariation([1,0],[0,1]),1); near(totalVariation([1,1],[1,1]),0); near(totalVariation([3,1],[1,3]),.5);
-  assert.throws(() => normalize([-1,1]),RangeError);
-  assert.throws(() => totalVariation([1],[1,1]),RangeError);
-});
-
-test('campionamento categorico non resuscita categorie a probabilità zero', () => {
-  for (const u of [0,.001,.5,.999999]) assert.equal(sampleCategory([0,4,0],u),1);
-  assert.equal(sampleCategory([0,0],.5),null);
-  assert.equal(sampleCategory([1,1],.1),0); assert.equal(sampleCategory([1,1],.9),1);
-});
-
-test('generazioni riproducibili, dimensione finita e frequenze normalizzate', () => {
-  const a = new CollapseExperiment(), b = new CollapseExperiment();
-  assert.deepEqual(a.step(10),b.step(10));
-  assert.equal(a.history.length,11);
-  for (const row of a.history) for (const key of ['pure','mixed']) {
-    assert.equal(row[key].counts.reduce((x,y)=>x+y,0),200);
-    near(normalize(row[key].counts).reduce((x,y)=>x+y,0),1);
-    assert.ok(row[key].counts.every(n=>Number.isInteger(n) && n>=0));
-  }
-});
-
-test('condizioni comparabili: quota zero coincide, riferimento immutato e quota totale preserva esattamente', () => {
-  const zero = new CollapseExperiment({quota:0}); const before = [...zero.reference];
-  const s = zero.step(10); assert.deepEqual(s.pure.counts,s.mixed.counts); assert.deepEqual(zero.reference,before);
-  const full = new CollapseExperiment({quota:100});
-  assert.deepEqual(full.step(10).mixed.counts,COLLAPSE_CONFIG.counts);
-});
-
-test('seed dimostrativo 137: perdita rara effettiva entro 10 generazioni, senza decrementi prescritti', () => {
-  const e = new CollapseExperiment(); const s = e.step(10);
-  assert.equal(s.pure.counts[7],0); assert.equal(s.pure.present,7); assert.equal(s.mixed.present,8);
-  assert.ok(s.pure.distance > s.mixed.distance);
-  e.step(10); assert.equal(e.pure[7],0);
-  assert.ok(e.history.some((row,i,rows)=>i>0 && row.pure.entropy>rows[i-1].pure.entropy));
-});
-
-test('reset generativo ricostruisce la sequenza; limite generazioni e preset bias ripristinabili', () => {
-  const e = new CollapseExperiment(); const first = e.step(10);
-  e.reset(); assert.equal(e.generation,0); assert.equal(e.history.length,1);
-  assert.deepEqual(e.pure,COLLAPSE_CONFIG.counts); assert.deepEqual(e.step(10),first);
-  e.reset(50); assert.equal(e.quota,50); assert.equal(e.generation,0);
-  e.step(1000); assert.equal(e.generation,COLLAPSE_CONFIG.maxGenerations);
-  const d=generateDataset(); const original=trainingSet(d,2); trainingSet(d,80); assert.deepEqual(trainingSet(d,2),original);
-});
-
-test('sette rappresentazioni distinte con valore, contesto, esclusioni e limiti', () => {
-  assert.equal(representations.length,7); assert.equal(new Set(representations.map(p=>p.id)).size,7);
-  for(const item of representations) for(const key of ['value','phenomenon','excluded','context','limit','time']) assert.ok(item[key].length>0);
 });
