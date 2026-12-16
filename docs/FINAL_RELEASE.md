@@ -1,0 +1,82 @@
+# HUMAN+ — Agency Firewall · Release accademica finale
+
+## Idea e perimetro
+
+Un centro di controllo locale tra un agente simulato e l’utente: l’agente cerca un piano per liberare 90 minuti, ma le attività protette e i consensi umani prevalgono sul raggiungimento del risultato. Se una proposta viene bloccata o rifiutata, il pianificatore cerca alternative nel proprio catalogo senza cambiare la policy.
+
+**Applicazione basata su simulazioni deterministiche, non su un LLM. Non costituisce un sistema di autorizzazione di livello produttivo.** Nessun account, servizio esterno, messaggio reale, API, backend, dipendenza runtime da Internet o persistenza.
+
+Il progetto resta circoscritto a human agency, automazione e responsabilità umana. Nessun nuovo modulo teorico o esperimento aggiunto per la release finale.
+
+## Architettura finale
+
+| Modulo | Responsabilità |
+| --- | --- |
+| `scenario.js` | Calendario sintetico autorevole e policy iniziale |
+| `agent.js` | Sette proposte originali deterministiche |
+| `replanner.js` | Ricerca pura di alternative, con catalogo finito e limiti espliciti |
+| `policy.js` | Validazione, priorità dei divieti e decisioni ALLOW/REVIEW/BLOCK |
+| `executor.js` | Ricontrollo della policy ed effetti sul solo calendario simulato |
+| `session.js` | Stato, revisioni, nuovi consensi, esecuzione e ripianificazione |
+| `audit.js` | Registro sequenziale in memoria delle transizioni effettive |
+| `comparison.js` | Controfattuale isolato e lettura di una copia degli esiti autorizzati |
+| `dashboard.js` | Contatori derivati, confronto della bozza policy ed etichette del registro |
+| `view.js` | Dashboard DOM in italiano; interazioni e reset di sessione/interfaccia |
+
+HTML, CSS e JavaScript ES6 vanilla; token e risorse locali. Test Node senza dipendenze aggiuntive. Dati variabili tramite textContent e API DOM; template HTML solo editoriali interni.
+
+## Funzionalità e garanzie preservate
+
+- **Obiettivo delegato:** recuperare 90 minuti; il totale mostra solo modifiche eseguite.
+- **Confini umani:** autorizzazioni per operazione, soglia per singola azione, categorie e attività protette. Policy attiva distinta dalla bozza; applicazione e annullamento espliciti.
+- **Proposte dell’agente:** operazione, destinazione, conseguenza prevista, regola applicata, revisione e stato.
+- **Esecuzioni autorizzate:** ALLOW esegue entro i limiti; REVIEW resta pendente fino a consenso puntuale; BLOCK non dispone di approvazione diretta.
+- Modifica di proposta/policy → rivalutazione. Nessun riuso di consenso, doppia esecuzione o modifica di operazioni già eseguite. L’esecutore verifica nuovamente la policy.
+- Ripianificazione: esclude attività protette, rifiutate, destinazioni pendenti o già tentate come alternative. Nuovi ID e nuove valutazioni; limiti del catalogo dichiarati quando l’obiettivo resta incompleto.
+- Audit leggibile di proposte, regole, interventi umani ed esiti. Nessuna voce di approvazione inventata dal rendering.
+
+### Confronto: ipotesi e simulazione autorizzata
+
+La prima colonna applica tutte le sette proposte originali a un calendario separato, senza confini: **150 minuti**, sette azioni automatiche ipotetiche, nessuna approvazione. Include la cancellazione di pranzo e tempo personale; non è il risultato operativo della sessione e non rappresenta una soluzione accettabile solo perché recupera più tempo.
+
+La seconda colonna legge una copia degli esiti realizzati dalla sessione, comprese alternative. Nel copione finale: **90 minuti, tre azioni automatiche, due approvate, due attività protette su due preservate, zero minuti mancanti**. Le attività protette sono quelle della policy attiva al momento del confronto, paragonate al calendario iniziale. Il confronto non modifica calendario, policy o audit. Una transizione operativa elimina il confronto precedente, da ricalcolare.
+
+### Reset per demo ripetute
+
+“Reset sessione” crea una nuova sessione, ripristina calendario e policy predefiniti e cancella proposte, risultati, approvazioni e audit precedenti. Il nuovo registro contiene soltanto l’avvio della nuova sessione. Vengono chiusi configurazione e confronto, annullata la bozza, svuotata la tabella e ripristinati scorrimento e focus su “Genera piano”. Nessun timer o processo remoto da arrestare.
+
+## Validazione effettivamente eseguita
+
+- `node --test tests/*.test.mjs`: **35 test superati**, inclusi tutti i 34 precedenti e una regressione su tre reset dopo demo e cambio policy.
+- `node scripts/check-academic-release.mjs`: tre demo complete nel browser con rifiuto del cliente, alternative, nuovi consensi e raggiungimento di 90 minuti. Ripetizione con bozza non applicata e confronto aperto prima del reset: nessun risultato o consenso residuo.
+- Verificati contatori, assenza di approvazione su BLOCK, audit invariato dal confronto e valori esatti della tabella.
+- Layout desktop 1920×1080, laptop 1366×768 e 1280×720, mobile 390×844, anche con confronto e configurazione aperti: nessun overflow orizzontale.
+- Focus con tastiera, ritorno del focus dopo reset, controlli con label, progress nativo e intestazioni della tabella. Osservazione di rete del sito: nessuna richiesta esterna, risorsa mancante o eccezione JavaScript durante il collaudo.
+- Cinque screenshot reali PNG 1920×1080, controllati visivamente, in [screenshots/final](screenshots/final/README.md).
+- Backup `final-release-labs` invariato a `f5cf3d4e406246b5da76f61d9e3b1d1b31841c69`; `full-version` non modificato. GitHub Pages non attivato o configurato, nessun push in questa fase.
+
+Lo script browser usa Chrome con DevTools sulla porta 9223 e un server di collaudo temporaneo sulla porta 8001. Non è una dipendenza del prodotto. Su macOS, avviare prima Chrome con un profilo temporaneo dedicato:
+
+```sh
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --remote-debugging-port=9223 --user-data-dir=/tmp/human-academic-chrome --no-first-run about:blank
+```
+
+Da un secondo terminale, nella cartella del repository, eseguire il comando Node indicato sopra; lo script rigenera i cinque screenshot. Chiudere il Chrome di collaudo al termine.
+
+## Avvio e preparazione per l’esame
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Aprire http://127.0.0.1:8000/; non usare file://. Se la porta è occupata, verificare se il sito è già servito da un server locale prima di avviarne un altro. Lasciare il terminale attivo durante la presentazione.
+
+Prima dell’esame: premere Reset, controllare 0/90 e policy predefinita, provare il [copione di due minuti](ORAL_PREPARATION.md), tenere disponibili i cinque PNG e verificare sul proiettore. Il server locale permette l’uso senza Internet; non è stata eseguita una disconnessione fisica nel collaudo.
+
+## Limitazioni
+
+Nessuna validazione empirica dell’autonomia umana: i minuti descrivono esclusivamente il calendario sintetico. Nessun punteggio di rischio o autonomia. Nessuna capacità produttiva di enforcement: processo browser e audit possono essere alterati; la chiave del contesto non è una firma crittografica. Reversibilità ed effetti sono proprietà del modello sintetico, non garanzie su azioni reali.
+
+Il catalogo finito non dimostra l’impossibilità generale di ogni altro piano. Raggiungere l’obiettivo interrompe la ricerca, ma non revoca proposte pendenti: approvazioni successive possono portare oltre 90 minuti e il testo mostra il totale effettivo.
+
+Restano prova cronometrata sul dispositivo finale, proiettore, screen reader, zoom manuale al 200%, dispositivi touch fisici e browser alternativi. La durata di due minuti è progettata, non misurata con utenti. La specifica ufficiale dell’esame non è disponibile: non viene attestata conformità a requisiti non verificati.

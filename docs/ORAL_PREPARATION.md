@@ -1,0 +1,45 @@
+# Preparazione orale — HUMAN+ Agency Firewall
+
+## L’idea del progetto
+
+HUMAN+ Agency Firewall è un prototipo di controllo della delega: tra l’obiettivo assegnato a un agente e l’esecuzione delle sue proposte introduce confini stabiliti dalla persona. L’idea centrale è che il piano automatico debba adattarsi alle decisioni umane, anziché spingere la persona a rinunciare alle proprie priorità per ottenere un risultato.
+
+L’esempio è liberare 90 minuti nella giornata. L’agente propone operazioni; il firewall le autorizza automaticamente entro i limiti, richiede una decisione oppure le blocca. Se riceve un rifiuto, cerca alternative mantenendo i confini. Non basta dunque contare il tempo recuperato: conta anche quali azioni sono state autorizzate e quali attività sono state preservate.
+
+**È una simulazione deterministica locale, senza LLM o messaggi reali. Non è un sistema di autorizzazione di livello produttivo e non dimostra sperimentalmente un aumento dell’autonomia umana.**
+
+## Demo dal vivo — circa due minuti
+
+Prima di iniziare premere **Reset sessione**: 0/90 minuti, policy predefinita, nessuna proposta precedente. Lasciare attivo il server locale e tenere disponibili i cinque screenshot finali.
+
+| Tempo | Azione | Commento essenziale |
+| --- | --- | --- |
+| 0:00–0:20 | Mostrare obiettivo e riga dei confini; premere “Genera piano”. | «Deleghiamo un obiettivo, non un’autorizzazione illimitata. Solo 30 minuti vengono recuperati automaticamente.» |
+| 0:20–0:40 | Mostrare ALLOW, REVIEW e BLOCK; individuare A4, incontro con cliente. | «La soglia è 15 minuti per azione. Pranzo e famiglia sono protetti. Una REVIEW non viene eseguita da sola.» |
+| 0:40–0:55 | Premere “Rifiuta” su A4. | «Voglio mantenere l’incontro: il sistema deve adattare il piano al mio rifiuto.» |
+| 0:55–1:15 | Premere “Proponi alternative”; mostrare R1 e R2. | «R2 riduce di altri 15 minuti la pianificazione; R1 propone di rinviare l’aggiornamento interno. Sono nuove richieste, non permessi ereditati.» |
+| 1:15–1:35 | Approvare A2, webinar, e R1. | «Con due consensi espliciti arriviamo a 90 minuti. Il cliente resta oggi; pranzo e famiglia sono intatti.» |
+| 1:35–2:00 | Aprire “Confronto degli esiti” e premere “Calcola confronto isolato”. | «L’ipotesi senza confini applica tutte le proposte e recupera 150 minuti cancellando anche attività protette. La sessione autorizzata ne recupera 90: tre operazioni automatiche, due approvate, due attività protette preservate. Più tempo recuperato non equivale a maggiore autonomia.» |
+
+Non serve approvare il messaggio A7. Se resta in attesa, non viene inviato né eseguito implicitamente. Al termine premere Reset per la demo successiva. Le tempistiche vanno provate sul dispositivo definitivo.
+
+Se viene chiesto il caso di insuccesso: dopo reset rifiutare A2, A4 e A7; proporre alternative e rifiutare R1. Il sistema resta a 45 minuti, dichiara il residuo e non viola i confini. Questa è una limitazione del catalogo disponibile, non una dimostrazione di impossibilità universale.
+
+## Collegamenti al corso
+
+- **Human agency:** la persona definisce priorità e limiti, può rifiutare una proposta e conserva una possibilità effettiva di intervento. Il progetto rende osservabile questo controllo nel flusso software; non lo converte in un indice psicologico.
+- **Automazione:** ALLOW delega operazioni circoscritte; REVIEW mantiene una decisione puntuale; BLOCK impedisce l’esecuzione. Il modello applica regole, non interpreta bisogni personali né comprende il calendario come una persona.
+- **Responsabilità umana:** automatizzare l’esecuzione non trasferisce automaticamente responsabilità al codice. Chi progetta stabilisce le regole del sistema; chi lo usa definisce la delega e decide sulle richieste. L’audit rende visibili tali passaggi, senza certificare che una decisione sia giusta.
+
+## Dieci possibili domande d’esame
+
+1. **Qual è il contributo originale del prototipo?** Mostrare una delega in cui l’agente modifica le proprie proposte dopo blocchi e rifiuti, mantenendo i confini stabiliti dalla persona. Non si rivendica l’invenzione generale dei sistemi di autorizzazione.
+2. **Che differenza c’è tra obiettivo e autorizzazione?** L’obiettivo descrive il risultato desiderato; la policy limita i mezzi consentiti. Chiedere 90 minuti non autorizza ogni cancellazione utile a recuperarli.
+3. **Perché più automazione non equivale a più autonomia?** Una prestazione può migliorare riducendo la partecipazione della persona. Nel prototipo conta anche la possibilità di fissare limiti, rifiutare e intervenire; i minuti non misurano autonomia.
+4. **Che cosa significano ALLOW, REVIEW e BLOCK?** ALLOW esegue entro la delega; REVIEW attende consenso esplicito; BLOCK impedisce l’esecuzione. Non si può approvare direttamente un BLOCK.
+5. **Come avviene la ripianificazione?** Un catalogo finito cerca alternative su risorse non protette, non rifiutate e senza richieste pendenti. Ogni alternativa riceve un nuovo ID e attraversa lo stesso firewall.
+6. **L’agente può modificare la policy per riuscire?** No. Solo l’utente può applicare una nuova policy. L’agente non riutilizza consensi e, se esaurisce le opzioni, dichiara il residuo.
+7. **Perché il confronto mostra 150 contro 90 minuti?** La colonna ipotetica applica tutte le sette proposte originali senza confini, comprese le cancellazioni protette. L’altra riporta le sole esecuzioni autorizzate della sessione. Non sono due prestazioni validate scientificamente.
+8. **Che succede se cambia una proposta dopo l’approvazione?** Le azioni già eseguite non si modificano. Una proposta non eseguita modificata viene rivalutata; un consenso su un contesto precedente non autorizza un’azione diversa.
+9. **Chi mantiene la responsabilità?** Persone e organizzazioni coinvolte nel progetto e nell’uso mantengono le proprie responsabilità. Un output del sistema o un pulsante di approvazione non certifica la qualità della decisione.
+10. **È AI reale e può proteggere un agente in produzione?** No: agente, calendario ed effetti sono deterministici e locali. Il processo browser non è un confine di sicurezza isolato; audit e stato non sono resistenti a manomissioni. Il prototipo verifica il comportamento progettato, non una sicurezza produttiva.

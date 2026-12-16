@@ -30,3 +30,14 @@ Nessuna integrazione esterna o attivazione GitHub Pages prevista per questa fase
 - [x] Confronto controfattuale isolato e valori calcolati.
 - [x] 34 test, workflow browser, screenshot e copione di due minuti.
 - [ ] Prova cronometrata sul dispositivo finale.
+
+## Release accademica finale
+
+- [x] Riduzione dei testi ridondanti e confini attivi vicino all’obiettivo.
+- [x] Reset completo anche di bozza, confronto, pannelli e focus.
+- [x] 35 test e tre demo browser consecutive.
+- [x] Layout desktop/laptop/mobile e cinque screenshot finali.
+- [x] FINAL_RELEASE.md e ORAL_PREPARATION.md con copione e dieci domande.
+- [ ] Prova cronometrata su proiettore e dispositivo finale; screen reader/zoom manuale.
+
+Nessuna pubblicazione Pages prevista o effettuata in questa fase.

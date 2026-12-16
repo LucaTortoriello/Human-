@@ -1,8 +1,8 @@
 # HUMAN+ — Agency Firewall
 
-Centro di controllo per uno strato di autorizzazione tra un agente simulato e l’utente: **ALLOW**, **REVIEW**, **BLOCK**. L’agente propone come liberare 90 minuti nella giornata. Il motore applica la policy; il calendario cambia solo quando l’esecuzione è autorizzata.
+Centro di controllo della delega: un agente simulato cerca di liberare 90 minuti nella giornata, rispettando i confini stabiliti dalla persona. Le azioni passano dal firewall prima dell’esecuzione: **ALLOW**, **REVIEW**, **BLOCK**. Dopo blocchi o rifiuti, l’agente propone alternative senza modificare la policy o ereditare consensi.
 
-Tutto è sintetico e locale: nessun LLM, account esterno, messaggio reale, API, backend, dipendenza runtime da Internet o persistenza. Non è un sistema di sicurezza pronto per agenti reali.
+**Simulazioni deterministiche locali, nessun LLM o messaggio reale. Non è un sistema di autorizzazione di livello produttivo.** Nessun account, servizio esterno, backend, dipendenza runtime da Internet o persistenza.
 
 ## Avvio
 
@@ -10,48 +10,36 @@ Tutto è sintetico e locale: nessun LLM, account esterno, messaggio reale, API, 
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Aprire http://127.0.0.1:8000/. Non usare file://. GitHub Pages non è stato attivato o configurato in questa fase.
+Aprire http://127.0.0.1:8000/. Non usare file://. Il server deve restare attivo durante la demo. GitHub Pages non è stato attivato o configurato in questa fase.
 
-1. Configurare autorizzazioni per tipo, categorie protette e limite automatico per singola azione; applicare la policy.
-2. Generare le proposte: con la policy iniziale due riduzioni liberano automaticamente 30 minuti. Webinar e incontro richiedono revisione; pranzo e famiglia sono bloccati.
-3. Approvare webinar e spostamento dell’incontro per raggiungere 90 minuti. Il messaggio è una proposta separata e non libera tempo.
-4. Rifiutare, modificare e rivalutare le altre richieste. Consultare le ragioni e l’audit. Il reset ripristina calendario e policy e cancella il registro.
+## Demo essenziale
 
-Una policy in modifica blocca le interazioni con le proposte fino all’applicazione. Le azioni già eseguite non vengono annullate da cambi successivi. La nuova valutazione ALLOW esegue automaticamente, anche dopo un cambio di policy o proposta; REVIEW attende sempre una nuova approvazione.
+1. Premere Reset sessione e verificare 0/90 minuti e confini predefiniti.
+2. Generare il piano: 30 minuti automatici, richieste da approvare e attività protette bloccate.
+3. Rifiutare A4, lo spostamento del cliente, e premere Proponi alternative.
+4. Approvare A2 e R1 con nuovi consensi: 90 minuti autorizzati, cliente ancora oggi, pranzo e famiglia intatti.
+5. Aprire il confronto degli esiti e calcolarlo: ipotesi originale senza confini separata dagli esiti della sessione.
 
-## Architettura e verifiche
+Il reset ripristina calendario, policy, proposte e registro, elimina la bozza e chiude i pannelli. Nessuna approvazione sopravvive. Una REVIEW non viene eseguita finché non è approvata; un BLOCK non si approva direttamente. Modifiche a proposte o policy richiedono rivalutazione. L’esecutore ricontrolla i permessi.
 
-- `src/firewall/agent.js`: proposte deterministiche strutturate.
-- `policy.js`: valutazione pura, precedenza dei divieti, chiave del contesto.
-- `executor.js`: ricontrollo della policy ed effetti sul solo calendario sintetico.
-- `audit.js`: registro ordinato in memoria.
-- `session.js`: stato e transizioni, approvazioni puntuali, protezione dalla doppia esecuzione.
-- `scenario.js`: dati autorevoli sintetici e policy iniziale.
-- `dashboard.js`: contatori derivati, confronto policy ed etichette del registro.
-- `view.js`: dashboard DOM in italiano; stili e token locali.
+## Documentazione finale
+
+- [Release: architettura, funzionalità, verifiche e limiti](docs/FINAL_RELEASE.md)
+- [Preparazione orale: copione di due minuti e dieci domande](docs/ORAL_PREPARATION.md)
+- [Cinque screenshot finali](docs/screenshots/final/README.md)
+- [Regole della ripianificazione e del confronto](docs/ADAPTIVE_REPLANNING.md)
+- [Architettura tecnica](docs/ARCHITETTURA.md) e [registro delle verifiche](docs/VERIFICA.md)
+
+## Verifica
 
 ```sh
 node --test tests/*.test.mjs
 ```
 
-Risultati e limiti in [docs/VERIFICA.md](docs/VERIFICA.md); decisioni architetturali in [docs/ARCHITETTURA.md](docs/ARCHITETTURA.md).
+**35 test superati.** Flusso completo verificato tre volte consecutive nel browser; layout desktop/laptop/mobile, confronto isolato, tastiera e reset. Nessuna richiesta remota dal sito durante le prove. `node scripts/check-academic-release.mjs` ripete il collaudo browser e rigenera i PNG; prerequisiti Chrome DevTools e istruzioni in FINAL_RELEASE.md. Node e Chrome di collaudo non sono dipendenze runtime del prodotto.
 
-La piattaforma precedente è preservata nel branch locale **final-release-labs**, commit `f5cf3d4e406246b5da76f61d9e3b1d1b31841c69`. `full-version` conserva la versione estesa. I cinque laboratori non fanno parte del nuovo prodotto.
+Moduli indipendenti in `src/firewall/`: agente, ripianificatore, policy engine, simulatore di esecuzione, sessione, audit e confronto. UI italiana in HTML/CSS/ES6 vanilla, risorse e token locali. Nessun dato dinamico inserito tramite HTML non affidabile.
 
-Progetto universitario di Luca Tortoriello, corso «Il Fattore Umano nelle Trasformazioni Digitali», Università Campus Bio-Medico di Roma. Nessuna pretesa di validazione scientifica, clinica o normativa. Nessun PDF o appunto riservato distribuito.
+La release precedente dei laboratori è preservata nel branch `final-release-labs`, commit `f5cf3d4e406246b5da76f61d9e3b1d1b31841c69`; `full-version` conserva la versione estesa. Nessuna modifica dei backup, pubblicazione o push in questa fase.
 
-## Dashboard di controllo
-
-Interfaccia unica con stato agente, obiettivo e progresso, contatori, coda azioni, calendario effettivo, policy attiva e audit cronologico leggibile. Ogni richiesta mostra conseguenza prevista, regola applicata, revisione e stato di esecuzione. ALLOW conta le decisioni automatiche; le REVIEW approvate aumentano le esecuzioni ma non diventano ALLOW.
-
-La configurazione distingue policy attiva e bozza con confronto esplicito, applicazione e annullamento. È possibile proteggere categorie o singole attività. Modifiche non applicate sospendono generazione e decisioni sulle richieste; annullare la bozza non cambia lo stato o l’audit. Il reset ripristina tutto.
-
-Screenshot reali della dashboard in [docs/screenshots](docs/screenshots/README.md). Verificati 24 test automatici e flusso browser completo; nessuna attivazione Pages o integrazione esterna.
-
-## Ripianificazione adattiva
-
-Blocchi e rifiuti attivano una ricerca deterministica di alternative, visibile nella dashboard. “Proponi alternative” le inoltra allo stesso firewall: nessuna modifica della policy, nessun accesso alle attività protette, nessun consenso ereditato. Le opzioni esaurite producono un report con i minuti mancanti, non un allentamento dei vincoli.
-
-È possibile rifiutare lo spostamento del cliente e raggiungere comunque 90 minuti mediante nuove alternative e approvazioni. Un confronto isolato mette il piano originale senza confini accanto agli esiti autorizzati attuali, con valori calcolati e nessun impatto sul calendario operativo.
-
-[Architettura adattiva, limiti e copione di due minuti](docs/ADAPTIVE_REPLANNING.md). Test automatici: **34 superati**, inclusi tutti i 24 precedenti. Nessuna attivazione GitHub Pages.
+Progetto universitario di Luca Tortoriello, corso «Il Fattore Umano nelle Trasformazioni Digitali», Università Campus Bio-Medico di Roma. Nessuna metrica scientifica dell’autonomia o attestazione di sicurezza. Specifica ufficiale dell’esame non disponibile; nessun PDF o appunto riservato distribuito.

@@ -30,3 +30,14 @@ Restano verifiche su screen reader, touch fisico, zoom manuale e browser alterna
 - Screenshot reali: docs/screenshots/adaptive-dashboard.png e outcome-comparison.png. Backup final-release-labs invariato. Nessuna attivazione Pages.
 
 Durata di due minuti non misurata con utenti; necessario collaudo sul dispositivo della demo. Il catalogo finito non prova impossibilità generale, né la simulazione valida una misura scientifica di autonomia o sicurezza.
+
+## Release accademica finale
+
+- Suite completa: **35 test superati**; tutti i test precedenti preservati. Nuova regressione: tre cicli di demo/cambio policy/nuova sessione producono lo stato iniziale esatto e nessuna approvazione residua.
+- Browser: `node scripts/check-academic-release.mjs`, tre demo complete consecutive, reset da bozza policy non applicata e confronto aperto. Verificati ripristino 0/90, policy 15 min, registro con solo avvio, nessuna proposta, tabella e bozza vuote, pannelli chiusi, focus su Genera piano.
+- Confronto esatto: colonne ipotetica/autorizzata 150/90 min, 7/3 automatiche, 0/2 approvate, 0/2 contro 2/2 protette preservate, residuo 0/0. Audit invariato dal confronto.
+- Quattro viewport: 1920×1080, 1366×768, 1280×720, 390×844; nessun overflow anche con policy/confronto aperti. Focus Tab verificato. Nessuna eccezione JS, risorsa mancante o richiesta esterna dal sito.
+- Cinque screenshot finali reali 1920×1080 in docs/screenshots/final/. Controllo visivo delle schermate di autorizzazione e confronto.
+- Una prima esecuzione dello script ripetuto ha rilevato una variabile del test dichiarata nello scope globale del browser; corretta nello script, poi il collaudo completo è passato. Nessuna modifica al motore o ai risultati per superare la prova.
+
+Risultati, architettura e limiti consolidati in FINAL_RELEASE.md; copione e dieci risposte in ORAL_PREPARATION.md. Restano le prove manuali già dichiarate. Nessuna attivazione Pages.
