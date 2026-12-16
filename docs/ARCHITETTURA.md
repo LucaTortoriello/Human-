@@ -1,9 +1,32 @@
-# Architettura
+# Agency Firewall — decisioni architetturali
 
-Sito statico HTML5/CSS/ES6, senza build o dipendenze runtime esterne. `index.html` carica token, stili e `src/app.js`. Il router hash gestisce homepage, cinque laboratori e pagina non trovata; query pregresse non aprono approfondimenti. La route /presentation è rimossa.
+## Confine dell’MVP
 
-`src/labs/registry.js` importa i cinque index e definisce ordine, metadati, render e mount. Le viste contengono esclusivamente template editoriali interni. I controller aggiornano i risultati con textContent e API DOM. `src/core/experiment.js` raccoglie il guscio editoriale e i binding con AbortController.
+Il prodotto è un’interfaccia di autorizzazione funzionante su un ambiente simulato. Il vecchio prodotto è preservato nel branch final-release-labs prima di ogni modifica. Interfaccia italiana, vanilla ES6, HTML/CSS e token locali. Nessun framework, backend, API, invio o accesso ad account. La pagina unica sostituisce le route dei cinque laboratori. Nessuna attivazione Pages.
 
-Agency mantiene geometria, motore e campionamento originali; sessione in memoria tra route, reset esplicito, frame annullati e pointer capture rilasciata al cleanup. Dati/k-NN rimangono moduli puri; scatter SVG, forme e tabella forniscono equivalenti accessibili. Intelligence ha un solo scenario a regola esplicita. Identity usa eventi con eleggibilità fissata alla creazione e profilazione additiva; rettifiche azzerano inferenze, nuove attività pertinenti possono rigenerarle. Cancellazione elimina tracce e correzioni, senza cambiare l’interruttore; reset spegne anche profilazione. Ethics usa transizioni pure: ready → review → decided, stop blocca sino a reset.
+## Richiesta strutturata
 
-Nessun timer nella nuova interfaccia. Nessuna persistenza. Le risorse relative funzionano da server locale o sottocartella statica. I vecchi moduli del corso e presentazione sono disponibili solo in full-version.
+Ogni proposta contiene id, type, targetId e minutes. Tipi: shorten, cancel, reschedule (a domani), send_message. Agente e scenario sono deterministici. Durata, categoria e presenza di terzi provengono dal calendario autorevole del simulatore, non dalle dichiarazioni dell’agente. I messaggi sono definiti irreversibili; le altre mutazioni del calendario sono considerate reversibili nel solo modello. Non si presume che una cancellazione reale sia sempre reversibile.
+
+## Policy e precedenza
+
+1. Policy, tipo, destinazione e minuti devono essere validi: altrimenti BLOCK.
+2. Categorie protette e tipi non autorizzati danno BLOCK, senza possibilità di approvazione eccezionale.
+3. Autorizzazione manuale, conseguenze esterne, irreversibilità o superamento della soglia per singola azione danno REVIEW.
+4. Solo una modifica reversibile autorizzata entro la soglia e senza effetti esterni dà ALLOW.
+
+La soglia è per azione, non un budget cumulativo di delega. Modificarne il significato richiederebbe una policy diversa. La protezione è configurabile dall’utente: rimuoverla esplicitamente cambia i confini. Non esiste un pulsante per scavalcare un BLOCK.
+
+## Autorizzazione ed esecuzione
+
+Session è l’unico orchestratore dell’interfaccia: propone, valuta, esegue ALLOW; mantiene REVIEW pending; approva o rifiuta; rivaluta dopo modifiche. Un’approvazione viene consumata immediatamente sull’esatta proposta e sul contesto corrente (azione, policy, attività). Non esiste una coda asincrona con permessi durevoli. Executor richiama comunque il motore prima di restituire un calendario aggiornato: nessuna esecuzione di BLOCK, nessuna REVIEW senza consenso sul contesto. Le operazioni sono sincrone.
+
+Un’azione eseguita non si modifica né si approva di nuovo. Le copie di stato sono indipendenti. Il cambio policy rivaluta le proposte non eseguite, lasciando intatte quelle rifiutate e i risultati storici. Modificare esplicitamente una proposta rifiutata crea una nuova revisione. Cambiare attività o durata richiede sempre una nuova valutazione, mai un riuso del consenso precedente. Le decisioni mostrate sulle righe eseguite sono storiche; non dichiarano compatibilità con policy future.
+
+I minuti liberati derivano esclusivamente da mutazioni eseguite del calendario di oggi; messaggi valgono zero. Il raggiungimento di 90 minuti è un obiettivo, non un permesso per violare confini né una garanzia di successo. Le proposte non dipendono tra loro; un messaggio è un’azione separata e non è inviato implicitamente dallo spostamento di un incontro.
+
+## Audit e limiti di fiducia
+
+Registro sequenziale: proposta, valutazione con ragioni, modifica, cambio policy, approvazione/rifiuto, esecuzione o diniego. Nessuna voce di approvazione viene inventata dal rendering. Reset e ricaricamento cancellano tutto. Il registro e la chiave JSON di contesto non sono firme, storage durevole o difese contro manomissioni nel browser. Il simulatore puro può essere richiamato da codice locale: l’MVP non isola un agente ostile nello stesso processo. Un’integrazione reale richiederebbe un punto di enforcement isolato, identità verificate e autorizzazioni non falsificabili; non è implementata.
+
+Dati dinamici inseriti tramite textContent e API DOM; innerHTML solo per template interni. Nessuna persistenza. Policy in bozza: generazione e controlli sulle azioni sospesi fino all’applicazione per evitare discrepanze tra impostazioni visibili ed effettive.

@@ -1,40 +1,21 @@
 <!doctype html>
 <html lang="it">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#142a36">
-    <meta name="description" content="HUMAN+: cinque laboratori didattici per esplorare il rapporto tra essere umano, intelligenza artificiale e responsabilità.">
-    <title>HUMAN+ — Beyond Automation</title>
-    <link rel="icon" href="./assets/graphics/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="./src/styles/tokens.css">
-    <link rel="stylesheet" href="./src/styles/base.css">
-    <link rel="stylesheet" href="./src/styles/layout.css">
-    <link rel="stylesheet" href="./src/styles/components.css">
-    <link rel="stylesheet" href="./src/labs/human-agency/styles.css">
-    <link rel="stylesheet" href="./src/labs/data/styles.css">
-    <link rel="stylesheet" href="./src/styles/experiments.css">
-    <script type="module" src="./src/app.js"></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Vai al contenuto</a>
-    <div class="app-shell">
-      <aside class="sidebar" id="sidebar" aria-label="Navigazione principale"></aside>
-      <div class="workspace">
-        <header class="topbar" id="topbar"></header>
-        <main id="main-content" tabindex="-1">
-          <noscript><p class="notice">Attiva JavaScript per esplorare i laboratori. HUMAN+ funziona interamente nel browser, senza servizi esterni.</p></noscript>
-          <p class="startup-message">Caricamento di HUMAN+… Se questa schermata persiste, avvia il progetto con un server locale come descritto nel README.</p>
-        </main>
-        <footer class="footer"><span>HUMAN+ <span aria-hidden="true">/</span> Beyond Automation</span><span>Prototipo didattico · Nessun dato personale raccolto</span></footer>
-      </div>
-    </div>
-    <dialog id="project-dialog" aria-labelledby="project-title">
-      <div class="dialog-header"><span class="eyebrow">Il progetto</span><button class="icon-button" id="close-project" aria-label="Chiudi informazioni">×</button></div>
-      <h2 id="project-title">La tecnologia al servizio della persona.</h2>
-      <p>HUMAN+ — Beyond Automation è un prototipo per il corso «Il Fattore Umano nelle Trasformazioni Digitali», tenuto dalla Prof.ssa Marta Bertolaso presso l’Università Campus Bio-Medico di Roma.</p>
-      <p>Cinque esperimenti selezionati sul rapporto tra essere umano e tecnologia: Human Agency, Data, Intelligence, Digital Identity ed Ethics &amp; Governance.</p>
-      <div class="notice">Le simulazioni hanno finalità didattica. Il prototipo non offre capacità cliniche validate né certificazioni di conformità normativa.</div>
-    </dialog>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142a36">
+  <title>HUMAN+ — Agency Firewall</title>
+  <meta name="description" content="Prototipo locale di autorizzazione delle azioni di un agente simulato.">
+  <link rel="icon" href="./assets/graphics/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles/tokens.css">
+  <link rel="stylesheet" href="./src/styles/base.css">
+  <link rel="stylesheet" href="./src/styles/firewall.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Vai al contenuto</a>
+  <header class="masthead"><strong>HUMAN+ <span>Agency Firewall</span></strong><span>PROTOTIPO LOCALE · DATI SINTETICI</span></header>
+  <main id="main-content" tabindex="-1"><noscript>Attiva JavaScript per utilizzare il simulatore locale.</noscript></main>
+  <footer>HUMAN+ · Luca Tortoriello · Università Campus Bio-Medico di Roma<br>Il Fattore Umano nelle Trasformazioni Digitali · Il controllo decisionale resta umano.</footer>
+</body>
 </html>

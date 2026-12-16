@@ -1,24 +1,13 @@
-# Roadmap HUMAN+
+# HUMAN+ — Agency Firewall
 
-- [x] Verificato repository pulito su main e conservato backup locale/remoto full-version.
-- [x] Homepage essenziale e cinque URL stabili.
-- [x] Un esperimento per laboratorio, senza menu teorici intermedi.
-- [x] Riutilizzati percorso Agency e dataset/k-NN senza modificare preset.
-- [x] Rimossi esperimenti secondari, mappa e Presentation Mode, import e test esclusivi.
-- [x] Documentazione tecnica e preparazione orale breve aggiornate.
-- [ ] Confrontare il prototipo con la specifica ufficiale dell’esame, non disponibile.
-- [ ] Prova orale cronometrata con PowerPoint e proiettore finali.
-- [ ] Verifica manuale con screen reader, zoom 200% e dispositivi fisici.
-- [ ] Pubblicazione Pages solo dopo richiesta esplicita.
+- [x] Release precedente preservata in final-release-labs prima delle modifiche.
+- [x] Agente deterministico con obiettivo di liberare 90 minuti.
+- [x] Policy configurabile e decisioni ALLOW/REVIEW/BLOCK.
+- [x] Esecuzione esclusivamente locale con ricontrollo della policy.
+- [x] Approvazione, rifiuto, modifica e rivalutazione.
+- [x] Audit spiegabile, calendario sintetico e reset.
+- [x] Test automatici e verifica browser desktop/mobile.
+- [x] Documentazione di architettura e limiti.
+- [ ] Prova manuale di accessibilità e del copione sul dispositivo finale.
 
-Risultati delle verifiche effettive in docs/VERIFICA.md.
-
-## Collaudo finale
-
-- [x] 23 test e collaudo dei cinque laboratori.
-- [x] Homepage e laboratori alle quattro risoluzioni richieste.
-- [x] Sei PNG reali 1920×1080 in docs/presentation-assets/.
-- [x] Link locali verificati sul server Python :8000.
-- [ ] Attivazione Pages e verifica pubblica: in attesa della conferma dopo blocco automatico.
-
-Dettagli operativi in docs/FINAL_RELEASE.md.
+Nessuna integrazione esterna o attivazione GitHub Pages prevista per questa fase.

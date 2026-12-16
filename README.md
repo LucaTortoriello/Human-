@@ -1,43 +1,40 @@
-# HUMAN+ — Beyond Automation
+# HUMAN+ — Agency Firewall
 
-**Cinque esperimenti sul rapporto tra essere umano e tecnologia.**
+MVP di uno strato di autorizzazione tra un agente simulato e l’utente: **ALLOW**, **REVIEW**, **BLOCK**. L’agente propone come liberare 90 minuti nella giornata. Il motore applica la policy; il calendario cambia solo quando l’esecuzione è autorizzata.
 
-Come possiamo progettare tecnologie che migliorino le prestazioni senza compromettere l’autonomia e la centralità della persona?
+Tutto è sintetico e locale: nessun LLM, account esterno, messaggio reale, API, backend, dipendenza runtime da Internet o persistenza. Non è un sistema di sicurezza pronto per agenti reali.
 
-Prototipo universitario di **Luca Tortoriello** per «Il Fattore Umano nelle Trasformazioni Digitali», Prof.ssa Marta Bertolaso, Università Campus Bio-Medico di Roma. Cinque concetti selezionati, ciascuno con una dimostrazione progettata per 45–60 secondi, da alternare a un PowerPoint esterno.
-
-| Laboratorio | Esperimento | Route stabile |
-| --- | --- | --- |
-| Human Agency | Percorso manuale, automatico e assistito; confronto tempo/deviazione | `#/labs/human-agency` |
-| Data Lab | k-NN e rappresentatività dei casi rari, test fisso | `#/labs/data` |
-| Intelligence | Soglia di temperatura e contesto rivelabile | `#/labs/intelligence` |
-| Digital Identity | Tracce sintetiche, inferenze, stop, rettifica e cancellazione | `#/labs/digital-identity` |
-| Ethics & Governance | Proposta di colloquio, approvazione/rifiuto e stop | `#/labs/ethics-governance` |
-
-I dati sono sintetici e i risultati simulati; le metriche effettivamente calcolate non costituiscono evidenze sulla popolazione. La precisione geometrica non misura autonomia. Nessun LLM, capacità clinica validata o certificazione normativa.
-
-## Avvio locale
+## Avvio
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Aprire http://127.0.0.1:8000. Per PowerPoint aggiungere una route della tabella all’URL. Servono un server HTTP e un browser moderno: non aprire con `file://`. Nessuna installazione, dipendenza runtime da Internet, CDN, backend o LocalStorage. Funziona anche sotto una sottocartella statica.
+Aprire http://127.0.0.1:8000/. Non usare file://. GitHub Pages non è stato attivato o configurato in questa fase.
 
-## Sviluppo e documentazione
+1. Configurare autorizzazioni per tipo, categorie protette e limite automatico per singola azione; applicare la policy.
+2. Generare le proposte: con la policy iniziale due riduzioni liberano automaticamente 30 minuti. Webinar e incontro richiedono revisione; pranzo e famiglia sono bloccati.
+3. Approvare webinar e spostamento dell’incontro per raggiungere 90 minuti. Il messaggio è una proposta separata e non libera tempo.
+4. Rifiutare, modificare e rivalutare le altre richieste. Consultare le ragioni e l’audit. Il reset ripristina calendario e policy e cancella il registro.
+
+Una policy in modifica blocca le interazioni con le proposte fino all’applicazione. Le azioni già eseguite non vengono annullate da cambi successivi. La nuova valutazione ALLOW esegue automaticamente, anche dopo un cambio di policy o proposta; REVIEW attende sempre una nuova approvazione.
+
+## Architettura e verifiche
+
+- `src/firewall/agent.js`: proposte deterministiche strutturate.
+- `policy.js`: valutazione pura, precedenza dei divieti, chiave del contesto.
+- `executor.js`: ricontrollo della policy ed effetti sul solo calendario sintetico.
+- `audit.js`: registro ordinato in memoria.
+- `session.js`: stato e transizioni, approvazioni puntuali, protezione dalla doppia esecuzione.
+- `scenario.js`: dati autorevoli sintetici e policy iniziale.
+- `view.js`: interfaccia DOM in italiano; stili e token locali.
 
 ```sh
 node --test tests/*.test.mjs
 ```
 
-Node recente è necessario soltanto per i test. Modelli, viste e controller sono separati; il registry definisce ordine e metadati dei cinque laboratori. Ogni mount restituisce il cleanup. I risultati Agency restano nella memoria della scheda fino al reset o al ricaricamento; gli altri laboratori ripartono al rientro.
+Risultati e limiti in [docs/VERIFICA.md](docs/VERIFICA.md); decisioni architetturali in [docs/ARCHITETTURA.md](docs/ARCHITETTURA.md).
 
-- [Release finale e screenshot](docs/FINAL_RELEASE.md)
-- [Preparazione orale](docs/ORAL_PREPARATION.md)
-- [Architettura](docs/ARCHITETTURA.md)
-- [Verifiche e limiti residui](docs/VERIFICA.md)
-- [Perimetro e requisiti](docs/SIMPLIFICATION.md)
+La piattaforma precedente è preservata nel branch locale **final-release-labs**, commit `f5cf3d4e406246b5da76f61d9e3b1d1b31841c69`. `full-version` conserva la versione estesa. I cinque laboratori non fanno parte del nuovo prodotto.
 
-La versione completa è conservata nel branch remoto `full-version` al commit `0fde0f7b1aa6e7f48ab0604e86f030ee698a424e`. Su main sono rimossi mappa del corso, approfondimenti, Presentation Mode e relativi esperimenti secondari. Stato della pubblicazione, link PowerPoint e piano offline in [FINAL_RELEASE.md](docs/FINAL_RELEASE.md).
-
-La specifica ufficiale dell’esame non è presente nei file di progetto esaminati. Gli appunti locali non sono una specifica e non vengono distribuiti: la conformità ai requisiti obbligatori dell’esame resta da verificare con il testo ufficiale.
+Progetto universitario di Luca Tortoriello, corso «Il Fattore Umano nelle Trasformazioni Digitali», Università Campus Bio-Medico di Roma. Nessuna pretesa di validazione scientifica, clinica o normativa. Nessun PDF o appunto riservato distribuito.
