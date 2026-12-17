@@ -50,3 +50,10 @@ Regole, limiti, semantica dei contatori e copione in ADAPTIVE_REPLANNING.md. Pol
 `calendar.js` contiene metadati visuali separati: 09:00 standup, 10:00 webinar, 11:00 pianificazione, 12:00 cliente, 13:00 pranzo, 18:30 famiglia. Questi orari non sono input del modello. `calendarProjection` deriva eventi di oggi/domani e cancellazioni da schedule e policy senza mutazioni. Durata, categoria e stato provengono esclusivamente dalla sessione. Le barre orizzontali sono proporzionali a minuti/60 per fascia oraria; testo ed elenco equivalente espongono gli stessi valori. La fascia vuota 14–18 è compressa e dichiarata. Stato di navigazione del calendario locale alla vista, ripristinato dal reset, senza effetto sui calcoli.
 
 Policy spostata in alto e confronto estratto dai dettagli espandibili. Configura policy usa il disclosure nativo dell’editor esistente. Nessuna modifica dell’enforcement o dell’architettura funzionale.
+
+
+### Agenda verticale — 17 dicembre 2026
+
+Il calendario usa ora un asse continuo 08:00–20:00: 120 px per ora, suddivisioni ogni 30 minuti e colonne Oggi/Domani contemporaneamente visibili. Nessuna compressione degli spazi vuoti. Blocchi con altezza proporzionale alla durata (2 px/minuto), etichette adiacenti per quelli brevi e lucchetto sulle attività protette. Orari fittizi invariati. Le cancellate restano fuori dalla griglia attiva; le spostate compaiono domani. L’intestazione settimanale è un riferimento statico, non occorre selezionare un giorno. Le precedenti istruzioni sulle barre orizzontali e sui pulsanti Oggi/Domani sono superate.
+
+39 test superati e tre demo complete 0→90 minuti verificate nel browser, con reset, confronto 150/90, quattro viewport senza overflow e nessuna richiesta remota o eccezione JavaScript. Screenshot finali rigenerati. Motore, policy, agente, executor, replanner, confronto e scenario invariati; nessun push o modifica Pages.
