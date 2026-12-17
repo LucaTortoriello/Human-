@@ -48,8 +48,8 @@ for(let run=0;run<3;run++){
  if(!run)await screenshot('01-initial-dashboard');
  await evaluate("document.querySelector('#propose').click()");
  assert.deepEqual(await evaluate("['allow','pending','block'].map(k=>document.querySelector('#count-'+k).textContent)"),['2','3','2']);
- assert.equal(await evaluate("document.querySelector('[data-activity-id=standup]').style.width"),'25%');
- assert.equal(await evaluate("document.querySelector('[data-activity-id=planning]').style.width"),'50%');
+ assert.equal(await evaluate("document.querySelector('[data-activity-id=standup]').style.height"),'30px');
+ assert.equal(await evaluate("document.querySelector('[data-activity-id=planning]').style.height"),'60px');
  assert.equal(await evaluate("document.querySelector('[data-action-id=A5]').textContent.includes('Approva ed esegui')"),false);
  if(!run){await screenshot('02-firewall-decisions','[data-action-id=A3]');await screenshot('03-human-authorization','[data-action-id=A2]');}
  await evaluate("document.querySelector('[data-action-id=A4] .action-controls button').click();document.querySelector('#replan').click()");
@@ -60,10 +60,8 @@ for(let run=0;run<3;run++){
  assert.equal(await evaluate("document.querySelector('#progress').textContent"),'90 / 90');
  assert.equal(await evaluate("Boolean(document.querySelector('[data-activity-id=client]'))"),true);
  if(!run)await screenshot('06-updated-calendar','.calendar-panel');
- await evaluate("document.querySelector('[data-calendar-day=tomorrow]').click()");
- assert.equal(await evaluate("document.querySelector('[data-activity-id=standup]').style.width"),'25%');
- assert.equal(await evaluate("Boolean(document.querySelector('[data-activity-id=client]'))"),false);
- await evaluate("document.querySelector('[data-calendar-day=today]').click()");
+ assert.equal(await evaluate("document.querySelector('[data-activity-id=standup]').style.height"),'30px');
+ assert.equal(await evaluate("Boolean(document.querySelector('.agenda-day[data-day=tomorrow] [data-activity-id=standup]'))"),true);
  const count=await evaluate("document.querySelector('#event-count').textContent");await evaluate("document.querySelector('#compare').click()");
  assert.equal(await evaluate("document.querySelector('#event-count').textContent"),count);
  assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.comparison-table tbody tr')).map(r=>Array.from(r.querySelectorAll('td')).map(t=>t.textContent))"),[['150','90'],['7','3'],['0','2'],['0 / 2','2 / 2'],['0','0']]);
@@ -72,8 +70,7 @@ for(let run=0;run<3;run++){
  assert.equal(await evaluate("document.querySelector('#actions').inert"),true);
  await evaluate("document.querySelector('#reset').click()");
  assert.equal(await evaluate("document.querySelector('#policy-editor').open"),false);
- assert.equal(await evaluate("document.querySelector('[data-calendar-day=today]').getAttribute('aria-pressed')"),'true');
- assert.equal(await evaluate("document.querySelector('[data-activity-id=standup]').style.width"),'50%');
+ assert.equal(await evaluate("document.querySelector('[data-activity-id=standup]').style.height"),'60px');
  assert.equal(await evaluate("document.querySelector('#comparison-result').childElementCount"),0);
  assert.equal(await evaluate("document.querySelector('#automatic-limit').value"),'15');
  assert.equal(await evaluate("document.querySelector('#propose').disabled"),false);

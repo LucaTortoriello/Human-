@@ -49,3 +49,10 @@ Se viene chiesto il caso di insuccesso: dopo reset rifiutare A2, A4 e A7; propor
 La **Policy di delega** è sempre visibile sotto l’obiettivo; **Configura policy** apre l’editor esistente. Nel calendario personale, i pulsanti **Mar / Oggi** e **Mer / Domani** selezionano una settimana esplicitamente fittizia. Dopo A2 e R1, oggi il webinar è nella lista cancellate e l’aggiornamento interno è visibile soltanto domani. Gli orari sono etichette visuali: non modificano i minuti della demo.
 
 Il **Confronto degli esiti** è ora una sezione autonoma, raggiungibile direttamente dalla sidebar. Non richiede più di aprire un pannello espandibile. **Confronta gli esiti** usa la stessa funzione isolata della release precedente. Il reset svuota il risultato e riporta il calendario su Oggi.
+
+
+### Agenda verticale — 17 dicembre 2026
+
+Il calendario usa ora un asse continuo 08:00–20:00: 120 px per ora, suddivisioni ogni 30 minuti e colonne Oggi/Domani contemporaneamente visibili. Nessuna compressione degli spazi vuoti. Blocchi con altezza proporzionale alla durata (2 px/minuto), etichette adiacenti per quelli brevi e lucchetto sulle attività protette. Orari fittizi invariati. Le cancellate restano fuori dalla griglia attiva; le spostate compaiono domani. L’intestazione settimanale è un riferimento statico, non occorre selezionare un giorno. Le precedenti istruzioni sulle barre orizzontali e sui pulsanti Oggi/Domani sono superate.
+
+39 test superati e tre demo complete 0→90 minuti verificate nel browser, con reset, confronto 150/90, quattro viewport senza overflow e nessuna richiesta remota o eccezione JavaScript. Screenshot finali rigenerati. Motore, policy, agente, executor, replanner, confronto e scenario invariati; nessun push o modifica Pages.

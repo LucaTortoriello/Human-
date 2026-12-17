@@ -88,3 +88,10 @@ Policy sempre visibile in alto, autorizzazioni distinte per colore e testo (auto
 Il modulo `calendar.js` è solo presentazione: aggiunge orari fittizi tramite ID senza modificare lo scenario. Calendario giornaliero con intestazione settimanale fittizia, oggi/domani, fasce orarie e blocchi proporzionali su una scala orizzontale di 60 minuti per fascia. Nome, intervallo, durata, categoria, stato e protezione sono anche testuali. Le ore senza eventi tra le 14 e le 18 sono esplicitamente compresse; nessuna falsa continuità verticale. Le cancellate sono fuori dalla griglia attiva, gli spostamenti compaiono domani, il reset torna a oggi. Sono mostrati esclusivamente gli impegni dello scenario.
 
 Verifica Git: nessuna modifica a agente, policy engine, executor, replanner, confronto, sessione o scenario. Tutti i risultati numerici e i vincoli predefiniti restano invariati. Tre demo complete e quattro viewport nuovamente verificati, con controllo delle larghezze dei blocchi 30→15 minuti, domani, protezioni e reset. Nessuna richiesta esterna o eccezione JavaScript. Nessun push né modifica Pages.
+
+
+### Agenda verticale — 17 dicembre 2026
+
+Il calendario usa ora un asse continuo 08:00–20:00: 120 px per ora, suddivisioni ogni 30 minuti e colonne Oggi/Domani contemporaneamente visibili. Nessuna compressione degli spazi vuoti. Blocchi con altezza proporzionale alla durata (2 px/minuto), etichette adiacenti per quelli brevi e lucchetto sulle attività protette. Orari fittizi invariati. Le cancellate restano fuori dalla griglia attiva; le spostate compaiono domani. L’intestazione settimanale è un riferimento statico, non occorre selezionare un giorno. Le precedenti istruzioni sulle barre orizzontali e sui pulsanti Oggi/Domani sono superate.
+
+39 test superati e tre demo complete 0→90 minuti verificate nel browser, con reset, confronto 150/90, quattro viewport senza overflow e nessuna richiesta remota o eccezione JavaScript. Screenshot finali rigenerati. Motore, policy, agente, executor, replanner, confronto e scenario invariati; nessun push o modifica Pages.
