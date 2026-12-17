@@ -47,3 +47,10 @@ Progetto universitario di Luca Tortoriello, corso «Il Fattore Umano nelle Trasf
 ### Revisione UX finale
 
 Policy di delega visibile sotto l’obiettivo, editor tramite Configura policy, calendario grafico oggi/domani con orari fittizi e durate derivate dallo stato. Confronto degli esiti autonomo, accessibile dalla sidebar. Nuovo screenshot del calendario aggiornato; dati operativi, logiche e risultati numerici invariati. Nessun push automatico.
+
+
+### Agenda verticale — 17 dicembre 2026
+
+Il calendario usa ora un asse continuo 08:00–20:00: 120 px per ora, suddivisioni ogni 30 minuti e colonne Oggi/Domani contemporaneamente visibili. Nessuna compressione degli spazi vuoti. Blocchi con altezza proporzionale alla durata (2 px/minuto), etichette adiacenti per quelli brevi e lucchetto sulle attività protette. Orari fittizi invariati. Le cancellate restano fuori dalla griglia attiva; le spostate compaiono domani. L’intestazione settimanale è un riferimento statico, non occorre selezionare un giorno. Le precedenti istruzioni sulle barre orizzontali e sui pulsanti Oggi/Domani sono superate.
+
+39 test superati e tre demo complete 0→90 minuti verificate nel browser, con reset, confronto 150/90, quattro viewport senza overflow e nessuna richiesta remota o eccezione JavaScript. Screenshot finali rigenerati. Motore, policy, agente, executor, replanner, confronto e scenario invariati; nessun push o modifica Pages.
