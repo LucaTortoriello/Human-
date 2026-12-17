@@ -10,7 +10,7 @@ L’esempio è liberare 90 minuti nella giornata. L’agente propone operazioni;
 
 ## Demo dal vivo — circa due minuti
 
-Prima di iniziare premere **Reset sessione**: 0/90 minuti, policy predefinita, nessuna proposta precedente. Lasciare attivo il server locale e tenere disponibili i cinque screenshot finali.
+Prima di iniziare premere **Reset sessione**: 0/90 minuti, policy predefinita, nessuna proposta precedente. Lasciare attivo il server locale e tenere disponibili gli screenshot finali, incluso il calendario aggiornato.
 
 | Tempo | Azione | Commento essenziale |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Prima di iniziare premere **Reset sessione**: 0/90 minuti, policy predefinita, n
 | 0:40–0:55 | Premere “Rifiuta” su A4. | «Voglio mantenere l’incontro: il sistema deve adattare il piano al mio rifiuto.» |
 | 0:55–1:15 | Premere “Proponi alternative”; mostrare R1 e R2. | «R2 riduce di altri 15 minuti la pianificazione; R1 propone di rinviare l’aggiornamento interno. Sono nuove richieste, non permessi ereditati.» |
 | 1:15–1:35 | Approvare A2, webinar, e R1. | «Con due consensi espliciti arriviamo a 90 minuti. Il cliente resta oggi; pranzo e famiglia sono intatti.» |
-| 1:35–2:00 | Aprire “Confronto degli esiti” e premere “Calcola confronto isolato”. | «L’ipotesi senza confini applica tutte le proposte e recupera 150 minuti cancellando anche attività protette. La sessione autorizzata ne recupera 90: tre operazioni automatiche, due approvate, due attività protette preservate. Più tempo recuperato non equivale a maggiore autonomia.» |
+| 1:35–2:00 | Raggiungere la sezione “Confronto degli esiti” dalla sidebar e premere “Confronta gli esiti”. | «L’ipotesi senza confini applica tutte le proposte e recupera 150 minuti cancellando anche attività protette. La sessione autorizzata ne recupera 90: tre operazioni automatiche, due approvate, due attività protette preservate. Più tempo recuperato non equivale a maggiore autonomia.» |
 
 Non serve approvare il messaggio A7. Se resta in attesa, non viene inviato né eseguito implicitamente. Al termine premere Reset per la demo successiva. Le tempistiche vanno provate sul dispositivo definitivo.
 
@@ -43,3 +43,9 @@ Se viene chiesto il caso di insuccesso: dopo reset rifiutare A2, A4 e A7; propor
 8. **Che succede se cambia una proposta dopo l’approvazione?** Le azioni già eseguite non si modificano. Una proposta non eseguita modificata viene rivalutata; un consenso su un contesto precedente non autorizza un’azione diversa.
 9. **Chi mantiene la responsabilità?** Persone e organizzazioni coinvolte nel progetto e nell’uso mantengono le proprie responsabilità. Un output del sistema o un pulsante di approvazione non certifica la qualità della decisione.
 10. **È AI reale e può proteggere un agente in produzione?** No: agente, calendario ed effetti sono deterministici e locali. Il processo browser non è un confine di sicurezza isolato; audit e stato non sono resistenti a manomissioni. Il prototipo verifica il comportamento progettato, non una sicurezza produttiva.
+
+## Posizione dei controlli dopo la revisione UX
+
+La **Policy di delega** è sempre visibile sotto l’obiettivo; **Configura policy** apre l’editor esistente. Nel calendario personale, i pulsanti **Mar / Oggi** e **Mer / Domani** selezionano una settimana esplicitamente fittizia. Dopo A2 e R1, oggi il webinar è nella lista cancellate e l’aggiornamento interno è visibile soltanto domani. Gli orari sono etichette visuali: non modificano i minuti della demo.
+
+Il **Confronto degli esiti** è ora una sezione autonoma, raggiungibile direttamente dalla sidebar. Non richiede più di aprire un pannello espandibile. **Confronta gli esiti** usa la stessa funzione isolata della release precedente. Il reset svuota il risultato e riporta il calendario su Oggi.

@@ -41,3 +41,13 @@ Nessuna integrazione esterna o attivazione GitHub Pages prevista per questa fase
 - [ ] Prova cronometrata su proiettore e dispositivo finale; screen reader/zoom manuale.
 
 Nessuna pubblicazione Pages prevista o effettuata in questa fase.
+
+## Revisione UX finale
+
+- [x] Policy visibile, autorizzazioni leggibili e protezioni con lucchetto.
+- [x] Calendario grafico derivato dallo stato: oggi/domani, fasce orarie, cancellazioni e spostamenti.
+- [x] Confronto autonomo con accesso dalla sidebar.
+- [x] 39 test e tre demo complete; desktop/laptop/mobile senza overflow.
+- [x] Documentazione dei controlli e screenshot reali aggiornati.
+
+Logiche operative invariate; nessun push o pubblicazione.

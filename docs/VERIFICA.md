@@ -41,3 +41,11 @@ Durata di due minuti non misurata con utenti; necessario collaudo sul dispositiv
 - Una prima esecuzione dello script ripetuto ha rilevato una variabile del test dichiarata nello scope globale del browser; corretta nello script, poi il collaudo completo è passato. Nessuna modifica al motore o ai risultati per superare la prova.
 
 Risultati, architettura e limiti consolidati in FINAL_RELEASE.md; copione e dieci risposte in ORAL_PREPARATION.md. Restano le prove manuali già dichiarate. Nessuna attivazione Pages.
+
+## Revisione UX finale — 17 dicembre 2026
+
+- **39 test superati**: tutti i 35 precedenti più quattro per orari visuali, assenza di mutazioni, durate originali, richieste pendenti senza effetto, cancellazioni/spostamenti, protezioni e reset.
+- Script browser aggiornato per il confronto autonomo e il calendario: tre flussi completi fino a 90 minuti; rifiuto cliente, alternative, approvazione A2/R1, entrambe le protezioni preservate e confronto 150/90.
+- Verificate larghezze temporali: standup 50% iniziale (30/60), 25% dopo riduzione (15/60); pianificazione 50% dopo esecuzione (30/60). A fine demo, standup di 15 minuti solo domani e webinar fuori dalla griglia attiva. Reset torna a oggi e alle durate iniziali.
+- Policy attiva visibile, confronto non espandibile e tabella invariata. Nessuna eccezione JS, risorsa mancante o richiesta esterna. Nessun overflow a 1920×1080, 1366×768, 1280×720 e 390×844, anche con editor aperto. Controllo visivo di desktop, laptop e calendario aggiornato.
+- Screenshot finali rigenerati, più 06-updated-calendar.png. Verificato con git diff che i moduli funzionali vincolati e lo scenario sono invariati. Nessun push e nessuna attivazione Pages.

@@ -39,6 +39,6 @@ Il confronto non chiama Session o executor, non modifica audit o contatori e non
 2. **0:25–0:45** Rifiuta A4, lo spostamento del cliente: l’agente deve adattarsi al rifiuto.
 3. **0:45–1:10** Premi “Proponi alternative”: R2 riduce la pianificazione di 15 minuti (ALLOW); R1 propone di rinviare i 15 minuti rimasti dell’aggiornamento (REVIEW).
 4. **1:10–1:30** Approva A2 (webinar) e R1 con nuovi consensi: totale 90 minuti. Cliente ancora oggi, pranzo e famiglia intatti. Non serve approvare il messaggio A7.
-5. **1:30–2:00** Apri il confronto e calcolalo: originale 150 minuti, 7 automatiche, 0 approvate, 0/2 protette; con firewall 90 minuti, 3 automatiche, 2 approvate, 2/2 protette. È una simulazione separata; mostra l’audit delle nuove richieste.
+5. **1:30–2:00** Raggiungi “Confronto esiti” dalla sidebar e premi “Confronta gli esiti”: originale 150 minuti, 7 automatiche, 0 approvate, 0/2 protette; con firewall 90 minuti, 3 automatiche, 2 approvate, 2/2 protette. È una simulazione separata; mostra l’audit delle nuove richieste.
 
 Variante per mostrare il limite: dopo reset rifiuta A2, A4 e A7; proponi alternative e rifiuta R1. Restano 45 minuti da recuperare, nessuna ulteriore alternativa e nessuna violazione dei confini. Il copione è progettato per due minuti, da cronometrare sul dispositivo definitivo.

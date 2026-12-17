@@ -44,3 +44,9 @@ La vista usa API DOM sicure per dati, nomi, audit e differenze. L’audit presen
 `replanner.js` calcola in modo puro un catalogo finito di proposte sostitutive su blocchi/rifiuti, risorse correnti e policy attiva. `session.replan()` assegna nuove richieste, registra la provenienza e riutilizza assess/execute: non esiste un percorso alternativo all’enforcement. Gli snapshot espongono il report della ricerca senza mutare lo stato. `comparison.js` mantiene il controfattuale senza confini isolato e legge gli esiti autorizzati da una copia della sessione, classificando le esecuzioni dall’audit reale.
 
 Regole, limiti, semantica dei contatori e copione in ADAPTIVE_REPLANNING.md. Policy engine, chiave di contesto ed executor invariati in questa estensione.
+
+## Proiezione del calendario — revisione UX finale
+
+`calendar.js` contiene metadati visuali separati: 09:00 standup, 10:00 webinar, 11:00 pianificazione, 12:00 cliente, 13:00 pranzo, 18:30 famiglia. Questi orari non sono input del modello. `calendarProjection` deriva eventi di oggi/domani e cancellazioni da schedule e policy senza mutazioni. Durata, categoria e stato provengono esclusivamente dalla sessione. Le barre orizzontali sono proporzionali a minuti/60 per fascia oraria; testo ed elenco equivalente espongono gli stessi valori. La fascia vuota 14–18 è compressa e dichiarata. Stato di navigazione del calendario locale alla vista, ripristinato dal reset, senza effetto sui calcoli.
+
+Policy spostata in alto e confronto estratto dai dettagli espandibili. Configura policy usa il disclosure nativo dell’editor esistente. Nessuna modifica dell’enforcement o dell’architettura funzionale.

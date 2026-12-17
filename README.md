@@ -26,7 +26,7 @@ Il reset ripristina calendario, policy, proposte e registro, elimina la bozza e 
 
 - [Release: architettura, funzionalità, verifiche e limiti](docs/FINAL_RELEASE.md)
 - [Preparazione orale: copione di due minuti e dieci domande](docs/ORAL_PREPARATION.md)
-- [Cinque screenshot finali](docs/screenshots/final/README.md)
+- [Screenshot finali](docs/screenshots/final/README.md)
 - [Regole della ripianificazione e del confronto](docs/ADAPTIVE_REPLANNING.md)
 - [Architettura tecnica](docs/ARCHITETTURA.md) e [registro delle verifiche](docs/VERIFICA.md)
 
@@ -36,10 +36,14 @@ Il reset ripristina calendario, policy, proposte e registro, elimina la bozza e 
 node --test tests/*.test.mjs
 ```
 
-**35 test superati.** Flusso completo verificato tre volte consecutive nel browser; layout desktop/laptop/mobile, confronto isolato, tastiera e reset. Nessuna richiesta remota dal sito durante le prove. `node scripts/check-academic-release.mjs` ripete il collaudo browser e rigenera i PNG; prerequisiti Chrome DevTools e istruzioni in FINAL_RELEASE.md. Node e Chrome di collaudo non sono dipendenze runtime del prodotto.
+**39 test superati.** Flusso completo verificato tre volte consecutive nel browser; layout desktop/laptop/mobile, confronto isolato, tastiera e reset. Nessuna richiesta remota dal sito durante le prove. `node scripts/check-academic-release.mjs` ripete il collaudo browser e rigenera i PNG; prerequisiti Chrome DevTools e istruzioni in FINAL_RELEASE.md. Node e Chrome di collaudo non sono dipendenze runtime del prodotto.
 
 Moduli indipendenti in `src/firewall/`: agente, ripianificatore, policy engine, simulatore di esecuzione, sessione, audit e confronto. UI italiana in HTML/CSS/ES6 vanilla, risorse e token locali. Nessun dato dinamico inserito tramite HTML non affidabile.
 
 La release precedente dei laboratori è preservata nel branch `final-release-labs`, commit `f5cf3d4e406246b5da76f61d9e3b1d1b31841c69`; `full-version` conserva la versione estesa. Nessuna modifica dei backup, pubblicazione o push in questa fase.
 
 Progetto universitario di Luca Tortoriello, corso «Il Fattore Umano nelle Trasformazioni Digitali», Università Campus Bio-Medico di Roma. Nessuna metrica scientifica dell’autonomia o attestazione di sicurezza. Specifica ufficiale dell’esame non disponibile; nessun PDF o appunto riservato distribuito.
+
+### Revisione UX finale
+
+Policy di delega visibile sotto l’obiettivo, editor tramite Configura policy, calendario grafico oggi/domani con orari fittizi e durate derivate dallo stato. Confronto degli esiti autonomo, accessibile dalla sidebar. Nuovo screenshot del calendario aggiornato; dati operativi, logiche e risultati numerici invariati. Nessun push automatico.

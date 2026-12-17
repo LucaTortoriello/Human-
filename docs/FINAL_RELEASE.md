@@ -43,16 +43,16 @@ La seconda colonna legge una copia degli esiti realizzati dalla sessione, compre
 
 ### Reset per demo ripetute
 
-“Reset sessione” crea una nuova sessione, ripristina calendario e policy predefiniti e cancella proposte, risultati, approvazioni e audit precedenti. Il nuovo registro contiene soltanto l’avvio della nuova sessione. Vengono chiusi configurazione e confronto, annullata la bozza, svuotata la tabella e ripristinati scorrimento e focus su “Genera piano”. Nessun timer o processo remoto da arrestare.
+“Reset sessione” crea una nuova sessione, ripristina calendario e policy predefiniti e cancella proposte, risultati, approvazioni e audit precedenti. Il nuovo registro contiene soltanto l’avvio della nuova sessione. Viene chiusa la configurazione; il confronto resta una sezione visibile ma senza risultati, annullata la bozza, svuotata la tabella e ripristinati scorrimento e focus su “Genera piano”. Nessun timer o processo remoto da arrestare.
 
 ## Validazione effettivamente eseguita
 
-- `node --test tests/*.test.mjs`: **35 test superati**, inclusi tutti i 34 precedenti e una regressione su tre reset dopo demo e cambio policy.
+- `node --test tests/*.test.mjs`: **39 test superati**, inclusi tutti i 35 precedenti e quattro test della proiezione visuale del calendario.
 - `node scripts/check-academic-release.mjs`: tre demo complete nel browser con rifiuto del cliente, alternative, nuovi consensi e raggiungimento di 90 minuti. Ripetizione con bozza non applicata e confronto aperto prima del reset: nessun risultato o consenso residuo.
 - Verificati contatori, assenza di approvazione su BLOCK, audit invariato dal confronto e valori esatti della tabella.
 - Layout desktop 1920×1080, laptop 1366×768 e 1280×720, mobile 390×844, anche con confronto e configurazione aperti: nessun overflow orizzontale.
 - Focus con tastiera, ritorno del focus dopo reset, controlli con label, progress nativo e intestazioni della tabella. Osservazione di rete del sito: nessuna richiesta esterna, risorsa mancante o eccezione JavaScript durante il collaudo.
-- Cinque screenshot reali PNG 1920×1080, controllati visivamente, in [screenshots/final](screenshots/final/README.md).
+- Sei screenshot reali PNG 1920×1080, controllati visivamente, in [screenshots/final](screenshots/final/README.md).
 - Backup `final-release-labs` invariato a `f5cf3d4e406246b5da76f61d9e3b1d1b31841c69`; `full-version` non modificato. GitHub Pages non attivato o configurato, nessun push in questa fase.
 
 Lo script browser usa Chrome con DevTools sulla porta 9223 e un server di collaudo temporaneo sulla porta 8001. Non è una dipendenza del prodotto. Su macOS, avviare prima Chrome con un profilo temporaneo dedicato:
@@ -61,7 +61,7 @@ Lo script browser usa Chrome con DevTools sulla porta 9223 e un server di collau
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --remote-debugging-port=9223 --user-data-dir=/tmp/human-academic-chrome --no-first-run about:blank
 ```
 
-Da un secondo terminale, nella cartella del repository, eseguire il comando Node indicato sopra; lo script rigenera i cinque screenshot. Chiudere il Chrome di collaudo al termine.
+Da un secondo terminale, nella cartella del repository, eseguire il comando Node indicato sopra; lo script rigenera i sei screenshot. Chiudere il Chrome di collaudo al termine.
 
 ## Avvio e preparazione per l’esame
 
@@ -71,7 +71,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 Aprire http://127.0.0.1:8000/; non usare file://. Se la porta è occupata, verificare se il sito è già servito da un server locale prima di avviarne un altro. Lasciare il terminale attivo durante la presentazione.
 
-Prima dell’esame: premere Reset, controllare 0/90 e policy predefinita, provare il [copione di due minuti](ORAL_PREPARATION.md), tenere disponibili i cinque PNG e verificare sul proiettore. Il server locale permette l’uso senza Internet; non è stata eseguita una disconnessione fisica nel collaudo.
+Prima dell’esame: premere Reset, controllare 0/90 e policy predefinita, provare il [copione di due minuti](ORAL_PREPARATION.md), tenere disponibili i PNG finali e verificare sul proiettore. Il server locale permette l’uso senza Internet; non è stata eseguita una disconnessione fisica nel collaudo.
 
 ## Limitazioni
 
@@ -80,3 +80,11 @@ Nessuna validazione empirica dell’autonomia umana: i minuti descrivono esclusi
 Il catalogo finito non dimostra l’impossibilità generale di ogni altro piano. Raggiungere l’obiettivo interrompe la ricerca, ma non revoca proposte pendenti: approvazioni successive possono portare oltre 90 minuti e il testo mostra il totale effettivo.
 
 Restano prova cronometrata sul dispositivo finale, proiettore, screen reader, zoom manuale al 200%, dispositivi touch fisici e browser alternativi. La durata di due minuti è progettata, non misurata con utenti. La specifica ufficiale dell’esame non è disponibile: non viene attestata conformità a requisiti non verificati.
+
+## Revisione UX finale — 17 dicembre 2026
+
+Policy sempre visibile in alto, autorizzazioni distinte per colore e testo (automatica, approvazione umana, vietata), lucchetti sulle protezioni e controllo Configura policy. Caratteri delle sezioni e delle azioni ingranditi per la proiezione. Ripianificazione sempre visibile; confronto autonomo raggiungibile dalla sidebar con pulsante Confronta gli esiti e colonne “Senza firewall (ipotesi)” / “Con firewall (esiti autorizzati)”.
+
+Il modulo `calendar.js` è solo presentazione: aggiunge orari fittizi tramite ID senza modificare lo scenario. Calendario giornaliero con intestazione settimanale fittizia, oggi/domani, fasce orarie e blocchi proporzionali su una scala orizzontale di 60 minuti per fascia. Nome, intervallo, durata, categoria, stato e protezione sono anche testuali. Le ore senza eventi tra le 14 e le 18 sono esplicitamente compresse; nessuna falsa continuità verticale. Le cancellate sono fuori dalla griglia attiva, gli spostamenti compaiono domani, il reset torna a oggi. Sono mostrati esclusivamente gli impegni dello scenario.
+
+Verifica Git: nessuna modifica a agente, policy engine, executor, replanner, confronto, sessione o scenario. Tutti i risultati numerici e i vincoli predefiniti restano invariati. Tre demo complete e quattro viewport nuovamente verificati, con controllo delle larghezze dei blocchi 30→15 minuti, domani, protezioni e reset. Nessuna richiesta esterna o eccezione JavaScript. Nessun push né modifica Pages.
