@@ -58,3 +58,8 @@ Logiche operative invariate; nessun push o pubblicazione.
 - [x] Pulsanti specifici per operazione e destinazione.
 - [x] Dettaglio delle sette proposte che producono 150 minuti ipotetici.
 - [x] 44 test e tre demo browser con risultati invariati; nessun push.
+
+
+- [x] Analisi controfattuale delle combinazioni originali da 90 minuti, senza azioni da zero minuti.
+- [x] Distinzione violazioni/consensi, protezioni e confronto con esito effettivo.
+- [x] 49 test e tre demo browser con flusso invariato.

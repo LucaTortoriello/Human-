@@ -65,3 +65,16 @@ Le richieste REVIEW pendenti espongono attività, operazione, stato corrente, st
 Il confronto conserva le due colonne e aggiunge l’elenco delle sette proposte originali, letto dall’agente e dallo scenario originali: 15 + 30 + 15 + 30 + 30 + 30 + 0 = 150 minuti. L’elenco non include alternative, non esegue azioni e non modifica il risultato del confronto.
 
 44 test superati, inclusi tutti i 39 precedenti. Browser: nuove descrizioni, pulsanti specifici, sette contributi, confronto immutato e tre demo 0→90 con reset, su quattro viewport senza overflow, errori JS o richieste esterne. Screenshot finali rigenerati. Motore, policy, agente, executor, replanner, confronto, sessione e scenario non modificati. Nessun push o modifica Pages.
+
+
+### Stesso obiettivo, conseguenze differenti — 18 dicembre 2026
+
+Nel Confronto degli esiti, lo stesso pulsante calcola anche tutti i sottoinsiemi delle sei azioni originali con minuti positivi che sommano esattamente 90. A7 (messaggio, zero minuti) è esclusa, senza duplicare combinazioni per la sua presenza/assenza. Enumerazione ricorsiva, nessuna combinazione inserita manualmente o eseguita.
+
+Con il catalogo attuale risultano **10 combinazioni**: quattro con tre azioni da 30 minuti e sei con le due azioni da 15 più due da 30. **Una** preserva sia pausa pranzo sia tempo con la famiglia: A1+A2+A3+A4. Con la policy predefinita questa non ha BLOCK, ma A2/A4 richiedono REVIEW. Le altre nove cancellano almeno una delle due attività protette.
+
+Ogni azione è valutata tramite il firewall esistente sul calendario originale con la **policy attiva** al momento del confronto, non sul calendario già modificato della sessione. BLOCK identifica violazioni; REVIEW identifica un consenso necessario, non una violazione né un consenso già acquisito. L'evidenziazione della cancellazione di pranzo/famiglia resta distinta dalla classificazione di policy: se l’utente rimuove le protezioni, i conteggi delle violazioni cambiano realmente, non il fatto che quelle attività vengano cancellate. Il conteggio “preservano entrambe” riguarda sempre le due attività dello scenario; le protezioni dell’esito effettivo seguono la policy attiva come nella tabella preesistente.
+
+La sezione mostra operazioni, attività, contributi in minuti e ragioni per ciascuna combinazione. Un riepilogo separato riporta le esecuzioni effettive della sessione, comprese alternative, minuti, consensi, protezioni e residuo: la sessione adattiva non deve coincidere con un sottoinsieme del piano originale. Il confronto preesistente 150/90 e il flusso della demo restano invariati. Ogni cambiamento operativo svuota anche l’analisi, da ricalcolare insieme al confronto.
+
+Implementazione pura in `src/firewall/combination-analysis.js`, senza Session o executor. **49 test superati**, inclusi cinque nuovi test: confronto con enumerazione indipendente, unicità/esclusione degli zeri, separazione BLOCK/REVIEW, policy variabile e confronto con la sessione senza mutazioni. Tre demo complete nel browser con dieci combinazioni, riepilogo effettivo a 90 minuti e audit invariato, su quattro viewport senza overflow, errori JS o richieste esterne. Screenshot finali rigenerati. Nessuna modifica a firewall, policy predefinita, catalogo operativo o flusso della demo; nessun push o configurazione Pages.

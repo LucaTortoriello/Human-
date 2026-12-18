@@ -63,3 +63,8 @@ Le richieste REVIEW pendenti espongono attività, operazione, stato corrente, st
 Il confronto conserva le due colonne e aggiunge l’elenco delle sette proposte originali, letto dall’agente e dallo scenario originali: 15 + 30 + 15 + 30 + 30 + 30 + 0 = 150 minuti. L’elenco non include alternative, non esegue azioni e non modifica il risultato del confronto.
 
 44 test superati, inclusi tutti i 39 precedenti. Browser: nuove descrizioni, pulsanti specifici, sette contributi, confronto immutato e tre demo 0→90 con reset, su quattro viewport senza overflow, errori JS o richieste esterne. Screenshot finali rigenerati. Motore, policy, agente, executor, replanner, confronto, sessione e scenario non modificati. Nessun push o modifica Pages.
+
+
+### Combinazioni alternative
+
+Nel confronto, **Stesso obiettivo, conseguenze differenti** enumera le combinazioni delle azioni originali che recuperano esattamente 90 minuti: 10 combinazioni, una che preserva pranzo e famiglia. Le richieste REVIEW sono distinte dalle violazioni BLOCK. Solo analisi controfattuale: nessuna esecuzione o approvazione, nessuna modifica al confronto 150/90. La policy attiva può cambiare le valutazioni, che vengono ricalcolate. Suite completa: **49 test superati**.

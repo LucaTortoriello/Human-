@@ -67,6 +67,10 @@ for(let run=0;run<3;run++){
  const count=await evaluate("document.querySelector('#event-count').textContent");await evaluate("document.querySelector('#compare').click()");
  assert.equal(await evaluate("document.querySelector('#event-count').textContent"),count);
  assert.equal(await evaluate("document.querySelectorAll('.original-breakdown li').length"),7);
+ assert.equal(await evaluate("document.querySelectorAll('.combination-list > li').length"),10);
+ assert.match(await evaluate("document.querySelector('.combination-analysis').textContent"),/10 combinazioni.*1 preservano/s);
+ assert.match(await evaluate("document.querySelector('.actual-combination').textContent"),/90 min recuperati/);
+ assert.equal(await evaluate("document.querySelector('#event-count').textContent"),count);
  assert.match(await evaluate("document.querySelector('.original-breakdown').textContent"),/15 \+ 30 \+ 15 \+ 30 \+ 30 \+ 30 \+ 0 = 150/);
  assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.comparison-table tbody tr')).map(r=>Array.from(r.querySelectorAll('td')).map(t=>t.textContent))"),[['150','90'],['7','3'],['0','2'],['0 / 2','2 / 2'],['0','0']]);
  if(!run)await screenshot('05-final-outcome-comparison','#comparison');
