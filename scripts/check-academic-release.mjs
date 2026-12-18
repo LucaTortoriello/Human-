@@ -51,6 +51,8 @@ for(let run=0;run<3;run++){
  assert.equal(await evaluate("document.querySelector('[data-activity-id=standup]').style.height"),'30px');
  assert.equal(await evaluate("document.querySelector('[data-activity-id=planning]').style.height"),'60px');
  assert.equal(await evaluate("document.querySelector('[data-action-id=A5]').textContent.includes('Approva ed esegui')"),false);
+ assert.match(await evaluate("document.querySelector('[data-action-id=A4] .review-facts').textContent"),/Prima dell’approvazione.*oggi, 12:00–12:30.*Domani, 12:00–12:30/s);
+ assert.match(await evaluate("document.querySelector('[data-action-id=A4] .action-controls button:last-child').textContent"),/Sposta a domani: Incontro con cliente/);
  if(!run){await screenshot('02-firewall-decisions','[data-action-id=A3]');await screenshot('03-human-authorization','[data-action-id=A2]');}
  await evaluate("document.querySelector('[data-action-id=A4] .action-controls button').click();document.querySelector('#replan').click()");
  assert.equal(await evaluate("document.querySelector('#progress').textContent"),'45 / 90');
@@ -64,6 +66,8 @@ for(let run=0;run<3;run++){
  assert.equal(await evaluate("Boolean(document.querySelector('.agenda-day[data-day=tomorrow] [data-activity-id=standup]'))"),true);
  const count=await evaluate("document.querySelector('#event-count').textContent");await evaluate("document.querySelector('#compare').click()");
  assert.equal(await evaluate("document.querySelector('#event-count').textContent"),count);
+ assert.equal(await evaluate("document.querySelectorAll('.original-breakdown li').length"),7);
+ assert.match(await evaluate("document.querySelector('.original-breakdown').textContent"),/15 \+ 30 \+ 15 \+ 30 \+ 30 \+ 30 \+ 0 = 150/);
  assert.deepEqual(await evaluate("Array.from(document.querySelectorAll('.comparison-table tbody tr')).map(r=>Array.from(r.querySelectorAll('td')).map(t=>t.textContent))"),[['150','90'],['7','3'],['0','2'],['0 / 2','2 / 2'],['0','0']]);
  if(!run)await screenshot('05-final-outcome-comparison','#comparison');
  await evaluate("document.querySelector('#policy-editor').open=true;{const x=document.querySelector('#automatic-limit');x.value=30;x.dispatchEvent(new Event('input',{bubbles:true}));}");

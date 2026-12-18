@@ -1,3 +1,4 @@
+import {reviewPresentation,originalPlanBreakdown} from './review-presentation.js';
 import {renderCalendar} from './calendar.js';
 import {compareOutcomes} from './comparison.js';
 import {createSession} from './session.js';
@@ -42,7 +43,9 @@ export function mountFirewall(root){
     el.append(node('p',evaluation.reasons.join(' '),'rule'));
     const controls=node('div',undefined,'action-controls');controls.append(node('span',`${statusLabels[status]}${status==='executed'?' · simulazione':''}`,'action-status'));
     if(status==='pending'){
-      controls.append(button('Rifiuta',()=>run(()=>session.reject(action.id),`${action.id}: proposta rifiutata.`,action.id)),button('Approva ed esegui',()=>run(()=>session.approve(action.id),`${action.id}: decisione registrata.`,action.id),'primary'));
+      const review=reviewPresentation(action,state.schedule,state.policy),facts=node('dl',undefined,'review-facts');
+      for(const [label,value] of [['Attività coinvolta',review.activity],['Azione richiesta',review.operation],['Prima dell’approvazione',review.before],['Dopo l’approvazione (simulazione)',review.after],['Minuti recuperati oggi',`${review.freedMinutes} min aggiuntivi, solo dopo l’approvazione`],['Conseguenze per altre persone',review.external],['Perché serve la tua autorizzazione',evaluation.reasons.join(' ')]]){const group=node('div');group.append(node('dt',label),node('dd',value));facts.append(group);}el.append(facts);
+      controls.append(button(review.reject,()=>run(()=>session.reject(action.id),`${action.id}: proposta rifiutata.`,action.id)),button(review.approve,()=>run(()=>session.approve(action.id),`${action.id}: decisione registrata.`,action.id),'primary'));
     }
     el.append(controls);
     if(status!=='executed'){
@@ -79,7 +82,10 @@ export function mountFirewall(root){
     const result=compareOutcomes(session.snapshot()),table=node('table',undefined,'comparison-table'),caption=node('caption',`Confronto isolato · evento ${result.eventSequence}. La colonna ipotetica non rappresenta esecuzioni autorizzate.`),head=node('thead'),heading=node('tr');
     for(const text of ['Valore calcolato','Senza firewall (ipotesi)','Con firewall (esiti autorizzati)']){const th=node('th',text);th.scope='col';heading.append(th);}head.append(heading);const body=node('tbody');
     for(const [key,label] of [['freedMinutes','Minuti recuperati'],['automatic','Azioni eseguite automaticamente'],['humanApproved','Azioni approvate dall’utente'],['protectedPreserved','Attività protette preservate'],['unresolvedMinutes','Minuti mancanti all’obiettivo']]){const row=node('tr'),th=node('th',label);th.scope='row';row.append(th);for(const data of [result.original,result.governed])row.append(node('td',key==='protectedPreserved'?`${data[key]} / ${data.protectedTotal}`:String(data[key])));body.append(row);}
-    table.append(caption,head,body);$('#comparison-result').replaceChildren(table,node('p','L’ipotesi applica il piano completo: 150 minuti, includendo la cancellazione di pranzo e tempo personale. I minuti non misurano autonomia o sicurezza.','hint'));
+    const breakdown=node('section',undefined,'original-breakdown');breakdown.append(node('h3','Le 7 proposte originali · solo ipotesi senza firewall'));
+    const list=node('ol');for(const item of originalPlanBreakdown()){list.append(node('li',`${item.id} · ${item.activity} — ${item.operation}: ${item.freedMinutes} min${item.freedMinutes===0?' (nessun tempo recuperato)':''}`));}
+    const total=originalPlanBreakdown().reduce((sum,item)=>sum+item.freedMinutes,0);breakdown.append(list,node('p',`Totale ipotetico: ${originalPlanBreakdown().map(item=>item.freedMinutes).join(' + ')} = ${total} min. Include le cancellazioni di pranzo e tempo con la famiglia; non sono esecuzioni autorizzate.`));
+    table.append(caption,head,body);$('#comparison-result').replaceChildren(table,node('p','L’ipotesi applica il piano completo: 150 minuti, includendo la cancellazione di pranzo e tempo personale. I minuti non misurano autonomia o sicurezza.','hint'),breakdown);
   });
   $('#reset').addEventListener('click',()=>{session=createSession();calendarDay='today';$('#policy-editor').open=false;fillPolicy();render();$('#audit').scrollTop=0;tell('Sessione ripristinata: calendario iniziale, policy predefinita e registro nuovo.');$('#propose').focus({preventScroll:true});$('#dashboard-content').scrollIntoView({block:'start'});});
   fillPolicy();render();

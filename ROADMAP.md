@@ -51,3 +51,10 @@ Nessuna pubblicazione Pages prevista o effettuata in questa fase.
 - [x] Documentazione dei controlli e screenshot reali aggiornati.
 
 Logiche operative invariate; nessun push o pubblicazione.
+
+## Chiarezza delle richieste REVIEW
+
+- [x] Prima/dopo, minuti, terzi e motivo del consenso espliciti.
+- [x] Pulsanti specifici per operazione e destinazione.
+- [x] Dettaglio delle sette proposte che producono 150 minuti ipotetici.
+- [x] 44 test e tre demo browser con risultati invariati; nessun push.

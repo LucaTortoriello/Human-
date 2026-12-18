@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {reviewPresentation,originalPlanBreakdown} from '../src/firewall/review-presentation.js';
+import {createSession} from '../src/firewall/session.js';
+import {compareOutcomes} from '../src/firewall/comparison.js';
+function presentation(id){const s=createSession();s.propose();const state=s.snapshot();return reviewPresentation(state.actions.find(a=>a.action.id===id).action,state.schedule,state.policy);}
+test('REVIEW cliente esplicita prima/dopo, minuti, terzi ed etichette specifiche',()=>{const p=presentation('A4');assert.match(p.before,/oggi, 12:00–12:30/);assert.match(p.after,/Domani, 12:00–12:30/);assert.equal(p.freedMinutes,30);assert.match(p.external,/referente/);assert.match(p.approve,/Sposta a domani: Incontro con cliente/);assert.match(p.reject,/Mantieni oggi: Incontro con cliente/);});
+test('cancellazione mostra esattamente il tempo liberato e mantiene attività se rifiutata',()=>{const p=presentation('A2');assert.match(p.before,/10:00–10:30/);assert.match(p.after,/cancellata/);assert.equal(p.freedMinutes,30);assert.match(p.approve,/Cancella:/);assert.match(p.reject,/Mantieni:/);});
+test('messaggio distingue esecuzione simulata dal calendario: zero minuti',()=>{const p=presentation('A7');assert.equal(p.freedMinutes,0);assert.match(p.after,/Calendario invariato/);assert.match(p.after,/nessun invio reale/);assert.match(p.reject,/Non inviare:/);});
+test('descrizione riduzione legge lo stato corrente e non muta la sessione',()=>{const s=createSession();s.propose();const state=s.snapshot(),a={id:'preview',type:'shorten',targetId:'planning',minutes:15};const p=reviewPresentation(a,state.schedule,state.policy);assert.match(p.before,/11:00–11:30/);assert.match(p.after,/11:00–11:15/);assert.deepEqual(s.snapshot(),state);});
+test('sette contributi originali spiegano esattamente i 150 minuti senza includere alternative',()=>{const s=createSession();s.propose();s.replan();const state=s.snapshot(),rows=originalPlanBreakdown();assert.equal(rows.length,7);assert.deepEqual(rows.map(r=>r.freedMinutes),[15,30,15,30,30,30,0]);assert.equal(rows.reduce((total,r)=>total+r.freedMinutes,0),compareOutcomes(state).original.freedMinutes);assert.deepEqual(s.snapshot(),state);});
